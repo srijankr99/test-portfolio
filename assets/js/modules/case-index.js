@@ -6,6 +6,12 @@ export function initCaseIndex() {
   const links = [...document.querySelectorAll('.case-index a[href^="#"]')];
   if (!bar && !links.length) return;
 
+  // Screen readers get "06 Onboarding", not just "06" (the name is visually a hover label).
+  links.forEach((a) => {
+    const name = a.querySelector('.case-index__name');
+    if (name) a.setAttribute('aria-label', `${a.firstChild.textContent.trim()} ${name.textContent.trim()}`);
+  });
+
   // Progress bar
   if (bar) {
     let ticking = false;
