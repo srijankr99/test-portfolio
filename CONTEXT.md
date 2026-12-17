@@ -124,3 +124,11 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-17: Build (Sonnet), design pass v3 (owner feedback). Home: ID card now hangs from the nav bar in the hero (drops in on load, sways); the coral portrait card moved to the new pages/about.html; new pages/contact.html (big Contact title, image, detail rows). Nav is Work, About, Contact (Writing removed from nav; the 3 articles now sit in the Side projects tab). Home shows the two highlight projects (UPSC.PRO, UPDEED) then a pill switcher with Experience (expandable rows), Side projects and Hobbies (placeholder, TODO). Serif now only on h1 to h3. More whitespace (bigger section gaps). Added DESIGN-SYSTEM.md plus text-style tokens/classes, .rows and .tabs components, modules/tabs.js. Checked 375/768/1280 light and dark, no overflow. TODOs: hobbies content, owner email, side-project links that still point to the old Framer site (Zyrro, Spatial, Interactions).
 
 - 2026-12-17: ID card scaled to always fit inside the first screen (id-card.js fit), slower 3s drop with soft bounces, red photo background, looping diagonal shine, new 3-column footer (brand, Links, Contact plus icons), synthesized hover/click/ID card sounds with a nav mute button (modules/sound.js).
+
+## Publishing (main chat, 2026-12-17)
+- Repo: https://github.com/srijankr99/test-portfolio (public, branch `main`)
+- Live (GitHub Pages, deploys from `main` root on every push): https://srijankr99.github.io/test-portfolio/
+- `.nojekyll` at the root makes Pages serve files as-is. Keep all asset paths relative so the `/test-portfolio/` subpath works.
+- Commits use the GitHub no-reply email so the owner's personal email stays private.
+- To ship a change: `git add -A`, `git commit -m "..."`, `git push`. Pages updates in about a minute.
+- Later: move hosting to Vercel or Cloudflare Pages (both can import this repo directly; no build step needed).
