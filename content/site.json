@@ -1,0 +1,317 @@
+{
+    "_source":  "Copy from https://srijan.framer.website/ (read 2026-12-17). Trimmed to two case studies in design pass v2. Fields marked _confirm need the owner to check.",
+    "name":  "Srijan",
+    "title":  "Product Designer",
+    "siteTitle":  "Srijan",
+    "siteDescription":  "A showcase of my journey as a Product Designer, highlighting intuitive designs, impactful projects, and a passion for crafting seamless user experiences.",
+    "nav":  [
+                {
+                    "label":  "Work",
+                    "href":  "#work"
+                },
+                {
+                    "label":  "About",
+                    "href":  "#about"
+                },
+                {
+                    "label":  "Experience",
+                    "href":  "#experience"
+                },
+                {
+                    "label":  "Writing",
+                    "href":  "#writing"
+                },
+                {
+                    "label":  "Contact",
+                    "href":  "#contact"
+                }
+            ],
+    "hero":  {
+                 "eyebrow":  "PRODUCT DESIGNER",
+                 "greeting":  "Hey! I\u0027m Srijan,",
+                 "bio":  "a Product Designer passionate about creating intuitive and impactful designs that blend creativity with purpose, telling a unique story through every product and experience.",
+                 "stats":  [
+                               {
+                                   "value":  "4+",
+                                   "label":  "YEARS OF DESIGN EXPERIENCE"
+                               },
+                               {
+                                   "value":  "15+",
+                                   "label":  "PROJECTS COMPLETED"
+                               },
+                               {
+                                   "value":  "5+",
+                                   "label":  "DOMAINS (AI, SaaS, Fintech, EdTech, Web3)"
+                               }
+                           ],
+                 "resumeLabel":  "My Resume",
+                 "resumeUrl":  "https://framerusercontent.com/assets/423siQBepGqUym4s8yGQRDNQ18c.pdf"
+             },
+    "about":  {
+                  "heading":  "Hey! I\u0027m Srijan,",
+                  "text":  "a Product Designer passionate about creating intuitive and impactful designs that blend creativity with purpose, telling a unique story through every product and experience.",
+                  "skills":  [
+                                 "UX Design",
+                                 "UI Design",
+                                 "UX Research",
+                                 "Prototyping",
+                                 "Wireframing",
+                                 "Testing"
+                             ]
+              },
+    "experience":  [
+                       {
+                           "role":  "Freelance Product Designer",
+                           "company":  "Freelance",
+                           "dates":  null,
+                           "location":  null,
+                           "description":  "Worked across 7 to 8 independent projects spanning AI, B2B SaaS, fintech/Web3, web and brand. Developed hands-on understanding of the evolving AI landscape and integrated emerging AI capabilities into design workflows.",
+                           "skills":  [
+                                          "Product Design",
+                                          "UX Design",
+                                          "UI Design",
+                                          "Web Design",
+                                          "Brand Identity",
+                                          "Prototyping",
+                                          "Framer",
+                                          "AI Workflows"
+                                      ],
+                           "_confirm":  "No dates shown on the live page."
+                       },
+                       {
+                           "role":  "Role title not shown on live page",
+                           "company":  "AIEdge Technologies",
+                           "dates":  "Oct 2025 to Present",
+                           "location":  "Bengaluru, IN",
+                           "description":  "Designed and evolved a UPSC preparation platform, focusing on intuitive user flows, scalable interfaces and seamless learning experiences. Worked across UX exploration, high-fidelity UI, prototyping, testing and developer handoff while collaborating with product and engineering.",
+                           "skills":  [
+                                          "User Experience Design (UED)",
+                                          "User Interface Design",
+                                          "Design Management",
+                                          "Product Design",
+                                          "Product Development",
+                                          "Usability Testing",
+                                          "Design Systems"
+                                      ],
+                           "_confirm":  "Role title is not shown on the live page. Confirm the title with the owner."
+                       },
+                       {
+                           "role":  "Product Designer",
+                           "company":  "NearBuzz",
+                           "dates":  "Oct 2024 to Oct 2025 · 1 yr",
+                           "location":  "Hyderabad, IN",
+                           "description":  "Progressed from UI/UX Designer to Product Designer, taking ownership of end-to-end design across multiple digital products. Designed experiences for UPDEED, UPSTAR and UPSC.pro, balancing usability, visual design and business requirements.",
+                           "skills":  [
+                                          "User Interface Design",
+                                          "User Experience Design",
+                                          "Wireframing",
+                                          "UX Research",
+                                          "Typography",
+                                          "Product Design"
+                                      ]
+                       },
+                       {
+                           "role":  "UI/UX Designer",
+                           "company":  "NearBuzz",
+                           "dates":  "Aug 2022 to Oct 2024 · 2 yrs 3 mos",
+                           "location":  "Hyderabad, IN",
+                           "description":  null,
+                           "skills":  [
+
+                                      ],
+                           "_confirm":  "Company and description are inferred, not shown directly. The live page gives no description for this entry."
+                       },
+                       {
+                           "role":  "Role title not shown on live page",
+                           "company":  "Aquarelle India Pvt Ltd",
+                           "dates":  "Nov 2020 to Apr 2021 · 6 mos",
+                           "location":  "Bengaluru, IN",
+                           "description":  "Worked across communication and visual design, developing creative concepts and design outputs for fashion and brand communication.",
+                           "skills":  [
+                                          "Print Development",
+                                          "Fashion Illustration",
+                                          "Mood Boards",
+                                          "Design Process",
+                                          "Design Research"
+                                      ],
+                           "_confirm":  "Date-to-company pairing is uncertain in the live page\u0027s layout."
+                       },
+                       {
+                           "role":  "Textile Designer",
+                           "company":  "Creative Dignity",
+                           "dates":  "Sep 2020 to Nov 2020 · 3 mos",
+                           "location":  null,
+                           "description":  "As a textile designer at Creative Dignity, I worked with skilled weavers to support their growth and promote textile heritage, cataloguing sarees and salwar suits and researching weaving techniques for authenticity.",
+                           "skills":  [
+                                          "Print Development",
+                                          "Visual Design",
+                                          "Cataloging"
+                                      ]
+                       }
+                   ],
+    "projects":  [
+                     {
+                         "id":  "updeed",
+                         "title":  "UPDEED, a positive space",
+                         "summary":  "Designed intuitive user interfaces and engaging illustrations for UPDEED, a platform fostering a positive online space for changemakers. Collaborated with teams and clients to bring design concepts to life.",
+                         "type":  "Work",
+                         "year":  "2022 to 2023",
+                         "duration":  "August 2022 : May 2023",
+                         "role":  "UI/UX Designer",
+                         "tools":  [
+                                       "Figma",
+                                       "Adobe Photoshop"
+                                   ],
+                         "team":  [
+                                      "Developers",
+                                      "Product Managers"
+                                  ],
+                         "tags":  [
+                                      "Mobile App",
+                                      "Onboarding",
+                                      "Brand Identity",
+                                      "Profiles",
+                                      "Campaigns"
+                                  ],
+                         "url":  "pages/work/updeed.html",
+                         "sections":  [
+                                          "What",
+                                          "Why",
+                                          "How",
+                                          "Problems and Solutions",
+                                          "Identity",
+                                          "Onboarding",
+                                          "Profiles",
+                                          "Campaigns",
+                                          "Handoff",
+                                          "Conclusion"
+                                      ],
+                         "tint":  "#0ABF53"
+                     },
+                     {
+                         "id":  "upsc-pro",
+                         "title":  "UPSC.PRO",
+                         "subtitle":  "Digitizing UPSC Coaching with UPSC.PRO",
+                         "summary":  "Led the design of a comprehensive UPSC test series app for mobile, web, and admin platforms, ensuring a seamless and cohesive user experience across all interfaces.",
+                         "type":  "Work",
+                         "year":  "2023 to 25",
+                         "duration":  "August 2023 : May 2025",
+                         "role":  "Lead Product Designer",
+                         "tools":  [
+                                       "Figma",
+                                       "Zoho CRM"
+                                   ],
+                         "team":  [
+                                      "Developers",
+                                      "Product Managers"
+                                  ],
+                         "tags":  [
+                                      "UI/UX Design",
+                                      "EdTech",
+                                      "Mobile App",
+                                      "Web App",
+                                      "Admin"
+                                  ],
+                         "url":  "pages/work/upsc-pro.html",
+                         "sections":  [
+                                          "About the Project",
+                                          "Problem. Insights. Solution.",
+                                          "Visual Identity",
+                                          "Ecosystem",
+                                          "Project Reflections \u0026 Next Steps"
+                                      ],
+                         "tint":  "#3A5BCD"
+                     }
+                 ],
+    "thoughts":  [
+                     {
+                         "title":  "Exploring Micro-Interactions in Prototyping for Product Design",
+                         "date":  "14 May 2024",
+                         "readTime":  "2min read",
+                         "summary":  "Micro-interactions in the prototyping stage are essential for shaping user experience and refining overall product design. In this article, we\u0027ll explore their significance in creating truly user-centric products.",
+                         "url":  "https://medium.com/@srijankr99/exploring-micro-interactions-in-prototyping-for-product-design-2a147bb2e2b4"
+                     },
+                     {
+                         "title":  "Leveraging Prototyping: A Crucial Step in Product Design",
+                         "date":  "6 May 2024",
+                         "readTime":  "3min read",
+                         "summary":  "This article series explores key aspects of prototyping and interaction in product design, from foundational techniques to crafting delightful user experiences. Each piece dives into elements that shape a user-centered design process.",
+                         "url":  "https://medium.com/@srijankr99/leveraging-prototyping-a-crucial-step-in-product-design-182c11079889"
+                     },
+                     {
+                         "title":  "Understanding the Difference Between UI and UX",
+                         "date":  "9 Aug 2023",
+                         "readTime":  null,
+                         "summary":  "Completing a year as a Product Designer at NearBuzz, I\u0027m reflecting on an incredible journey of learning in design. Here are insights I\u0027ve gained on the difference between User Interface (UI) and User Experience (UX) design.",
+                         "url":  "https://medium.com/@srijankr99/understanding-the-difference-between-ui-and-ux-a-year-in-reflection-924d0cd1ced3"
+                     }
+                 ],
+    "tools":  [
+                  {
+                      "name":  "Figma",
+                      "use":  "UI Design · Prototyping",
+                      "url":  "https://www.figma.com/"
+                  },
+                  {
+                      "name":  "Framer",
+                      "use":  "Web Design · Builder",
+                      "url":  "https://www.framer.com/"
+                  },
+                  {
+                      "name":  "FigJam",
+                      "use":  "Flows · Workshops",
+                      "url":  "https://www.figma.com/figjam/"
+                  },
+                  {
+                      "name":  "Jira",
+                      "use":  "Product · Agile",
+                      "url":  "https://www.atlassian.com/software/jira"
+                  },
+                  {
+                      "name":  "ChatGPT",
+                      "use":  "AI Assistant",
+                      "url":  "https://chat.openai.com/"
+                  },
+                  {
+                      "name":  "Photoshop",
+                      "use":  "Visual Design",
+                      "url":  "https://www.adobe.com/in/products/photoshop.html"
+                  }
+              ],
+    "contact":  {
+                    "heading":  "HAVE A COOL IDEA? LET\u0027S CONNECT",
+                    "email":  null,
+                    "emailNote":  "Not published on the live site. The only contact route is a form with Name, Email, Message and Submit fields. _confirm: add an email if the owner wants one.",
+                    "formFields":  [
+                                       "Name",
+                                       "Email",
+                                       "Message"
+                                   ],
+                    "submitLabel":  "Submit",
+                    "resumeUrl":  "https://framerusercontent.com/assets/423siQBepGqUym4s8yGQRDNQ18c.pdf"
+                },
+    "social":  [
+                   {
+                       "name":  "LinkedIn",
+                       "url":  "https://www.linkedin.com/in/srijan-25b486215/"
+                   },
+                   {
+                       "name":  "Dribbble",
+                       "url":  "https://dribbble.com/Srijan_09"
+                   },
+                   {
+                       "name":  "Behance",
+                       "url":  "https://www.behance.net/Srijan99"
+                   },
+                   {
+                       "name":  "Medium",
+                       "url":  "https://medium.com/@srijankr99"
+                   }
+               ],
+    "profileImageUrl":  null,
+    "profileImageLocal":  "assets/images/profile/srijan-portrait-cutout.png",
+    "profileImageNote":  "Local file: assets/images/profile/srijan-portrait-cutout.png (downloaded from the old site with the owner\u0027s OK).",
+    "footer":  {
+                   "copyright":  "(c) 2026 Made by Srijan"
+               }
+}

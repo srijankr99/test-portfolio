@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Project image placeholder">
+  <defs>
+    <pattern id="p" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="15" stroke="#dedbd2" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="#f1efe9"/>
+  <rect width="400" height="300" fill="url(#p)"/>
+  <text x="200" y="154" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#8d8a83">PROJECT IMAGE</text>
+</svg>

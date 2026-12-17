@@ -1,0 +1,213 @@
+/* id-card.css â€” hanging ID card in the About section.
+   Layer stack (outside â†’ in), each with its own transform so animations never fight:
+     .id-stage            clips the drop-in from above
+     .id-hang             one-time DROP (springy overshoot)
+     .id-hang__sway       idle SWAY: rotateZ Â±2.5Â° around the strap's top anchor (6s)
+     .id-hang__drift      idle DRIFT: small rotateY + translateX (9s, different length = organic)
+     .id-hang__nudge      HOVER swing (damped), triggered by id-card.js
+   All layers pivot at top-centre (the anchor). */
+
+.id-stage {
+  --card-w: min(19rem, 100%);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--space-5);
+  padding-bottom: var(--space-5);
+  /* clip only the top (the card enters from behind the nav); sides and bottom stay open so the shadow can spill */
+  clip-path: inset(0 -60vw -40vh -60vw);
+  perspective: 1100px;
+}
+
+.id-hang,
+.id-hang__sway,
+.id-hang__drift,
+.id-hang__nudge {
+  width: var(--card-w);
+  transform-origin: 50% 0;
+}
+
+/* ---------- Strap ---------- */
+.id-strap {
+  position: relative;
+  z-index: 2;
+  width: 5.5rem;
+  height: 11rem;
+  margin: 0 auto -1.35rem;   /* ring overlaps the card's top edge */
+  color: var(--color-strap);
+}
+.id-strap svg { width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- Card ---------- */
+.id-card-wrap { filter: drop-shadow(0 18px 22px rgb(var(--color-shadow) / 0.2)) drop-shadow(0 2px 3px rgb(var(--color-shadow) / 0.14)); }
+
+.id-card {
+  --notch: 9px;
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--color-card);
+  color: var(--color-card-ink);
+  /* scalloped ticket corners: each quadrant is solid except a circle at its outer corner */
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+}
+/* eyelet hole the ring passes through */
+.id-card::before {
+  content: "";
+  position: absolute; top: 0.7rem; left: 50%;
+  width: 0.7rem; height: 0.7rem; margin-left: -0.35rem;
+  border-radius: 50%;
+  background: var(--color-bg);
+  box-shadow: inset 0 1px 2px rgb(var(--color-shadow) / 0.35);
+  z-index: 1;
+}
+
+.id-card__sec { position: relative; padding: var(--space-4) var(--space-4); }
+
+/* dashed perforation + side notches between sections */
+.id-card__sec + .id-card__sec { border-top: 1.5px dashed color-mix(in srgb, var(--color-card-ink) 35%, transparent); }
+.id-card__sec + .id-card__sec::before,
+.id-card__sec + .id-card__sec::after {
+  content: "";
+  position: absolute; top: -8px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--color-bg);
+}
+.id-card__sec + .id-card__sec::before { left: -8px; }
+.id-card__sec + .id-card__sec::after  { right: -8px; }
+
+/* header */
+.id-card__head { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 1.9rem; }
+.id-card__brand { font-weight: var(--weight-medium); font-size: 1.4rem; line-height: 1; }
+.id-card__pill {
+  display: inline-block; margin-top: var(--space-2);
+  font-size: 0.65rem; font-family: var(--font-sans);
+  border: 1px solid var(--color-accent); color: var(--color-accent-text); border-radius: 999px; padding: 0.1rem 0.6rem;
+}
+.id-card__mark { width: 3.2rem; height: 3.2rem; flex: none; }
+
+/* mono labels */
+.id-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem; line-height: 1.35;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--color-card-soft);
+}
+.id-value { font-family: var(--font-mono); font-size: 0.68rem; line-height: 1.35; text-transform: uppercase; font-weight: 600; }
+
+.id-card__tagline { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+
+/* photo */
+.id-card__photo-sec { padding: var(--space-3); }
+.id-photo {
+  position: relative; aspect-ratio: 1 / 1.02;
+  border-radius: 3px; overflow: hidden;
+  background: var(--color-accent);
+}
+.id-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.id-photo__tag {
+  position: absolute; left: 0.5rem; bottom: 0.5rem;
+  background: var(--color-card); padding: 0.1rem 0.4rem; border-radius: 2px;
+}
+
+/* name block */
+.id-card__name { font-size: 2rem; line-height: 1; margin-bottom: var(--space-1); }
+.id-card__role { font-size: 0.85rem; color: var(--color-card-soft); }
+
+/* data row */
+.id-card__data { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3); }
+.id-card__data > div + div { border-left: 1px dashed color-mix(in srgb, var(--color-card-ink) 35%, transparent); padding-left: var(--space-3); }
+
+/* barcode (pure CSS: three bar patterns of different periods overlap into an irregular code) */
+.id-card__foot { display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: end; padding-bottom: var(--space-5); }
+.id-barcode {
+  height: 2.4rem;
+  background:
+    repeating-linear-gradient(90deg, var(--color-card-ink) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, var(--color-card-ink) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, var(--color-card-ink) 0 3px, transparent 3px 13px);
+}
+.id-card__number { margin-top: var(--space-2); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; }
+.id-card__scan { text-align: left; font-size: 0.55rem; }
+.id-card__scan svg { width: 1.4rem; height: 1.4rem; margin-top: var(--space-1); }
+
+/* ---------- Motion ---------- */
+/* Hidden above the stage until JS says the About section is in view. Only when JS is running. */
+.js .id-hang:not(.is-in) { transform: translateY(-135%); }
+
+.id-hang.is-in { animation: id-drop 3s linear 0.5s both; }
+.id-hang.is-in .id-hang__sway  { animation: id-sway 6s ease-in-out 3.2s infinite both; }
+.id-hang.is-in .id-hang__drift { animation: id-drift 9s ease-in-out 3.2s infinite both; }
+.id-hang__nudge.is-nudged { animation: id-nudge 1.7s ease-out; }
+
+/* Gentle drop: slow ease into the fall, soft overshoot, then small damped bounces. */
+@keyframes id-drop {
+  0%   { transform: translateY(-135%) rotate(0);        animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+  50%  { transform: translateY(3%) rotate(1.4deg);      animation-timing-function: cubic-bezier(0.3, 0.2, 0.4, 1); }
+  68%  { transform: translateY(-1.6%) rotate(-0.9deg);  animation-timing-function: ease-in-out; }
+  82%  { transform: translateY(0.7%) rotate(0.4deg);    animation-timing-function: ease-in-out; }
+  92%  { transform: translateY(-0.25%) rotate(-0.1deg); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) rotate(0); }
+}@keyframes id-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(2.5deg); }
+  75%      { transform: rotate(-2.5deg); }
+}
+@keyframes id-drift {
+  0%, 100% { transform: rotateY(0deg) translateX(0); }
+  25%      { transform: rotateY(7deg) translateX(3px); }
+  60%      { transform: rotateY(-5deg) translateX(-2px); }
+  80%      { transform: rotateY(-8deg) translateX(-3px); }
+}
+@keyframes id-nudge {
+  0%   { transform: rotate(0); }
+  14%  { transform: rotate(-4.5deg); }
+  32%  { transform: rotate(3.5deg); }
+  50%  { transform: rotate(-2.2deg); }
+  68%  { transform: rotate(1.2deg); }
+  84%  { transform: rotate(-0.5deg); }
+  100% { transform: rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .id-hang:not(.is-in) { transform: none; }
+  .id-hang.is-in,
+  .id-hang.is-in .id-hang__sway,
+  .id-hang.is-in .id-hang__drift,
+  .id-hang__nudge.is-nudged { animation: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 1024px) {
+  .id-stage { justify-items: center; }
+}
+
+
+/* Coral accents + brand mark colours (all from tokens) */
+.id-mark-a { fill: var(--color-accent); }
+.id-mark-b { fill: var(--color-mint); }
+.id-mark-c { fill: var(--color-card-ink); }
+.id-card__head { border-top: 5px solid var(--color-accent); }
+.id-card__number, .id-card__scan { color: var(--color-accent-text); }
+.id-photo__tag { color: var(--color-card-ink); }
+.id-card__role { color: var(--color-accent-text); }
+
+/* Shine: a soft diagonal band sweeping top-left to bottom-right on a loop */
+.id-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(135deg, transparent 35%, var(--color-shine) 50%, transparent 65%) 100% 100% / 300% 300% no-repeat;
+}
+.id-hang.is-in .id-photo::after { animation: id-shine 6s ease-in-out 3.4s infinite; }
+/* the band travels corner to corner, fully crossing the photo edge to edge */
+@keyframes id-shine {
+  0%, 15%   { background-position: 100% 100%; }
+  60%, 100% { background-position: 0% 0%; }
+}@media (prefers-reduced-motion: reduce) { .id-hang.is-in .id-photo::after { animation: none; } }

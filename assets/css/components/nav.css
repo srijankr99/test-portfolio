@@ -1,0 +1,56 @@
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--color-bg);   /* opaque: the ID card strap hangs from behind this bar */
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-base);
+}
+.nav.is-scrolled { border-bottom-color: var(--color-line); }
+
+.nav__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--nav-h); gap: var(--space-3);
+}
+.nav__brand {
+  font-weight: var(--weight-medium);
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+.nav__right { display: flex; align-items: center; gap: var(--space-3); }
+.nav__links { display: flex; gap: var(--space-4); }
+.nav__links a {
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: var(--color-ink-soft);
+  padding-block: var(--space-2);
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 2px no-repeat;
+  transition: color var(--dur-fast), background-size var(--dur-base) var(--ease-out);
+}
+.nav__links a:hover,
+.nav__links a[aria-current] { color: var(--color-ink); background-size: 100% 2px; }
+@media (min-width: 640px) { .nav__links { gap: var(--space-6); } }
+
+/* Theme toggle */
+.theme-toggle {
+  position: relative;
+  width: 2.25rem; height: 2.25rem; flex: none;
+  display: grid; place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast);
+}
+.theme-toggle:hover { border-color: var(--color-accent); }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle svg { grid-area: 1 / 1; width: 1.1rem; height: 1.1rem; transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base); }
+/* moon shows in light mode, sun in dark mode */
+.theme-toggle .icon-sun { opacity: 0; transform: rotate(-60deg) scale(0.6); }
+[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(60deg) scale(0.6); }
+
+/* Sound toggle (shares the round icon button style) */
+.sound-toggle .icon-off { display: none; }
+.sound-toggle.is-muted .icon-on { display: none; }
+.sound-toggle.is-muted .icon-off { display: block; }
+.sound-toggle.is-muted { color: var(--color-ink-faint); }

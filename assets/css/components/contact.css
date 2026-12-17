@@ -1,0 +1,22 @@
+/* Contact page */
+.contact { padding-block: var(--space-8) var(--section-gap); }
+.contact__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); }
+.contact__head h1 { font-size: var(--text-display); }
+.contact__arrow { width: clamp(2.5rem, 2rem + 4vw, 5rem); height: auto; flex: none; margin-top: var(--space-3); color: var(--color-accent); }
+
+.contact__grid { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
+.contact__media {
+  aspect-ratio: 4 / 5; max-width: 16rem;
+  border-radius: var(--radius-md);
+  background: var(--color-mint);
+  overflow: hidden;
+}
+.contact__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.contact__body { display: grid; align-content: space-between; gap: var(--space-9); }
+.contact__rows { border-top: 1px solid var(--color-line); }
+.contact__rows .row { border-bottom: 1px solid var(--color-line); }
+.contact__foot { display: flex; justify-content: flex-end; font-size: var(--text-sm); color: var(--color-ink-faint); }
+
+@media (min-width: 1024px) {
+  .contact__grid { grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-8); }
+}

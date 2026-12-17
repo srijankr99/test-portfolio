@@ -1,0 +1,62 @@
+/* Large, image-led work cards, tinted with each project's colour (--tint set inline). */
+.project-card {
+  display: grid; grid-template-rows: auto 1fr;
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  overflow: hidden;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base);
+}
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translateY(-8px);
+  border-color: var(--tint);
+  box-shadow: 0 22px 44px -16px rgb(var(--color-shadow) / 0.28);
+}
+
+.project-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--tint);
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.project-card__media > img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.project-card:hover .project-card__media > img { transform: scale(1.04); }
+.project-card__badge {
+  position: absolute; top: var(--space-4); left: var(--space-4);
+  background: var(--color-bg); color: var(--color-ink);
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 0.25rem 0.7rem; border-radius: 999px;
+}
+
+.project-card__body { padding: var(--space-5); display: grid; gap: var(--space-2); align-content: start; }
+.project-card__meta { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-faint); }
+.project-card__title {
+  font-size: var(--text-xl);
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+}
+.project-card__arrow {
+  font-family: var(--font-sans); font-size: var(--text-lg);
+  color: var(--color-accent-text);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.project-card:hover .project-card__arrow { transform: translate(4px, -4px); }
+.project-card__desc { color: var(--color-ink-soft); font-size: var(--text-sm); max-width: 34rem; }
+.project-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* Placeholder artwork when no project image exists yet */
+.placeholder-art {
+  display: grid; place-items: center;
+  width: 100%; height: 100%;
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-ink-faint);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--color-line) 60%, transparent) 14px 15px),
+    var(--color-surface);
+}

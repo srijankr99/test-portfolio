@@ -1,0 +1,26 @@
+/* Tab switcher: a soft pill track with a raised active tab. Behaviour in modules/tabs.js. */
+.tabs {
+  display: inline-flex; gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: 999px;
+  background: var(--color-track);
+  max-width: 100%; overflow-x: auto;
+}
+.tabs [role="tab"] {
+  appearance: none; border: 0; cursor: pointer;
+  padding: var(--space-2) var(--space-5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink-faint);
+  font: inherit; font-size: var(--text-sm); white-space: nowrap;
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-fast), box-shadow var(--dur-base);
+}
+.tabs [role="tab"]:hover { color: var(--color-ink); }
+.tabs [role="tab"][aria-selected="true"] {
+  background: var(--color-surface); color: var(--color-ink);
+  box-shadow: 0 1px 3px rgb(var(--color-shadow) / 0.12);
+}
+.tabpanel { margin-top: var(--space-7); animation: tab-in var(--dur-base) var(--ease-out); }
+.tabpanel[hidden] { display: none; }
+@keyframes tab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tabpanel { animation: none; } }

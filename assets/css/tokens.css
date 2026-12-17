@@ -1,0 +1,117 @@
+/* tokens.css: every colour, font, size, space and timing lives here.
+   Light theme is the default; dark overrides sit under [data-theme="dark"]. */
+:root {
+  color-scheme: light;
+
+  /* Theme colours (light) */
+  --color-bg: #faf7f2;
+  --color-surface: #ffffff;
+  --color-ink: #151312;
+  --color-ink-soft: #4d4743;
+  --color-ink-faint: #6b6460;
+  --color-line: #e6e0d8;
+  --color-accent: #e84343;          /* signature coral */
+  --color-accent-ink: #ffffff;      /* text on coral */
+  --color-accent-text: #c92f2f;     /* coral for small text on the page bg (AA contrast) */
+  --color-mint: #a8c8be;            /* secondary */
+  --color-mint-ink: #151312;
+  --color-focus: #2457ff;
+  --color-strap: #151312;
+  --color-track: color-mix(in srgb, var(--color-ink) 6%, var(--color-bg));   /* tab switcher track */
+  --color-shine: rgb(255 255 255 / 0.4);   /* ID card photo shine */
+  --color-shadow: 21 19 18;         /* rgb triplet, used in shadows */
+
+  /* ID card (stays cream in both themes, like a physical card) */
+  --color-card: #f3eee8;
+  --color-card-ink: #151312;
+  --color-card-soft: #4d4743;
+
+  /* Project tints (work cards and case studies) */
+  --color-green: #0abf53;
+  --color-blue: #3a5bcd;
+  --color-on-green: #07210f;       /* readable text on green */
+  --color-on-blue: #ffffff;        /* readable text on blue */
+
+  /* Case-study swatches: real brand colours from the projects */
+  --swatch-updeed-navy: #00112c;
+  --swatch-updeed-white: #f3f6f9;
+  --swatch-updeed-pure: #ffffff;
+  --swatch-updeed-green: #0abf53;
+  --swatch-updeed-lime: #c4f809;
+  --swatch-updeed-mid: #32cb43;
+  --swatch-updeed-aqua: #06e5ab;
+  --swatch-updeed-cyan: #47e1d5;
+  --swatch-upsc-blue: #3a5bcd;
+  --swatch-upsc-white: #ffffff;
+  --swatch-upsc-orange: #e75d24;
+  --swatch-upsc-gray: #36393e;
+
+  /* Type */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  --text-hero: clamp(2.75rem, 1.6rem + 5vw, 5.75rem);
+  --text-display: clamp(3.5rem, 1.5rem + 9vw, 9rem);   /* page titles such as Contact */
+
+  /* Text-style building blocks (used by the .t-* classes in base.css) */
+  --lh-tight: 1.05;
+  --lh-body: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --tracking-label: 0.08em;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --section-gap: clamp(6rem, 3.5rem + 9vw, 12rem);
+  --nav-h: 4rem;
+  --gutter: 1.25rem;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --container: 72rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 700ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #151312;
+  --color-surface: #1e1b19;
+  --color-ink: #f3eee8;
+  --color-ink-soft: #cfc7bf;
+  --color-ink-faint: #a39a93;
+  --color-line: #332e2b;
+  --color-accent: #ff6b5e;
+  --color-accent-ink: #151312;
+  --color-accent-text: #ff6b5e;
+  --color-mint: #7fb3a5;
+  --color-mint-ink: #151312;
+  --color-focus: #8aa4ff;
+  --color-strap: #f3eee8;
+  --color-shadow: 0 0 0;
+}
+
+@media (min-width: 640px)  { :root { --gutter: 2rem; } }
+@media (min-width: 1024px) { :root { --gutter: 3rem; } }

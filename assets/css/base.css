@@ -1,0 +1,100 @@
+/* base.css: reset + element defaults. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+/* Text styles. Serif is for headings (h1 to h3) only; everything else is sans or mono.
+   The .t-* classes give the same styles to non-heading elements. See DESIGN-SYSTEM.md. */
+h1, h2, h3, .t-display, .t-h1, .t-h2, .t-h3 {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+}
+.t-display { font-size: var(--text-display); }
+h1, .t-h1 { font-size: var(--text-hero); }
+h2, .t-h2 { font-size: var(--text-2xl); }
+h3, .t-h3 { font-size: var(--text-xl); }
+.t-lead  { font-size: var(--text-lg); line-height: var(--lh-body); color: var(--color-ink-soft); }
+.t-body  { font-size: var(--text-base); line-height: var(--lh-body); }
+.t-small { font-size: var(--text-sm); line-height: var(--lh-body); }
+.t-label, .eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+.eyebrow--accent { color: var(--color-accent-text); }
+.t-muted { color: var(--color-ink-faint); }
+
+img, svg { display: block; max-width: 100%; }
+
+a {
+  color: inherit;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 0.25em;
+  transition: color var(--dur-fast), text-decoration-color var(--dur-fast);
+}
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4); top: -4rem;
+  background: var(--color-ink); color: var(--color-bg);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  z-index: 100;
+}
+.skip-link:focus { top: var(--space-4); }
+
+/* Theme switch: the circle reveal is driven by theme.js (View Transitions API).
+   We turn off the default cross-fade so only the expanding circle is seen. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+  }
+}

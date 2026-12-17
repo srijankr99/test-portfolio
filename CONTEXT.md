@@ -1,0 +1,126 @@
+# CONTEXT: Test Portfolio
+
+Living project memory. Every session (main/planning, Sonnet/build, Haiku/research) reads this first and appends to the **Log** at the bottom after finishing work.
+
+## Goal
+A simple, responsive UX-designer portfolio, hand-coded, to replace the current Framer site
+(https://srijan.framer.website/). This first version is a test run that also sets the folder
+structure the real portfolio will use long-term.
+
+- **Style reference:** https://madebyadi.cc/: minimal, lots of whitespace, calm typography.
+- **Content source:** https://srijan.framer.website/ (the owner's own site).
+- **About section reference:** `docs/references/id-card-reference.png`: a ticket/ID card hanging
+  from a lanyard strap. Our version: an ID card with the owner's photo.
+
+## Roles
+| Session | Model | Job |
+|---|---|---|
+| Main chat | Opus | Planning, decisions, review. Owns this file's Decisions section. |
+| Build | Sonnet | Writes all code, keeps folder structure, commits (once Git is installed). |
+| Research | Haiku | Reads reference/current sites, writes findings to `docs/research/`. No code. |
+
+## Decisions (main chat)
+1. **Stack: plain HTML + CSS + vanilla JS, no build step.** Node, npm, Python and Git are not
+   installed on this machine; plain files are also the easiest way to learn the structure. We can
+   move to Vite/Astro later without changing the folder layout much.
+2. **Local hosting:** `tools/serve.ps1`: a tiny PowerShell static server (no installs needed).
+   Run: `powershell -ExecutionPolicy Bypass -File tools/serve.ps1` → http://localhost:5173
+3. **One-page home** (Hero → Selected work → About → Contact) plus a `pages/work/` folder for
+   case studies (one template page for now).
+4. **Design tokens** live in CSS custom properties in `assets/css/tokens.css`; no hard-coded colours elsewhere.
+5. **Mobile-first**, breakpoints at 640px and 1024px. Respect `prefers-reduced-motion`.
+6. **Profile photo:** placeholder at `assets/images/profile/profile.jpg` until the owner adds theirs
+   (we do not download files from the web without the owner's OK).
+7. **Git/GitHub:** Git isn't installed yet. Once installed, init the repo, commit, and push to the
+   owner's GitHub repo (owner to create/name it).
+
+## Folder structure
+```
+test portfolio/
+├── CONTEXT.md              ← this file (project memory)
+├── README.md               ← how to run, how the project is organised
+├── .gitignore
+├── index.html              ← home page (all main sections)
+├── pages/
+│   └── work/
+│       └── case-study-template.html
+├── assets/
+│   ├── css/
+│   │   ├── tokens.css      ← colours, type scale, spacing, radii, motion
+│   │   ├── base.css        ← reset + element defaults
+│   │   ├── layout.css      ← containers, grid, section spacing, breakpoints
+│   │   ├── components/     ← one file per component (nav, project-card, id-card, footer…)
+│   │   └── main.css        ← imports everything above, in order
+│   ├── js/
+│   │   ├── main.js         ← entry point, wires modules
+│   │   └── modules/        ← one file per behaviour (id-card.js, nav.js, reveal.js)
+│   ├── images/
+│   │   ├── profile/
+│   │   ├── projects/
+│   │   └── icons/
+│   └── fonts/
+├── content/                ← plain text/JSON copy pulled from the old site (source of truth for words)
+├── docs/
+│   ├── research/           ← Haiku findings
+│   ├── references/         ← inspiration screenshots
+│   └── decisions/          ← short notes on why things were chosen (ADR style)
+└── tools/
+    └── serve.ps1           ← local dev server
+```
+
+## ID card (About section) spec
+- Card hangs from a lanyard strap coming from the top of the section, with a ring/eyelet like the reference.
+- Look: cream card, notched ticket corners, dashed perforation dividers, small monospace labels,
+  photo block, name, role ("Product / UX Designer"), location, an ID number, a decorative barcode.
+- **Enter animation:** when the About section scrolls into view (IntersectionObserver), the card
+  drops from above and settles with a springy overshoot (~1.2s).
+- **Idle animation:** afterwards it sways gently forever, like wind: rotation around the top pivot
+  (strap anchor), roughly ±2.5°, mixed with a small rotateY/translate so it doesn't feel mechanical
+  (two out-of-phase keyframe loops of different lengths, e.g. 6s and 9s).
+- Optional nice-to-have: slight extra swing on pointer hover.
+- `prefers-reduced-motion`: no drop, no sway, card just appears.
+- Next to the card (stacked on mobile): the About copy from the current site.
+
+## Status
+- [x] Folder created, reference image saved
+- [x] Research: reference site + current site content (Haiku)
+- [x] Build: scaffold, components, ID card, responsive pass (Sonnet): first pass done; photo is placeholder.svg fallback
+- [x] Content filled in from research (6 projects, hero, about, experience, socials; TODOs flagged in HTML comments)
+- [~] Hosted locally (server running on :5173): awaiting owner review
+- [ ] Git installed, repo initialised, pushed to GitHub
+
+## Log
+- 2026-12-17: Main: created project, decided stack + structure, started research and build sessions.
+- 2026-12-17: Research (Haiku): wrote `docs/research/current-site-content.md` (home, experience, six case studies, links, image URLs), `docs/research/reference-madebyadi.md` (structure, Geist/Geist Mono type, #fcfbfc/#1d1d1d light and #0a0a0a/#ededed dark palette, motion, 10 patterns) and `content/site.json`. No profile photo confirmed (candidate URL only). Email not published on the site. Experience dates for two entries are ambiguous; flagged for owner.
+- 2026-12-17 - Build (Sonnet): created full folder structure, README, .gitignore, ADR 0001, tools/serve.ps1, index.html (hero/work/about+ID card/contact), CSS split (tokens/base/layout/components/main), JS modules (nav, reveal, id-card), case-study template, placeholder.svg. ID card: drop-in via IntersectionObserver, 6s sway + 9s drift layers, hover nudge, reduced-motion respected. No content/site.json or docs/research existed yet, so all copy is marked PLACEHOLDER. Server verified 200 on http://localhost:5173 (PID 2608). Not done: real copy, real profile.jpg, project images, socials links, md MIME type in serve.ps1.
+
+- 2026-12-17 - Build (Sonnet): replaced placeholders using content/site.json. Added hero stats + resume link, 6 work cards (hot-linked Framer thumbnails, chain local .jpg -> Framer URL -> placeholder.svg via new modules/image-fallback.js), About copy + skills, Experience section, real socials, ID card photo (local -> Framer portrait -> placeholder), location Bengaluru IN, ID SK-2026-001. Added .md MIME. Responsive checked at 375/768/1280 (no horizontal overflow), hover swing and reduced-motion rules verified, case-study page OK. Server restarted, PID 22980. Open TODOs: owner email; thumbnail pairing unconfirmed (looked correct at 768px); AIEdge and Aquarelle role titles; freelance dates; NearBuzz 2022-24 entry inferred; confirm location; per-project case-study pages (cards link to template); USDT Marketplace and Smara (external) and Thoughts/Tools sections not included; hot-linked images depend on Framer staying up.
+
+## Design pass v2 (main chat, 2026-12-17)
+Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour with character, light/dark switch with a circle-expand reveal, a richer hero with an image on the right, real images from the current site, a finished look, and NO em dashes anywhere.
+
+**Colour** (taken from the current Framer site's identity):
+- Signature accent: coral red `#E84343` (the old site's hero background). Dark-mode accent: `#FF6B5E`.
+- Secondary: mint/sage `#A8C8BE` (the old site's brush-stroke swash). Dark: `#7FB3A5`.
+- Light theme: background warm off-white `#FAF7F2`, surface `#FFFFFF`, text `#151312`, muted `#6B6460`.
+- Dark theme: background `#151312` (also from the old site), surface `#1E1B19`, text `#F3EEE8`, muted `#A39A93`.
+- Per-project tints on the work cards only: UPDEED green `#0ABF53`, UPSC.PRO blue `#3A5BCD`.
+- Use the accent with restraint: links, highlights, the hero panel, the ID card details, and the theme toggle.
+
+**Theme switch:** a sun/moon icon button in the nav. Clicking it grows a circle out from the button until it covers the page in the new theme (View Transitions API with a `clip-path: circle()` reveal from the click point, about 600ms, ease-out). If the browser doesn't support that, the theme swaps instantly. The choice is saved in localStorage, and the first visit follows `prefers-color-scheme`. A small inline script in `<head>` stops a flash of the wrong theme. With reduced motion, the swap is instant.
+
+**Hero:** split layout. On the left: an eyebrow line, "Hey! I'm Srijan,", the bio, the CTAs and the stats (written "4+", "15+", "5+"). On the right: the B&W portrait sits on a coral rounded panel, with a mint brush-stroke SVG swash across it and 2 or 3 small floating chips (for example "Product Designer", "Bengaluru, IN", "AI · SaaS · EdTech"). On mobile it stacks, with the image first and kept small.
+
+**Sections:** Nav, Hero, Selected work (2 large cards), About (ID card), Experience, Writing (the 3 Medium articles), Contact/footer.
+
+**Case studies:** `pages/work/updeed.html` and `pages/work/upsc-pro.html`, using the real copy and images from the old site, edited down to read well. The template moves to `docs/templates/`.
+
+**Images:** the owner has asked to use their own images from srijan.framer.website. These are downloaded into `assets/images/` (profile and per-project folders) so the site doesn't depend on Framer.
+
+**Copy rules:** no em dashes (the long dash) anywhere in site files. Use commas, colons, full stops, or "to" for date ranges. Fix typos (positive, Behance).
+
+- 2026-12-17: Build (Sonnet), design pass v2. Trimmed to 2 case studies (pages/work/updeed.html, upsc-pro.html; template moved to docs/templates/). Downloaded 17 images from framerusercontent.com with the owner's OK (see list in the report): profile cut-out portrait, 10 UPDEED, 6 UPSC.PRO, all local now, no hot-links. New tokens for light and dark themes, theme toggle (modules/theme.js, View Transitions circle reveal, localStorage, inline head script), split hero with coral panel, mint swash and floating chips, tinted large work cards, Writing section, ID card words changed to Design/Research/Prototype/Ship with coral accents, drop trigger at 20 percent. Em dashes removed from site files (count 0 outside docs/research). Verified at 375/768/1280, light and dark, no horizontal overflow. Open TODOs: owner email; AIEdge and Aquarelle role titles; freelance dates; NearBuzz 2022 to 2024 entry inferred; location Bengaluru IN to confirm; UPSC.PRO 2023 to 2025 vs AIEdge 2025 overlap; Writing read time for the 2023 article; ID card photo is the cut-out PNG (swap if a JPG is wanted).
+- 2026-12-17: Build (Sonnet): hero swap. Portrait panel is now on the right from 1024px up, text on the left. DOM is text-first (good for screen readers); on mobile and tablet below 1024px the image is moved on top with CSS order. Chips unchanged and still sit well. Checked at 375/768/1280.
+- 2026-12-17: Build (Sonnet), design pass v3 (owner feedback). Home: ID card now hangs from the nav bar in the hero (drops in on load, sways); the coral portrait card moved to the new pages/about.html; new pages/contact.html (big Contact title, image, detail rows). Nav is Work, About, Contact (Writing removed from nav; the 3 articles now sit in the Side projects tab). Home shows the two highlight projects (UPSC.PRO, UPDEED) then a pill switcher with Experience (expandable rows), Side projects and Hobbies (placeholder, TODO). Serif now only on h1 to h3. More whitespace (bigger section gaps). Added DESIGN-SYSTEM.md plus text-style tokens/classes, .rows and .tabs components, modules/tabs.js. Checked 375/768/1280 light and dark, no overflow. TODOs: hobbies content, owner email, side-project links that still point to the old Framer site (Zyrro, Spatial, Interactions).
+
+- 2026-12-17: ID card scaled to always fit inside the first screen (id-card.js fit), slower 3s drop with soft bounces, red photo background, looping diagonal shine, new 3-column footer (brand, Links, Contact plus icons), synthesized hover/click/ID card sounds with a nav mute button (modules/sound.js).

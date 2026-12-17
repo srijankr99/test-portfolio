@@ -1,0 +1,37 @@
+/* Rows: the one list pattern used for experience, side projects, writing and contact details.
+   Left = muted meta (date, year, label). Right = the thing itself. Lots of air, no boxes. */
+.rows { display: grid; }
+.row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  align-items: baseline;
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: var(--text-base);
+}
+.row__meta { color: var(--color-ink-faint); font-size: var(--text-sm); }
+.row__main { text-align: right; display: grid; gap: var(--space-1); justify-items: end; }
+.row__sub { color: var(--color-ink-faint); font-size: var(--text-sm); }
+a.row { transition: color var(--dur-fast); }
+a.row:hover .row__title { color: var(--color-accent-text); }
+.row__title { transition: color var(--dur-fast); }
+
+/* Expandable row (details/summary, no JS) */
+details.row-wrap { display: block; }
+details.row-wrap > summary { list-style: none; cursor: pointer; }
+details.row-wrap > summary::-webkit-details-marker { display: none; }
+details.row-wrap > summary .row__title::after {
+  content: "+"; display: inline-block; margin-left: var(--space-3);
+  color: var(--color-ink-faint); transition: transform var(--dur-base) var(--ease-out);
+}
+details.row-wrap[open] > summary .row__title::after { content: "\2212"; }
+details.row-wrap > summary:hover .row__title { color: var(--color-accent-text); }
+.row__detail {
+  margin-left: calc(33.333% + var(--space-3));
+  padding-bottom: var(--space-5);
+  color: var(--color-ink-soft); font-size: var(--text-sm); max-width: 32rem;
+}
+@media (max-width: 639px) { .row__detail { margin-left: 0; } }
+
+.rows__label { margin-top: var(--space-7); margin-bottom: var(--space-2); }
