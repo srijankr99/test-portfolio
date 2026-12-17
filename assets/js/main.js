@@ -6,6 +6,7 @@ import { initReveal } from './modules/reveal.js';
 import { initIdCard } from './modules/id-card.js';
 import { initTabs } from './modules/tabs.js';
 import { initSound } from './modules/sound.js';
+import { initCaseIndex } from './modules/case-index.js';
 
 initTheme();
 initImageFallback();
@@ -14,3 +15,4 @@ initReveal();
 initIdCard();
 initTabs();
 initSound();
+initCaseIndex();

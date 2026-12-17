@@ -11,6 +11,11 @@
 @import url("components/tabs.css");
 @import url("components/rows.css");
 @import url("components/case-study.css");
+@import url("components/case-story.css");
+@import url("components/stage.css");
+@import url("components/timeline.css");
+@import url("components/flow.css");
+@import url("components/case-index.css");
 @import url("components/contact.css");
 @import url("components/footer.css");
 @import url("components/reveal.css");

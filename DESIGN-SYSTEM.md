@@ -34,6 +34,7 @@ A lean system. **Everything visual comes from `assets/css/tokens.css` (values) a
 | `--color-green`, `--color-blue` | project tints | | Work cards and case studies |
 | `--color-on-green`, `--color-on-blue` | | | Text on those tints |
 | `--swatch-*` | | | Real brand colours shown in case studies |
+| `--color-stage`, `-stage-ink`, `-stage-faint`, `-stage-line` | near black | darker | Stage panel for dark Figma renders |
 
 Use coral with restraint: the primary button, the portrait panel, eyebrow labels, small highlights.
 
@@ -59,6 +60,7 @@ Fonts: `--font-serif` (Instrument Serif), `--font-sans` (Inter), `--font-mono` (
 ## Spacing, shape, motion
 
 - **Space scale:** `--space-1` (0.25rem), `-2` (0.5), `-3` (0.75), `-4` (1), `-5` (1.5), `-6` (2), `-7` (3), `-8` (4.5), `-9` (7).
+- **Case study sizes:** `--measure` (42rem reading column), `--stage-max` (70rem), `--progress-h` (2px).
 - **Layout:** `--gutter` (page side padding, grows at 640 and 1024), `--section-gap` (space between sections), `--container` (72rem), `--nav-h`.
 - **Radius:** `--radius-sm` 6, `-md` 12, `-lg` 20, `-xl` 32, and `999px` for pills.
 - **Motion:** `--ease-out`, `--dur-fast` 180ms, `--dur-base` 320ms, `--dur-slow` 700ms. Animate `transform` and `opacity`. Always honour `prefers-reduced-motion` (already global in `base.css`).
@@ -78,6 +80,11 @@ Fonts: `--font-serif` (Instrument Serif), `--font-sans` (Inter), `--font-mono` (
 | Case study | `.case`, `.case-section`, `.tile`, `.swatch`, `.screens`, `.case-next` | `case-study.css` | Set `--tint` and `--on-tint` on `<main class="case">`. |
 | Contact page | `.contact` | `contact.css` | Uses `.rows` for the detail lines. |
 | Footer | `.footer` | `footer.css` | Heading links to the contact page. |
+| Case story layout | `.story`, `.story-section`, `.cols`, `.insights`, `.tradeoff`, `.steps` | `case-story.css` | Process-led case study: narrow reading column (`--measure`), `.stage`/`.tiles`/`.cols` break out to `--stage-max`. Section heads are `.story__head` (eyebrow number, claim h2, one-line sub). |
+| Stage | `.stage` | `stage.css` | Dark rounded panel (`--color-stage`) for Figma renders, with a verb-led `figcaption`. Image slots use `data-fallbacks` so dropping a file in makes it appear. |
+| Timeline | `.timeline` | `timeline.css` | Vertical on mobile, horizontal from 1024px. `li` holds `time`, `h3`, `p`. |
+| Flow diagram | `.flow`, `.flow__node`, `.flow__branch` | `flow.css` | Information architecture as nested lists. Put it in a `.stage`; scrolls sideways on mobile. |
+| Side index and progress | `.case-index`, `.case-progress` | `case-index.css`, `modules/case-index.js` | Fixed numbered index (1200px and up, coral dot on the current section) and a 2px reading bar under the nav. |
 | Sound | `#sound-toggle` | `modules/sound.js` | Synthesized hover, click and ID card sounds (no files). Mute button in the nav, choice saved. |
 | Reveal | `[data-reveal]` | `reveal.css` | Fade up on scroll. |
 

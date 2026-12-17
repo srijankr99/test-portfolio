@@ -1,0 +1,16 @@
+/* Stage: a dark rounded panel that frames Figma renders (they have a dark background).
+   Inside a .story grid it breaks out wider than the reading column. */
+.stage {
+  grid-column: full;
+  width: 100%; max-width: var(--stage-max); justify-self: center;
+  margin: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+  display: grid; gap: var(--space-4);
+}
+.stage img { width: 100%; max-width: 56rem; height: auto; justify-self: center; border-radius: var(--radius-md); }
+.stage figcaption { font-size: var(--text-sm); color: var(--color-stage-faint); text-align: center; }
+.stage--scroll { overflow-x: auto; }
+@media (min-width: 1024px) { .stage { padding: var(--space-7); } }

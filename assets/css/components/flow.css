@@ -1,0 +1,21 @@
+/* IA flow diagram: nested lists drawn as boxes joined by arrows. Sits inside a .stage. */
+.flow-wrap { overflow-x: auto; padding-bottom: var(--space-2); }
+.flow-title { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-stage-faint); margin-bottom: var(--space-3); }
+.flow { display: flex; align-items: center; gap: var(--space-3); width: max-content; min-width: 100%; }
+.flow + .flow-title { margin-top: var(--space-5); }
+.flow > li { display: flex; align-items: center; gap: var(--space-3); }
+.flow > li:not(:last-child)::after { content: ""; width: 1.25rem; height: 1px; background: var(--color-stage-faint); flex: none; }
+.flow__node, .flow__group > .flow__label {
+  display: block; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-stage-line); border-radius: var(--radius-sm);
+  background: transparent; color: var(--color-stage-ink); font-size: var(--text-sm); white-space: nowrap;
+}
+.flow__node--end { border-color: var(--color-green); }
+.flow__node--fail { border-color: var(--color-accent); }
+.flow__group { display: grid; gap: var(--space-2); }
+.flow__group > .flow__label { border-style: dashed; color: var(--color-stage-faint); }
+.flow__branch { display: grid; gap: var(--space-2); }
+@media (min-width: 1024px) {
+  .flow-wrap { overflow: visible; }
+  .flow { width: auto; flex-wrap: wrap; row-gap: var(--space-4); }
+}

@@ -47,137 +47,448 @@
     </div>
   </header>
 
+  <div class="case-progress" aria-hidden="true"><span></span></div>
+
+  <nav class="case-index" aria-label="Sections">
+    <ol>
+      <li><a href="#context">01<span class="case-index__name">Context</span></a></li>
+      <li><a href="#problem">02<span class="case-index__name">Problem</span></a></li>
+      <li><a href="#research">03<span class="case-index__name">Research</span></a></li>
+      <li><a href="#approach">04<span class="case-index__name">Approach</span></a></li>
+      <li><a href="#brand">05<span class="case-index__name">Brand</span></a></li>
+      <li><a href="#onboarding">06<span class="case-index__name">Onboarding</span></a></li>
+      <li><a href="#profiles">07<span class="case-index__name">Profiles</span></a></li>
+      <li><a href="#campaigns">08<span class="case-index__name">Campaigns</span></a></li>
+      <li><a href="#handoff">09<span class="case-index__name">Handoff</span></a></li>
+      <li><a href="#impact">10<span class="case-index__name">Impact</span></a></li>
+      <li><a href="#reflection">11<span class="case-index__name">Reflection</span></a></li>
+    </ol>
+  </nav>
+
   <main id="main" class="case" style="--tint: var(--color-green); --on-tint: var(--color-on-green)">
     <div class="container">
 
-      <header class="case-hero">
-        <p class="eyebrow eyebrow--accent">Case study · 2022 to 2023</p>
-        <h1>UPDEED</h1>
-        <p class="case-hero__lede">A mobile app for changemakers. I refined the brand and redesigned onboarding, profiles and campaigns to make a positive online space easier to join and use.</p>
-        <div class="case-cover"><img src="../../assets/images/projects/updeed/cover-phone-banner.png" data-fallbacks="../../assets/images/projects/placeholder.svg" alt="UPDEED app screens on a green banner" width="1600" height="720"></div>
+      <!-- HEADER -->
+      <header class="case-hero case-hero--story">
+        <p class="eyebrow eyebrow--accent">Case study</p>
+        <h1>UPDEED: a positive space for changemakers</h1>
+        <p class="case-hero__lede">Half of new users quit onboarding and most never touched their profile. I refined the brand, rebuilt onboarding, redesigned profiles and introduced campaigns, and sign-up completions rose 40%.</p>
+        <!-- Cover: drop cover.png (Figma "Thumbnail" frame) into assets/images/projects/updeed/ and it replaces the banner. -->
+        <figure class="case-cover"><img src="../../assets/images/projects/updeed/cover.png" data-fallbacks="../../assets/images/projects/updeed/cover-phone-banner.png|../../assets/images/projects/placeholder.svg" alt="UPDEED app screens on a green banner" width="1600" height="720" decoding="async"></figure>
       </header>
 
       <dl class="case-meta">
         <div><dt class="eyebrow">Role</dt><dd>UI/UX Designer</dd></div>
-        <div><dt class="eyebrow">Timeline</dt><dd>August 2022 to May 2023</dd></div>
-        <div><dt class="eyebrow">Tools</dt><dd>Figma, Adobe Photoshop</dd></div>
+        <div><dt class="eyebrow">Timeline</dt><dd>Aug 2022 to May 2023</dd></div>
         <div><dt class="eyebrow">Team</dt><dd>Developers, Product Managers</dd></div>
+        <div><dt class="eyebrow">Tools</dt><dd>Figma, Photoshop</dd></div>
+        <!-- OWNER: confirm platform wording -->
+        <div><dt class="eyebrow">Platform</dt><dd>iOS and Android app</dd></div>
       </dl>
 
-      <section class="case-section" aria-labelledby="overview">
-        <div class="case-section__head"><p class="eyebrow">01</p><h2 id="overview">Overview</h2></div>
-        <div class="case-section__body">
-          <p>UPDEED is a digital platform that connects changemakers, so they can amplify their impact through meaningful interactions and collaborations. It promotes positivity with tools for sharing stories, appreciating others' efforts, and joining campaigns aligned with the Sustainable Development Goals.</p>
-          <h3>My role</h3>
-          <ul>
-            <li>Refined the brand identity: logo, typography and illustrations.</li>
-            <li>Redesigned the onboarding flow for a smoother, more engaging first run.</li>
-            <li>Revamped user profiles to highlight contributions and encourage connections.</li>
-            <li>Introduced a campaigns feature so people can take part in impactful initiatives.</li>
-          </ul>
+      <dl class="stats stats--wide" aria-label="Snapshot of results">
+        <div><dt class="eyebrow stats__label">Sign-up completion</dt><dd class="stats__value">+40%</dd></div>
+        <div><dt class="eyebrow stats__label">Profile completion</dt><dd class="stats__value">+25%</dd></div>
+        <div><dt class="eyebrow stats__label">Campaign launches</dt><dd class="stats__value">+30%</dd></div>
+      </dl>
+
+      <div class="story">
+
+        <!-- 01 CONTEXT -->
+        <section class="story-section" id="context" aria-labelledby="context-h">
+          <div class="story__head"><p class="eyebrow">01 · Context</p><h2 id="context-h">What UPDEED is</h2><p class="story__sub">A platform where changemakers connect, share and act.</p></div>
+        </section>
+        <p>UPDEED is a digital platform that connects changemakers, so they can amplify their impact through meaningful interactions. It promotes positivity with tools for sharing stories, appreciating others' efforts and joining campaigns aligned with the Sustainable Development Goals.</p>
+        <p>The goal was to improve engagement, retention and satisfaction, through a cohesive brand, fewer onboarding drop-offs, profiles that build connections, and ways to take part.</p>
+        <h3 class="t-label story__label">My role</h3>
+        <ul class="list">
+          <li>Refined the brand identity: logo, typography and illustrations.</li>
+          <li>Redesigned onboarding for a smoother, more engaging first run.</li>
+          <li>Revamped profiles to highlight contributions and encourage connections.</li>
+          <li>Introduced a campaigns feature for impactful initiatives.</li>
+        </ul>
+
+        <!-- 02 PROBLEM -->
+        <section class="story-section" id="problem" aria-labelledby="problem-h">
+          <div class="story__head"><p class="eyebrow">02 · The problem</p><h2 id="problem-h">People arrived, then left</h2><p class="story__sub">Three numbers shaped everything that followed.</p></div>
+        </section>
+        <p>Users showed up, but few interacted with profiles, many abandoned onboarding, and most did not feel able to take part in the platform's initiatives.</p>
+        <div class="tiles tiles--3">
+          <div class="tile"><span class="tile__value">&gt;75%</span><span class="tile__label">of users did not actively interact with profiles</span></div>
+          <!-- OWNER: confirm 50% or 45% onboarding drop-off (the Figma research frame may say 45%) -->
+          <div class="tile"><span class="tile__value">&gt;50%</span><span class="tile__label">abandoned onboarding because the steps were unclear</span></div>
+          <div class="tile"><span class="tile__value">25%</span><span class="tile__label">felt able to take part in impactful initiatives</span></div>
         </div>
-      </section>
 
-      <section class="case-section" aria-labelledby="problem">
-        <div class="case-section__head"><p class="eyebrow">02</p><h2 id="problem">Problem</h2></div>
-        <div class="case-section__body">
-          <p>The goal was to improve engagement, retention and satisfaction. Key challenges were a cohesive brand identity, drop-offs during onboarding, profiles that did little to foster connection, and no way to take part in initiatives.</p>
-          <div class="tiles">
-            <div class="tile"><span class="tile__value">75%</span><span class="tile__label">of users did not actively interact with profiles</span></div>
-            <div class="tile"><span class="tile__value">50%</span><span class="tile__label">abandoned onboarding because the steps were unclear</span></div>
-            <div class="tile"><span class="tile__value">25%</span><span class="tile__label">felt empowered to take part in impactful initiatives</span></div>
-            <div class="tile"><span class="tile__value">2 min</span><span class="tile__label">average session time, with profiles averaging 3 actions per user per week</span></div>
+        <!-- 03 RESEARCH -->
+        <section class="story-section" id="research" aria-labelledby="research-h">
+          <div class="story__head"><p class="eyebrow">03 · Research</p><h2 id="research-h">Think, make, check</h2><p class="story__sub">Lean UX: state a hypothesis, build the smallest test, and check it against data and people.</p></div>
+        </section>
+        <div class="cols cols--3">
+          <div>
+            <h3>Hypotheses</h3>
+            <ul class="list">
+              <li>Simplifying onboarding would improve completion rates.</li>
+              <li>Profile Insights could foster meaningful connections.</li>
+              <li>Campaign functionality would drive engagement.</li>
+            </ul>
           </div>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="research">
-        <div class="case-section__head"><p class="eyebrow">03</p><h2 id="research">Research and insights</h2></div>
-        <div class="case-section__body">
-          <p>I researched the brand, interviewed users, and followed a Lean UX approach with the Think, Make, Check framework to test each idea against real feedback.</p>
-          <h3>What users told us</h3>
-          <ul>
-            <li>Onboarding steps were too lengthy and impersonal.</li>
-            <li>Profiles lacked features that encourage connections.</li>
-            <li>65% of users wanted campaign participation features.</li>
-          </ul>
-          <h3>Hypotheses</h3>
-          <ul>
-            <li>Simplifying onboarding would improve completion rates.</li>
-            <li>Profile Insights could foster meaningful connections.</li>
-            <li>Campaign functionality would drive engagement.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="solution">
-        <div class="case-section__head"><p class="eyebrow">04</p><h2 id="solution">Process and solution</h2></div>
-        <div class="case-section__body case-section__body--wide">
-          <div class="case-section__body">
-            <h3>Onboarding</h3>
-            <p>I turned a long, impersonal flow into a few clear steps. It captures the user type (individual or organisation), interests and goals, then ends by suggesting people and organisations to connect with. The work moved from information architecture to low-fidelity wireframes to high-fidelity screens.</p>
+          <div>
+            <h3>Quantitative</h3>
+            <ul class="list">
+              <li>50% drop-off during onboarding.</li>
+              <li>Profiles averaged 3 actions per user per week.</li>
+              <li>65% of users wanted campaign participation.</li>
+              <li>Average session time was 2 minutes.</li>
+            </ul>
           </div>
-          <div class="screens">
-            <figure><img src="../../assets/images/projects/updeed/screen-splash.png" alt="UPDEED launch screen with the logo on green" width="525" height="1024" loading="lazy"><figcaption>Launch</figcaption></figure>
-            <figure><img src="../../assets/images/projects/updeed/screen-onboarding-welcome.png" alt="Onboarding welcome screen with an illustration" width="538" height="1024" loading="lazy"><figcaption>Welcome</figcaption></figure>
-            <figure><img src="../../assets/images/projects/updeed/screen-onboarding-mission.png" alt="Onboarding screen introducing the mission" width="538" height="1024" loading="lazy"><figcaption>Mission</figcaption></figure>
-          </div>
-
-          <div class="case-section__body">
-            <h3>Profiles</h3>
-            <p>Self profiles and other people's profiles now show contributions and an Impact Profile: a summary, insights and trends built on a reputation system that unlocks badges and levels.</p>
-          </div>
-          <div class="screens">
-            <figure><img src="../../assets/images/projects/updeed/screen-profile-other.png" alt="Another user's profile screen" width="525" height="1024" loading="lazy"><figcaption>Other profile</figcaption></figure>
-            <figure><img src="../../assets/images/projects/updeed/screen-profile-self.png" alt="Self profile screen" width="525" height="1024" loading="lazy"><figcaption>Self profile</figcaption></figure>
-            <figure><img src="../../assets/images/projects/updeed/screen-impact-charts.png" alt="Impact insights charts" width="525" height="1024" loading="lazy"><figcaption>Impact insights</figcaption></figure>
-            <figure><img src="../../assets/images/projects/updeed/screen-impact-dark.png" alt="Impact profile in a dark layout" width="525" height="1024" loading="lazy"><figcaption>Impact profile</figcaption></figure>
-          </div>
-
-          <div class="case-section__body">
-            <h3>Campaigns</h3>
-            <p>After research with NGOs and changemakers, I designed a guided, multi-step campaign flow with forms tailored to the goal: donations, awareness, volunteers, product sales and events. Interactive media and a live preview make launching a campaign quick.</p>
-            <h3>Handoff</h3>
-            <p>I tested onboarding, profile setup and campaign creation, then handed over Figma assets, guidelines and interaction notes, with regular syncs and QA support after launch.</p>
+          <div>
+            <h3>Qualitative interviews</h3>
+            <ul class="list">
+              <li>Onboarding steps were too lengthy and impersonal.</li>
+              <li>Profiles lacked features that encourage connections.</li>
+              <li>Users wanted ways to engage actively.</li>
+            </ul>
           </div>
         </div>
-      </section>
+        <h3 class="t-label story__label">Key insights</h3>
+        <p>Simplifying steps and adding personalisation can significantly reduce abandonment.</p>
+        <div class="insights">
+          <div class="insight"><span class="insight__n">01</span><p>Streamlined onboarding could cut drop-offs by 20%.</p></div>
+          <div class="insight"><span class="insight__n">02</span><p>Profile metrics could boost interactions by 30%.</p></div>
+          <div class="insight"><span class="insight__n">03</span><p>Campaigns could increase engagement by up to 40%.</p></div>
+        </div>
 
-      <section class="case-section" aria-labelledby="brand">
-        <div class="case-section__head"><p class="eyebrow">05</p><h2 id="brand">Brand</h2></div>
-        <div class="case-section__body case-section__body--wide">
-          <div class="case-section__body">
-            <p>I enhanced the existing identity into a cohesive, polished visual language while keeping the original brand essence. The logo's dots represent people coming together, and the green reflects growth. Montserrat is used for headings, with Product Sans for body text.</p>
+        <!-- 04 APPROACH -->
+        <section class="story-section" id="approach" aria-labelledby="approach-h">
+          <div class="story__head"><p class="eyebrow">04 · Approach</p><h2 id="approach-h">Nine months, seven phases</h2><p class="story__sub">From discovery in August 2022 to handoff in May 2023.</p></div>
+        </section>
+        <ol class="timeline" style="grid-column: full; max-width: var(--stage-max); justify-self: center; width: 100%">
+          <li><time>Aug 2022</time><h3>Research and Discovery</h3><p>Researched the brand and interviewed users to gather insights.</p></li>
+          <li><time>Sep to Oct 2022</time><h3>Brand Identity</h3><p>Finalised logo, colours, typography, icons and illustrations.</p></li>
+          <li><time>Oct to Nov 2022</time><h3>Onboarding Redesign</h3><p>Simplified the flow and handed it to developers.</p></li>
+          <li><time>Nov 2022 to Jan 2023</time><h3>Redefining Profiles</h3><p>Redesigned profiles with features like Profile Insights.</p></li>
+          <li><time>Jan to Mar 2023</time><h3>User Testing and Iteration</h3><p>Tested designs and refined them based on feedback.</p></li>
+          <li><time>Feb to Apr 2023</time><h3>Campaigns Feature</h3><p>Designed campaign creation and participation flows.</p></li>
+          <li><time>May 2023</time><h3>Final Testing and Handoff</h3><p>Worked with developers on QA and rollout.</p></li>
+        </ol>
+
+        <!-- 05 BRAND -->
+        <section class="story-section" id="brand" aria-labelledby="brand-h">
+          <div class="story__head"><p class="eyebrow">05 · Brand</p><h2 id="brand-h">Refine, don't replace</h2><p class="story__sub">Deliverables: logo, colours, typeface and icons.</p></div>
+        </section>
+        <p>I enhanced the existing identity into a cohesive, polished visual language that resonated with changemakers while keeping the original brand essence, and added supplementary illustrations for storytelling.</p>
+        <p class="tradeoff"><!-- source: "maintaining the original brand essence" --><strong>Trade-off:</strong> we refined the existing mark instead of rebranding, to keep the identity users already knew.</p>
+        <!-- Slot: drop brand-logo.png (Figma "Brand Identity" Frame 29) into assets/images/projects/updeed/figma/ -->
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/brand-logo.png" data-fallbacks="../../assets/images/projects/placeholder.svg" alt="The UPDEED logo: a clean, modern mark with dots above it" width="1000" height="560" loading="lazy" decoding="async">
+          <figcaption>Refine the mark: the dots above it represent people coming together to create impact.</figcaption>
+        </figure>
+        <div class="swatches" role="list" aria-label="UPDEED brand colours">
+          <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-green)"><div class="swatch__chip"></div><span class="swatch__name">Core Green</span><span class="swatch__hex">#0ABF53</span></div>
+          <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-navy)"><div class="swatch__chip"></div><span class="swatch__name">Navy Blue</span><span class="swatch__hex">#00112C</span></div>
+          <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-white)"><div class="swatch__chip"></div><span class="swatch__name">White</span><span class="swatch__hex">#F3F6F9</span></div>
+          <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-pure)"><div class="swatch__chip"></div><span class="swatch__name">Pure White</span><span class="swatch__hex">#FFFFFF</span></div>
+          <div class="swatch swatch--gradient" role="listitem" style="--from: var(--swatch-updeed-lime); --to: var(--swatch-updeed-mid)"><div class="swatch__chip"></div><span class="swatch__name">Gradient 1</span><span class="swatch__hex">#C4F809 to #32CB43</span></div>
+          <div class="swatch swatch--gradient" role="listitem" style="--from: var(--swatch-updeed-mid); --to: var(--swatch-updeed-aqua)"><div class="swatch__chip"></div><span class="swatch__name">Gradient 2</span><span class="swatch__hex">#32CB43 to #06E5AB</span></div>
+          <div class="swatch swatch--gradient" role="listitem" style="--from: var(--swatch-updeed-aqua); --to: var(--swatch-updeed-cyan)"><div class="swatch__chip"></div><span class="swatch__name">Gradient 3</span><span class="swatch__hex">#06E5AB to #47E1D5</span></div>
+        </div>
+        <p>Montserrat sets the headings. Product Sans carries body text, with Semi Bold for emphasis. Solid-fill icons follow both iOS and Material Design guidelines, and are paired with text labels in the navigation bar.</p>
+
+        <!-- 06 ONBOARDING -->
+        <section class="story-section" id="onboarding" aria-labelledby="onboarding-h">
+          <div class="story__head"><p class="eyebrow">06 · Onboarding</p><h2 id="onboarding-h">Shorter steps, more personal</h2><p class="story__sub">From a long, impersonal flow to a few clear steps.</p></div>
+        </section>
+        <div class="cols cols--text">
+          <div>
+            <h3>Challenges</h3>
+            <ul class="list">
+              <li>High drop-off from an overly complex, unclear process.</li>
+              <li>No personalisation, so the experience felt impersonal.</li>
+              <li>Users struggled to see the platform's value early on.</li>
+            </ul>
           </div>
-          <div class="swatches" role="list" aria-label="UPDEED brand colours">
-            <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-navy)"><div class="swatch__chip"></div><span class="swatch__name">Navy Blue</span><span class="swatch__hex">#00112C</span></div>
-            <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-green)"><div class="swatch__chip"></div><span class="swatch__name">Core Green</span><span class="swatch__hex">#0ABF53</span></div>
-            <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-white)"><div class="swatch__chip"></div><span class="swatch__name">White</span><span class="swatch__hex">#F3F6F9</span></div>
-            <div class="swatch swatch--gradient" role="listitem"><div class="swatch__chip"></div><span class="swatch__name">Gradient</span><span class="swatch__hex">#C4F809 to #47E1D5</span></div>
+          <div>
+            <h3>Solutions</h3>
+            <ul class="list">
+              <li>Streamlined flow: clear steps with minimal effort at each.</li>
+              <li>Personalised: type, interests, goals and contributions.</li>
+              <li>A final step that connects people to relevant users.</li>
+            </ul>
           </div>
         </div>
-      </section>
 
-      <section class="case-section" aria-labelledby="outcome">
-        <div class="case-section__head"><p class="eyebrow">06</p><h2 id="outcome">Outcomes</h2></div>
-        <div class="case-section__body case-section__body--wide">
-          <div class="tiles">
-            <div class="tile tile--accent"><span class="tile__value">+40%</span><span class="tile__label">sign-up completions after the onboarding redesign</span></div>
-            <div class="tile"><span class="tile__value">+25%</span><span class="tile__label">profile completion rate</span></div>
-            <div class="tile"><span class="tile__value">+30%</span><span class="tile__label">campaign launches with the simplified flow</span></div>
-            <div class="tile"><span class="tile__value">-20%</span><span class="tile__label">onboarding drop-offs</span></div>
+        <h3 class="t-label story__label">Information architecture</h3>
+        <figure class="stage">
+          <div class="flow-wrap" role="group" aria-label="Onboarding flow, step by step">
+            <ol class="flow">
+              <li><span class="flow__node">Launch</span></li>
+              <li><span class="flow__node">Landing</span></li>
+              <li><span class="flow__node">Sign up or Sign in</span></li>
+              <li><span class="flow__node">Email verification</span></li>
+              <li><span class="flow__node">Account type</span></li>
+              <li><ul class="flow__branch" aria-label="Either of"><li><span class="flow__node">Individual</span></li><li><span class="flow__node">Organization</span></li></ul></li>
+              <li><span class="flow__node">Profile setup</span></li>
+              <li><span class="flow__node">Interests</span></li>
+              <li><span class="flow__node">Looking for</span></li>
+              <li><span class="flow__node">Support with</span></li>
+              <li><span class="flow__node flow__node--end">Welcome</span></li>
+            </ol>
           </div>
-          <div class="case-section__body">
-            <p>The redesign introduced intuitive workflows, interactive features and actionable insights, helping changemakers connect, contribute and drive meaningful change.</p>
+          <figcaption>Map the structure first: every step has one purpose.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Low-fidelity</h3>
+        <!-- Slot: drop lofi-onboarding.png into assets/images/projects/updeed/figma/ -->
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/lofi-onboarding.png" data-fallbacks="../../assets/images/projects/placeholder.svg" alt="Low-fidelity wireframes of the onboarding screens" width="1000" height="640" loading="lazy" decoding="async">
+          <figcaption>Fix layout and flow before styling, and break the process into small steps.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Final screens</h3>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-onboarding-launch.jpg" alt="Launch carousel with three illustrations, then the landing screen with email, Google and Facebook options" width="1000" height="1238" loading="lazy" decoding="async">
+          <figcaption>Introduce the mission in three illustrated slides, then offer email, Google or Facebook.</figcaption>
+        </figure>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-onboarding-signin.jpg" alt="Sign-in, forgot password, reset password and recovered screens" width="1000" height="1238" loading="lazy" decoding="async">
+          <figcaption>Recover account access with a simple, user-friendly sign-in and reset flow.</figcaption>
+        </figure>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-onboarding-signup.jpg" alt="Sign-up, verification, profile setup, interests, looking for and support with screens" width="1000" height="1877" loading="lazy" decoding="async">
+          <figcaption>Collect details with fields that adapt to the user type, then capture interests and goals.</figcaption>
+        </figure>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-onboarding-welcome-home.jpg" alt="Welcome onboard screen with suggested connections, then the home screen" width="1000" height="599" loading="lazy" decoding="async">
+          <figcaption>Suggest people to connect with, then move straight into the home feed.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Impact</h3>
+        <dl class="stats stats--wide">
+          <div><dt class="eyebrow stats__label">Sign-up completions</dt><dd class="stats__value">+40%</dd></div>
+          <div><dt class="eyebrow stats__label">Drop-offs</dt><dd class="stats__value">-20%</dd></div>
+          <div><dt class="eyebrow stats__label">Picked interests</dt><dd class="stats__value">70%</dd></div>
+          <div><dt class="eyebrow stats__label">Completed "looking for"</dt><dd class="stats__value">65%</dd></div>
+          <div><dt class="eyebrow stats__label">Completed "support with"</dt><dd class="stats__value">60%</dd></div>
+        </dl>
+        <!-- OWNER: confirm trade-off wording (inferred from the flow) -->
+        <p class="tradeoff"><strong>Trade-off:</strong> personalisation needs more questions, and more questions cause drop-off. We split it into short, single-purpose steps and kept the questions that shape the first feed.</p>
+
+        <!-- 07 PROFILES -->
+        <section class="story-section" id="profiles" aria-labelledby="profiles-h">
+          <div class="story__head"><p class="eyebrow">07 · Profiles</p><h2 id="profiles-h">Make impact visible</h2><p class="story__sub">Self profiles, other people's profiles and an Impact Profile.</p></div>
+        </section>
+        <div class="cols cols--text">
+          <div>
+            <h3>Why people open their own profile</h3>
+            <ul class="list">
+              <li>To view and track metrics.</li>
+              <li>To use insights for personal improvement.</li>
+              <li>To see how others perceive their contributions.</li>
+              <li>To showcase their impact and achievements.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Why they visit other profiles</h3>
+            <ul class="list">
+              <li>To explore contributions, campaigns and initiatives.</li>
+              <li>To connect, message or collaborate.</li>
+              <li>To appreciate work or nominate for an award.</li>
+              <li>To check Impact Insights.</li>
+            </ul>
           </div>
         </div>
-      </section>
 
-      <a class="case-next" style="--tint: var(--color-blue)" href="upsc-pro.html">
-        <span class="eyebrow">Next project</span>
-        <span class="case-next__title">UPSC.PRO <span aria-hidden="true">→</span></span>
-      </a>
+        <h3 class="t-label story__label">Information architecture</h3>
+        <figure class="stage">
+          <div class="flow-wrap" role="group" aria-label="Profile structure">
+            <p class="flow-title">Self profile</p>
+            <ol class="flow">
+              <li><span class="flow__node">Basic info</span></li>
+              <li><span class="flow__node">Impact profile</span></li>
+              <li><span class="flow__node">Engagement</span></li>
+              <li><span class="flow__node">Invite</span></li>
+              <li><span class="flow__node">Settings</span></li>
+            </ol>
+            <p class="flow-title">Other's profile</p>
+            <ol class="flow">
+              <li><span class="flow__node">Basic info</span></li>
+              <li><span class="flow__node">Impact metrics</span></li>
+              <li><span class="flow__node">Engagement</span></li>
+              <li><span class="flow__node">Nominate</span></li>
+              <li><span class="flow__node">Message</span></li>
+              <li><span class="flow__node">Report</span></li>
+              <li><span class="flow__node">Links</span></li>
+            </ol>
+          </div>
+          <figcaption>Separate what you manage on your own profile from what you do on someone else's.</figcaption>
+        </figure>
 
+        <h3 class="t-label story__label">Low-fidelity</h3>
+        <!-- Slot: drop lofi-profiles.png into assets/images/projects/updeed/figma/ -->
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/lofi-profiles.png" data-fallbacks="../../assets/images/projects/placeholder.svg" alt="Low-fidelity wireframes of the profile pages" width="1000" height="640" loading="lazy" decoding="async">
+          <figcaption>Test navigation, content placement and interaction points before visual styling.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Final screens</h3>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-profile-self.jpg" alt="Self profile screens: view, edit profile, unsaved changes and the complete your profile checklist" width="1000" height="1268" loading="lazy" decoding="async">
+          <figcaption>View, edit and complete a profile, guided by a clear progress prompt.</figcaption>
+        </figure>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-profile-engagement.jpg" alt="Appreciations list, activities feed and awards screens" width="1000" height="615" loading="lazy" decoding="async">
+          <figcaption>Recognise contributions through appreciations, activities and awards.</figcaption>
+        </figure>
+        <!-- Slot: drop hifi-profile-impact.png into assets/images/projects/updeed/figma/ -->
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-profile-impact.png" data-fallbacks="../../assets/images/projects/placeholder.svg" alt="Impact and profile insights screens with scores, trends and charts" width="1000" height="800" loading="lazy" decoding="async">
+          <figcaption>Show Profile Insights and Impact Insights, from basic metrics to contribution and growth.</figcaption>
+        </figure>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-profile-connections.jpg" alt="Connect, invite and settings screens" width="1000" height="615" loading="lazy" decoding="async">
+          <figcaption>Build connections through invites, and tune preferences in settings.</figcaption>
+        </figure>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-profile-others.jpg" alt="Another user's profile with impact score, engagement, trends and insight screens" width="1000" height="1268" loading="lazy" decoding="async">
+          <figcaption>Explore someone else's contributions, with impact metrics and links to connect.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Impact</h3>
+        <dl class="stats stats--wide">
+          <div><dt class="eyebrow stats__label">Profile completion</dt><dd class="stats__value">+25%</dd></div>
+          <div><dt class="eyebrow stats__label">Engagement actions</dt><dd class="stats__value">+30%</dd></div>
+          <div><dt class="eyebrow stats__label">Connections</dt><dd class="stats__value">+35%</dd></div>
+        </dl>
+        <p class="tradeoff"><!-- source: "designed but not developed" --><strong>Trade-off:</strong> the Impact Profile, with scores, trends and a reputation system, was fully designed but not built in this phase. Profile basics shipped first.</p>
+
+        <!-- 08 CAMPAIGNS -->
+        <section class="story-section" id="campaigns" aria-labelledby="campaigns-h">
+          <div class="story__head"><p class="eyebrow">08 · Campaigns</p><h2 id="campaigns-h">From intent to action</h2><p class="story__sub">A guided way to start something, backed by research with NGOs and changemakers.</p></div>
+        </section>
+        <div class="cols cols--text">
+          <div>
+            <h3>Challenges</h3>
+            <ul class="list">
+              <li>Little flexibility for tailored campaigns.</li>
+              <li>Setup was slow and disorganised.</li>
+              <li>Participation was low without interactive elements.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What the design needed</h3>
+            <ul class="list">
+              <li>An easy, streamlined setup.</li>
+              <li>Dynamic forms for each campaign goal.</li>
+              <li>Interactive media and strong messaging.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/research-campaign-strong.png" alt="What makes a campaign strong: emotional appeal, clear goals and calls to action, a positive and constructive approach, and empathy and storytelling" width="922" height="415" loading="lazy" decoding="async">
+          <figcaption>Learn what makes a campaign strong before designing the form.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Campaign types</h3>
+        <div class="cols cols--text">
+          <div class="pillar">
+            <h3>Mobilize resources</h3>
+            <p>Gather resources, volunteers and donations for a cause.</p>
+            <ul class="chips"><li class="tag">Donations</li><li class="tag">Volunteer</li></ul>
+          </div>
+          <div class="pillar">
+            <h3>Drive impact</h3>
+            <p>Spread awareness, promote products or organise events.</p>
+            <ul class="chips"><li class="tag">Awareness</li><li class="tag">Product sales</li><li class="tag">Event</li></ul>
+          </div>
+        </div>
+
+        <h3 class="t-label story__label">Information architecture</h3>
+        <figure class="stage">
+          <div class="flow-wrap" role="group" aria-label="Campaign creation flow, step by step">
+            <ol class="flow">
+              <li><span class="flow__node">New campaign</span></li>
+              <li><span class="flow__node">Select purpose</span></li>
+              <li><ul class="flow__branch" aria-label="Either of"><li><span class="flow__node">Mobilize resources</span></li><li><span class="flow__node">Drive impact</span></li></ul></li>
+              <li><span class="flow__node">Campaign type</span></li>
+              <li><span class="flow__node">Preview</span></li>
+              <li><span class="flow__node">Publish</span></li>
+              <li><span class="flow__node">Verification</span></li>
+              <li><span class="flow__node">In review</span></li>
+              <li><ul class="flow__branch" aria-label="Either of"><li><span class="flow__node flow__node--end">Published</span></li><li><span class="flow__node flow__node--fail">Failed</span></li></ul></li>
+            </ol>
+          </div>
+          <figcaption>Choose the goal first, so each form can ask only what that campaign needs.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Low-fidelity</h3>
+        <!-- Slot: drop lofi-campaigns.png into assets/images/projects/updeed/figma/ -->
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/lofi-campaigns.png" data-fallbacks="../../assets/images/projects/placeholder.svg" alt="Low-fidelity wireframes of the campaign creation forms" width="1000" height="640" loading="lazy" decoding="async">
+          <figcaption>Prototype basic forms, preview sections and navigation paths for usability testing.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Final screens</h3>
+        <!-- Slot: drop hifi-campaign-creation.png into assets/images/projects/updeed/figma/ -->
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-campaign-creation.png" data-fallbacks="../../assets/images/projects/placeholder.svg" alt="Campaign creation screens: details, media upload, preview and verification" width="1000" height="900" loading="lazy" decoding="async">
+          <figcaption>Walk through details, media upload and verification in a simple multi-step flow.</figcaption>
+        </figure>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-campaign-showcase.jpg" alt="Campaign cards for donation, product sales, volunteer, awareness and event campaigns" width="1001" height="1317" loading="lazy" decoding="async">
+          <figcaption>Show donation, sales, volunteer, awareness and event campaigns as engaging cards.</figcaption>
+        </figure>
+        <figure class="stage">
+          <img src="../../assets/images/projects/updeed/figma/hifi-campaign-my-campaigns.jpg" alt="My campaigns screens with performance metrics, engagement insights and impact statistics" width="1001" height="1238" loading="lazy" decoding="async">
+          <figcaption>Track performance, engagement and impact for every campaign you create.</figcaption>
+        </figure>
+
+        <h3 class="t-label story__label">Impact</h3>
+        <dl class="stats stats--wide">
+          <div><dt class="eyebrow stats__label">Campaign launches</dt><dd class="stats__value">+30%</dd></div>
+          <div><dt class="eyebrow stats__label">User participation</dt><dd class="stats__value">+25%</dd></div>
+          <div><dt class="eyebrow stats__label">Campaign completion</dt><dd class="stats__value">+20%</dd></div>
+          <div><dt class="eyebrow stats__label">Engagement</dt><dd class="stats__value">+35%</dd></div>
+        </dl>
+        <!-- OWNER: confirm trade-off wording (inferred from the flow) -->
+        <p class="tradeoff"><strong>Trade-off:</strong> one generic form would be faster to build, but every campaign type needs different information. We built dynamic forms per type, plus a review step for trust, which adds a wait before publishing.</p>
+
+        <!-- 09 HANDOFF -->
+        <section class="story-section" id="handoff" aria-labelledby="handoff-h">
+          <div class="story__head"><p class="eyebrow">09 · Handoff</p><h2 id="handoff-h">Built together</h2><p class="story__sub">Design and development stayed in step from testing to launch.</p></div>
+        </section>
+        <ol class="steps">
+          <li><h3>Testing and validation</h3><p>Tested onboarding, profile setup and campaign creation for smooth navigation.</p></li>
+          <li><h3>Collaboration with development</h3><p>Simplified forms, optimised calls to action and refined interactions from feedback, with regular syncs and interactive prototypes.</p></li>
+          <li><h3>Handoff and implementation</h3><p>Provided Figma assets, guidelines and specifications, with continuous QA testing after launch.</p></li>
+        </ol>
+
+        <!-- 10 IMPACT -->
+        <section class="story-section" id="impact" aria-labelledby="impact-h">
+          <div class="story__head"><p class="eyebrow">10 · Impact</p><h2 id="impact-h">What changed</h2><p class="story__sub">Four numbers across onboarding, profiles and campaigns.</p></div>
+        </section>
+        <div class="tiles tiles--4">
+          <div class="tile tile--accent"><span class="tile__value">+40%</span><span class="tile__label">sign-up completions after the onboarding redesign</span></div>
+          <div class="tile"><span class="tile__value">+25%</span><span class="tile__label">profile completion from intuitive navigation and editing</span></div>
+          <div class="tile"><span class="tile__value">+35%</span><span class="tile__label">engagement from appreciations, connections and insights</span></div>
+          <div class="tile"><span class="tile__value">+30%</span><span class="tile__label">campaign launches with a simpler creation flow</span></div>
+        </div>
+
+        <!-- 11 REFLECTION -->
+        <section class="story-section" id="reflection" aria-labelledby="reflection-h">
+          <div class="story__head"><p class="eyebrow">11 · Reflection</p><h2 id="reflection-h">What I would carry forward</h2></div>
+        </section>
+        <!-- OWNER: confirm these lessons (drafted from the conclusion copy) -->
+        <p><strong>Earn the first minute.</strong> Short, single-purpose steps and a little personalisation kept more people through onboarding.</p>
+        <p><strong>Show people their impact.</strong> Profiles work best when contributions, scores and trends are visible, and the next step is clear.</p>
+        <p><strong>Match the form to the goal.</strong> Tailored campaign forms made launching easier than one generic template.</p>
+
+        <a class="case-next" style="--tint: var(--color-blue)" href="upsc-pro.html">
+          <span class="eyebrow">Next case study</span>
+          <span class="case-next__title">UPSC.PRO <span aria-hidden="true">→</span></span>
+        </a>
+
+      </div>
     </div>
   </main>
 

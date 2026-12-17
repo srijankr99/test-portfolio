@@ -115,3 +115,18 @@
 
 @media (min-width: 640px)  { :root { --gutter: 2rem; } }
 @media (min-width: 1024px) { :root { --gutter: 3rem; } }
+
+/* Case study tokens: the dark "stage" that frames Figma renders, and story layout sizes. */
+:root {
+  --color-stage: #121110;
+  --color-stage-ink: #f3eee8;
+  --color-stage-faint: #a39a93;
+  --color-stage-line: #2c2825;
+  --measure: 42rem;          /* reading column */
+  --stage-max: 70rem;        /* widest a stage may grow (1120px) */
+  --progress-h: 2px;
+}
+[data-theme="dark"] {
+  --color-stage: #0b0a09;
+  --color-stage-line: #26221f;
+}

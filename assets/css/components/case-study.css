@@ -19,7 +19,7 @@
 }
 .case-meta dd { margin-top: var(--space-1); }
 @media (min-width: 640px)  { .case-meta { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .case-meta { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .case-meta { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); } }
 
 .case-section { display: grid; gap: var(--space-5); padding-block: var(--space-8); border-bottom: 1px solid var(--color-line); }
 .case-section__head { display: grid; gap: var(--space-2); align-content: start; }
@@ -78,7 +78,7 @@
 .swatch__chip { height: 5rem; border-radius: var(--radius-md); background: var(--swatch); border: 1px solid var(--color-line); }
 .swatch__name { font-size: var(--text-sm); color: var(--color-ink); }
 .swatch__hex { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-faint); text-transform: uppercase; }
-.swatch--gradient .swatch__chip { background: linear-gradient(90deg, var(--swatch-updeed-lime), var(--swatch-updeed-mid), var(--swatch-updeed-aqua), var(--swatch-updeed-cyan)); }
+.swatch--gradient .swatch__chip { background: linear-gradient(90deg, var(--from), var(--to)); }
 
 /* Cards in a row (solution pillars) */
 .pillars { display: grid; gap: var(--space-4); }
