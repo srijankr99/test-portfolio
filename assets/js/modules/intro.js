@@ -7,7 +7,7 @@
 //   2. This file builds the overlay: a copy of the card, a lanyard drawn in SVG, a hint and a Skip button.
 //   3. On release the hero is revealed (`intro-on` removed), the overlay background fades, and the copy of the card
 //      flies to exactly where the real card sits (measured from the real one), then the real card takes over.
-// Replay it any time by adding ?intro to the Home URL. Reduced-motion visitors never see it.
+// It plays on every real visit to Home (not when clicking around inside the site). The replay icon in the nav links to\n// Home with ?intro. Reduced-motion visitors never see it.
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const THRESHOLD = 100;     // px of pull needed to let go of the card
@@ -34,6 +34,8 @@ export function initIntro() {
   if (!realCard) { root.classList.remove('intro-on', 'intro-hold'); return; }
 
   window.scrollTo(0, 0);
+  // keep the address clean after a replay (?intro); a refresh still plays the opening
+  if (/[?&]intro/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
 
   // ---------- build the overlay ----------
   const overlay = el('div', 'intro');
@@ -181,7 +183,6 @@ export function initIntro() {
     skip.classList.add('is-gone');
     card.style.transition = 'none';
     root.classList.remove('intro-on');                 // the hero rises, scrolling is allowed again
-    try { sessionStorage.setItem('introSeen', '1'); } catch (e) { /* private mode */ }
 
     if (!land) {                                         // Skip: no flight, the real card does its normal drop-in
       bg.style.transition = 'opacity 0.5s';
@@ -196,14 +197,23 @@ export function initIntro() {
     const sf = t.width / W;
     const pose = (dy) => `translate(${t.left}px, ${t.top + dy}px) scale(${sf})`;
     const from = card.style.transform;
+    // gravity: a slow start, a hard hit a little below the final spot, then ever smaller rebounds
     const flight = card.animate([
-      { transform: from, offset: 0, easing: 'cubic-bezier(0.45, 0, 0.85, 0.5)' },
-      { transform: pose(24), offset: 0.5, easing: 'cubic-bezier(0.2, 0.6, 0.4, 1)' },
-      { transform: pose(-12), offset: 0.7, easing: 'ease-in-out' },
-      { transform: pose(5), offset: 0.86, easing: 'ease-in-out' },
+      { transform: from, offset: 0, easing: 'cubic-bezier(0.5, 0, 0.9, 0.55)' },
+      { transform: pose(58), offset: 0.38, easing: 'cubic-bezier(0.15, 0.7, 0.35, 1)' },
+      { transform: pose(-34), offset: 0.56, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
+      { transform: pose(20), offset: 0.7, easing: 'cubic-bezier(0.15, 0.7, 0.35, 1)' },
+      { transform: pose(-12), offset: 0.81, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
+      { transform: pose(6), offset: 0.9, easing: 'ease-out' },
+      { transform: pose(-2), offset: 0.96, easing: 'ease-in-out' },
       { transform: pose(0), offset: 1 },
-    ], { duration: 1250, fill: 'forwards' });
-    flight.onfinish = () => finish(true);
+    ], { duration: 2000, fill: 'forwards' });
+    // the card also swings on its strap as it lands
+    sway.animate([
+      { rotate: '0deg', offset: 0 }, { rotate: '-5deg', offset: 0.4 }, { rotate: '4deg', offset: 0.58 },
+      { rotate: '-3deg', offset: 0.72 }, { rotate: '1.8deg', offset: 0.84 }, { rotate: '-0.8deg', offset: 0.93 }, { rotate: '0deg', offset: 1 },
+    ], { duration: 2000, easing: 'ease-in-out', fill: 'forwards' });
+flight.onfinish = () => finish(true);
   }
 
   function finish(landed) {

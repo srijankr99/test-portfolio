@@ -14,10 +14,13 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
-      // Home page opening (see assets/js/modules/intro.js): first Home visit of a session, or any visit with ?intro
+      // Home page opening (see assets/js/modules/intro.js). It plays on every real visit to Home: a typed address,
+      // a link from elsewhere, a refresh, or the replay icon (?intro). Clicking around inside the site skips it.
       try {
-        var seen = sessionStorage.getItem('introSeen'), force = /[?&]intro/.test(location.search);
-        if (location.pathname.indexOf('/pages/') < 0 && (!seen || force) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
+        var nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var internal = document.referrer && document.referrer.indexOf(location.origin) === 0;
+        var again = (nv && nv.type === 'reload') || /[?&]intro/.test(location.search);
+        if (location.pathname.indexOf('/pages/') < 0 && (again || !internal) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
       } catch (e) {}
     })();
   </script>
@@ -41,6 +44,7 @@
           <li><a href="pages/contact.html">Contact</a></li>
         </ul>
         <div class="nav__tools">
+          <a class="intro-replay" href="index.html?intro" aria-label="Replay the opening" title="Replay the opening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l3 5 3-5"/><rect x="5" y="8" width="14" height="14" rx="2.5"/><circle cx="12" cy="13" r="1.2"/><path d="M9 18.5h6"/></svg></a>
           <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound off">
             <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
             <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
