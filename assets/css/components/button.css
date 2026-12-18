@@ -43,3 +43,7 @@
 /* Inverse button: for sitting on a dark (ink) card */
 .btn--inverse { background: var(--color-bg); color: var(--color-ink); }
 .btn--inverse:hover { background: var(--color-surface); }
+
+/* Icon always visible (not only on hover), for the Home hero button */
+.btn--icon-on .btn__icon { width: 16px; opacity: 1; transform: none; }
+@media (hover: none) { .btn--icon-on .btn__icon { display: block; } }

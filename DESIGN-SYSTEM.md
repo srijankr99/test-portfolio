@@ -59,7 +59,7 @@ Dark values for bg, ink, muted, border, surfaces, accent and the glow are define
 
 | Component | Class | File | Notes |
 |---|---|---|---|
-| Nav | `.nav`, `.nav__pill`, `.nav__home` | `nav.css` | A glass pill at the top centre with four links (Work, Experiments, About, Contact); the current page sits on a lighter pill and glides between pages (View Transitions). From 1280px the name "Srijan" sits at the top left and the sound and theme buttons at the bottom left; below that the name and buttons are part of the pill row. |
+| Nav | `.nav`, `.nav__links`, `.nav__home` | `nav.css` | Plain text, fixed to the top: the name "Srijan" at the left, Work, Experiments, About and Contact in the centre. The current page is the darker text with a small accent dot under it (it glides between pages with View Transitions). No pill or label. After scrolling, a soft page-coloured wash sits behind it. From 1280px the sound and theme buttons move to the bottom left. |
 | Buttons | `.btn--primary`, `--secondary`, `--inverse` | `button.css` | 44px, radius 20. Inverse is for dark cards. |
 | Section head | `.section-head`, `.page-head` | `layout.css`, `craft.css` | Heading in ink, second half `.muted`. |
 | Project card | `.project-card` | `project-card.css` | Selected work on Home. |

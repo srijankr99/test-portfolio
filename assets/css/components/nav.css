@@ -1,41 +1,45 @@
-/* Nav: a glass pill, centred, floating over the top of the page (not sticky). The active tab sits on a bg-coloured pill. */
+/* Nav: plain text, fixed to the top. The name sits at the left, the four links in the centre. The current page is the
+   darker text with a small accent dot under it. Once the page scrolls, a soft page-coloured wash sits behind it. */
 .nav {
-  position: absolute; top: var(--nav-top); left: 0; right: 0; z-index: 50;
-  pointer-events: none;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  padding-block: var(--nav-top) var(--space-2);
 }
-.nav__bar { position: relative; display: flex; align-items: center; justify-content: center; min-height: 45px; }
-.nav__pill {
-  pointer-events: auto;
-  display: flex; align-items: center;
-  padding: 4px;
-  border-radius: var(--radius-xl);
-  background: var(--color-nav-glass);
-  -webkit-backdrop-filter: var(--blur-glass);
-  backdrop-filter: var(--blur-glass);
+/* The wash lives on a pseudo-element so the fixed tools inside the nav are not trapped by a backdrop-filter. */
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass);
+  transition: opacity var(--dur-ui) var(--ease-ui);
 }
-.nav__links { display: flex; }
+.nav.is-scrolled::before { opacity: 1; }
+.nav__bar { position: relative; display: flex; align-items: center; justify-content: center; min-height: 37px; }
+.nav__pill { display: flex; align-items: center; }
+.nav__links { display: flex; gap: var(--space-1); }
 .nav__links a,
 .nav__tools button {
   display: block;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-lg);
-  font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans);
-  color: var(--color-text-nav);
+  font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans);
+  color: var(--color-text-muted);
   text-decoration: none;
   transition: color var(--dur-fast);
 }
+.nav__links a { position: relative; }
 .nav__links a:hover,
 .nav__tools button:hover { color: var(--color-ink); }
-.nav__links a[aria-current] { padding-inline: 14px; background: var(--color-bg); color: var(--color-ink); view-transition-name: nav-active; }
+.nav__links a[aria-current] { color: var(--color-ink); view-transition-name: nav-active; }
+.nav__links a[aria-current]::after {
+  content: ""; position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px;
+  border-radius: var(--radius-full); background: var(--color-accent);
+}
 ::view-transition-group(nav-active) { animation-duration: var(--dur-ui); animation-timing-function: var(--ease-spring); }
 
 /* Name link, top left (desktop): the word "Srijan" in place of a picture. */
 .nav__home {
-  pointer-events: auto; position: absolute; left: var(--page-pad); top: 50%; transform: translateY(-50%); display: none;
-  font: var(--fw-semibold) var(--text-body) / 1 var(--font-sans); color: var(--color-ink); text-decoration: none;
+  position: absolute; left: var(--page-pad); top: 50%; transform: translateY(-50%); display: none;
+  font: var(--fw-medium) var(--text-ui) / 1 var(--font-sans); color: var(--color-ink); text-decoration: none;
 }
-@media (min-width: 810px) { .nav__home { display: block; } }
-/* Icon buttons inside the pill: sound and theme */
+@media (min-width: 810px) { .nav__home { display: block; } }/* Icon buttons inside the pill: sound and theme */
 .nav__tools { display: flex; margin-left: var(--space-1); }
 .nav__tools button { appearance: none; border: 0; background: transparent; cursor: pointer; position: relative; width: 37px; height: 37px; padding: 0; display: grid; place-items: center; }
 .nav__tools svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: transform var(--dur-ui) var(--ease-spring), opacity var(--dur-ui); }
@@ -52,22 +56,12 @@
 .sound-toggle.is-muted .icon-off { display: block; }
 .sound-toggle.is-muted { color: var(--color-text-muted); }
 
-/* Four links plus two tools: tighter on phones so the pill fits a 360px screen. */
+/* Four links plus two tools: tighter on phones so the row fits a 360px screen. */
 @media (max-width: 480px) {
   .nav__links a, .nav__tools button { padding-inline: 6px; }
-  .nav__links a[aria-current] { padding-inline: 8px; }
 }
 
-/* Wide screens (1280px and up): the name stays at the top left, the four links stay in a glass pill at the top centre,
-   and the sound and theme buttons sit at the bottom left, out of the way. */
+/* Wide screens (1280px and up): the sound and theme buttons sit at the bottom left, out of the way. */
 @media (min-width: 1280px) {
-  .nav__home { position: fixed; left: var(--rail-inset); top: 2.125rem; transform: none; font-weight: var(--fw-medium); color: var(--color-text-muted); transition: color var(--dur-fast) var(--ease-ui); }
-  .nav__home:hover { color: var(--color-ink); }
-
-  .nav__pill { display: contents; }
-  .nav__links {
-    pointer-events: auto; padding: 4px; border-radius: var(--radius-xl);
-    background: var(--color-nav-glass); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass);
-  }
-  .nav__tools { pointer-events: auto; position: fixed; left: calc(var(--rail-inset) - 10px); bottom: var(--space-6); margin: 0; }
+  .nav__tools { position: fixed; left: calc(var(--rail-inset) - 10px); bottom: var(--space-6); margin: 0; }
 }

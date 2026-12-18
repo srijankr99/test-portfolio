@@ -154,3 +154,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: Tagline changed again, chosen by the owner: "a product designer blending creativity with purpose, so every product feels simple to use and worth coming back to." Used in the Home hero (after "Hey! I'm Srijan,"), the About heading (after "Hi, I am Srijan,"), every footer, meta descriptions and content/site.json. About paragraphs re-blended so they do not repeat creativity or purpose.
 
 - 2026-12-18: Owner did not like the left rail. Links are back in the top centre pill; the name stays top left and sound/theme buttons bottom left from 1280px. Home hero: avatar picture removed (small eyebrow 'Product Designer, Bengaluru' instead), 'About me' button removed, primary button reads 'View my work', heading and sub text larger.
+
+- 2026-12-18: Nav is plain text (no pill, no label), fixed to the top, current page marked by darker text and a small dot. Hero text sizes back to the original. Hero button is 'Let's connect' with an always-visible arrow icon, linking to Contact. Hero eyebrow 'Product Designer, Bengaluru' kept.

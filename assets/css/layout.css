@@ -64,8 +64,6 @@
 /* Project grid: two columns from tablet up, 24px between columns, 40px between rows */
 .work-grid { display: grid; gap: var(--space-7) 24px; }
 @media (min-width: 810px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
-/* Home hero: larger heading and sub text, a quiet eyebrow in place of the old avatar picture */
-.hero--hang h1 { font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem); line-height: 1.08; letter-spacing: -0.025em; }
-.hero--hang .hero__intro { max-width: 34rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem); line-height: 1.45; }
+
+/* Home hero: a quiet eyebrow line above the heading */
 .hero__eyebrow { font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted); letter-spacing: 0.02em; }
-.hero--hang .hero__meta { margin-top: var(--space-4); }
