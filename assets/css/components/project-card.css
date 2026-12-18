@@ -35,3 +35,11 @@
     repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--color-border) 60%, transparent) 14px 15px),
     var(--color-surface);
 }
+
+/* Small label over the media, same chip as the experiment tiles */
+.project-card__kind {
+  position: absolute; left: var(--space-3); top: var(--space-3); z-index: 1;
+  padding: 4px 10px; border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent); color: var(--color-ink);
+  font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans);
+}
