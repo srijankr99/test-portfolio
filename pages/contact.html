@@ -22,6 +22,14 @@
         var again = (nv && nv.type === 'reload') || /[?&]intro/.test(location.search);
         if (location.pathname.indexOf('/pages/') < 0 && (again || !internal) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
       } catch (e) {}
+      // Arriving on Home at a section (the Work link from another page): land there at once, with no entrance
+      // animations and no smooth scroll, so the page does not load at the top and then slide down.
+      try {
+        if (location.pathname.indexOf('/pages/') < 0 && location.hash && !d.classList.contains('intro-on')) {
+          d.classList.add('jump', 'jump-scroll');
+          addEventListener('load', function () { requestAnimationFrame(function () { d.classList.remove('jump-scroll'); }); });
+        }
+      } catch (e) {}
     })();
   </script>
 

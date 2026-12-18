@@ -58,3 +58,10 @@ html.intro-on { overflow: hidden; }
 }
 @keyframes intro-rise { from { opacity: 0; transform: translateY(170px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .intro-rise .hero-anim { animation: none; } }
+
+/* Arriving on Home at a section (Work from another page): everything is already in place, nothing animates in. */
+html.jump-scroll { scroll-behavior: auto; }
+.jump .hero-anim { animation: none; opacity: 1; transform: none; }
+.js.jump .id-hang:not(.is-in) { transform: none; }
+.jump .id-hang.is-in { animation: none; }
+.jump .id-hang.is-in .id-hang__sway, .jump .id-hang.is-in .id-hang__drift { animation-delay: 0.3s; }

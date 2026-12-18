@@ -174,3 +174,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18 (branch intro-pull-card): Intro now plays on every real Home visit (typed address, external link, refresh, or the replay icon in the nav which links to Home with ?intro); it is skipped only when clicking around inside the site (same-origin referrer). No sessionStorage any more. Landing made bouncier: five damped rebounds plus a swing of the card on its strap (2s).
 
 - 2026-12-18 (branch intro-pull-card): On release the hero text now rises from 170px below, line by line (.intro-rise), and the card travels to the right on a separate sideways animation (the CSS translate property) so it is over the hero before its bounces finish.
+
+- 2026-12-18 (branch intro-pull-card): Fixed the odd Work-from-another-page transition: Home used to load at the top, play its entrance animations and then smooth-scroll down to #work. Now a head snippet adds html.jump when Home is opened with a hash: the page lands on the section at once, no entrance animations, smooth scroll back on after load.
