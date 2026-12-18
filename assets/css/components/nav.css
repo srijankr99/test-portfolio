@@ -68,9 +68,12 @@
 .sound-toggle.is-muted .icon-off { display: block; }
 .sound-toggle.is-muted { color: var(--color-text-muted); }
 
-/* Four links plus two tools: tighter on phones so the row fits a 360px screen. */
+/* Four links plus three tools (replay, sound, theme): tighter on phones so the row fits a 360px screen. */
 @media (max-width: 480px) {
-  .nav__links a, .nav__tools button { padding-inline: 6px; }
+  .nav__links { gap: 0; }
+  .nav__links a { padding-inline: 5px; }
+  .nav__tools { margin-left: 2px; }
+  .nav__tools button, .nav__tools .intro-replay { width: 32px; height: 32px; }
 }
 
 /* Wide screens (1280px and up): the sound and theme buttons sit at the bottom left, out of the way. */
