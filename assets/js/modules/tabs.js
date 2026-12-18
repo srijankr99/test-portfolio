@@ -18,6 +18,12 @@ export function initTabs() {
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
       place();
+      // On narrow screens the tab row scrolls sideways: bring the chosen tab into view.
+      if (list.scrollWidth > list.clientWidth) {
+        const left = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        list.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
+      }
     };
 
     tabs.forEach((tab, i) => {
