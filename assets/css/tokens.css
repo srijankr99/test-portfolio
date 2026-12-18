@@ -18,6 +18,9 @@
   --color-accent-ink: #ffffff;               /* text on accent */
   --color-nav-current: var(--color-accent);  /* nav: current page text and dot */
   --color-white: #ffffff;
+  --color-stage-white: #ffffff;            /* white frames for case studies whose images are light (UPDEED) */
+  --color-stage-white-ink: #04111f;
+  --color-stage-white-faint: #717880;
 
   /* Paper: a fine grain over the canvas plus two hairlines framing the content column (generated SVG noise, no file) */
   --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.5 0 0 0 0 0.58 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0.03 0.1 0.22 0.34'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

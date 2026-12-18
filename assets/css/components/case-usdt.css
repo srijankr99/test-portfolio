@@ -11,7 +11,8 @@
 
 /* The USDT images are light brand boards, so their frames are light too (not the dark stage the other case studies use). */
 .case--usdt { --color-stage: var(--swatch-usdt-ground); --color-stage-ink: var(--swatch-usdt-pine); --color-stage-faint: var(--swatch-usdt-muted); --color-stage-line: var(--color-border); }
-.case--usdt .stage { box-shadow: inset 0 0 0 1px var(--color-border); }
+.case--light { --color-stage: var(--color-stage-white); --color-stage-ink: var(--color-stage-white-ink); --color-stage-faint: var(--color-stage-white-faint); --color-stage-line: var(--color-border); }
+.case--light .stage, .case--usdt .stage { box-shadow: inset 0 0 0 1px var(--color-border); }
 
 /* Pull quote: a short line, set large */
 .pullquote { margin: 0; padding-left: var(--space-5); border-left: 2px solid var(--color-accent); display: grid; gap: var(--space-2); }
