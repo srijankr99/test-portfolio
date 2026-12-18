@@ -18,8 +18,7 @@
 .cols { display: grid; gap: var(--space-6); }
 @media (min-width: 810px) { .cols { grid-template-columns: repeat(2, 1fr); } .cols--3 { grid-template-columns: repeat(3, 1fr); } }
 .cols h3 { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); color: var(--color-ink); margin-bottom: var(--space-3); }
-.story > .cols { grid-column: full; max-width: var(--stage-max); justify-self: center; width: 100%; }
-@media (min-width: 810px) { .story > .cols--text { grid-column: text; } }
+.story > .cols { grid-column: text; width: 100%; }
 
 /* Insight cards */
 .insights { display: grid; gap: var(--space-4); }
@@ -27,7 +26,7 @@
 .insight { padding: var(--space-5); border-radius: var(--radius-xl); background: var(--color-surface); display: grid; gap: var(--space-3); align-content: start; }
 .insight__n { font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-accent); }
 .insight p { color: var(--color-ink); }
-.story > .insights { grid-column: full; max-width: var(--stage-max); justify-self: center; width: 100%; }
+.story > .insights { grid-column: text; width: 100%; }
 
 /* Trade-off line */
 .tradeoff { padding-left: var(--space-4); border-left: 2px solid var(--color-accent); color: var(--color-ink); }
@@ -39,10 +38,14 @@
 .steps li::before { content: counter(step, decimal-leading-zero); font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
 .steps h3 { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); color: var(--color-ink); }
 
+/* Cards (tiles, insights, columns, swatches, timeline) line up with the text above them. */
+.story > .timeline, .story > .flow-wrap { grid-column: text; }
+
 /* Header extras */
 .case-hero--story { max-width: none; }
 .case-hero--story .case-hero__lede { max-width: var(--measure); }
-.story > .tiles, .story > .swatches, .story > .stats { grid-column: full; max-width: var(--stage-max); justify-self: center; width: 100%; }
+.story > .tiles, .story > .swatches, .story > .stats { grid-column: text; width: 100%; }
 .story > .stats { max-width: var(--measure); grid-column: text; margin-top: 0; }
 .stats--wide { max-width: none; }
-@media (min-width: 1280px) { .tiles--3 { grid-template-columns: repeat(3, 1fr); } .tiles--4 { grid-template-columns: repeat(4, 1fr); } }
+/* Cards share the reading column with the text, so three across is the most that fits; four stay two by two. */
+@media (min-width: 810px) { .tiles--3 { grid-template-columns: repeat(3, 1fr); } }
