@@ -27,10 +27,10 @@
 .nav__links a { position: relative; }
 .nav__links a:hover,
 .nav__tools button:hover { color: var(--color-ink); }
-.nav__links a[aria-current] { color: var(--color-ink); view-transition-name: nav-active; }
+.nav__links a[aria-current] { color: var(--color-nav-current); view-transition-name: nav-active; }
 .nav__links a[aria-current]::after {
   content: ""; position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px;
-  border-radius: var(--radius-full); background: var(--color-accent);
+  border-radius: var(--radius-full); background: var(--color-nav-current);
 }
 ::view-transition-group(nav-active) { animation-duration: var(--dur-ui); animation-timing-function: var(--ease-spring); }
 
@@ -64,4 +64,8 @@
 /* Wide screens (1280px and up): the sound and theme buttons sit at the bottom left, out of the way. */
 @media (min-width: 1280px) {
   .nav__tools { position: fixed; left: calc(var(--rail-inset) - 10px); bottom: var(--space-6); margin: 0; }
+}
+@media (min-width: 1280px) {
+  /* the name sits in the left margin, outside the content column */
+  .nav__home { position: fixed; left: var(--rail-inset); top: var(--nav-top); transform: none; line-height: 37px; }
 }
