@@ -1,11 +1,13 @@
 /* USDT Marketplace case study extras (pages/work/usdt-marketplace.html).
    Built on the shared case-story layout; only what that page needs beyond it. */
 
-/* Motion media: <picture> swaps the GIF for a still under prefers-reduced-motion (see the page markup).
-   To swap a GIF for MP4 later, replace the <picture> with <video autoplay muted loop playsinline poster="...">. */
+/* Motion media: looping muted MP4s (see modules/case-video.js). Under reduced motion they show the poster and a Play button. */
 .gif { display: block; margin: 0; }
-.gif img { display: block; width: 100%; height: auto; }
-.case-cover .gif img { border-radius: inherit; }
+.gif { display: block; width: 100%; height: auto; }
+.vid { position: relative; }
+.vid__play { position: absolute; left: var(--space-3); bottom: var(--space-3); height: 36px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-full); cursor: pointer; background: var(--swatch-usdt-pine); color: var(--swatch-usdt-white); font: var(--fw-semibold) var(--text-caption) / 1 var(--font-sans); }
+.vid__play:hover, .vid__play:focus-visible { background: var(--swatch-usdt-mint); color: var(--swatch-usdt-pine); }
+.case-cover .gif { border-radius: inherit; }
 
 /* Pull quote: a short line, set large */
 .pullquote { margin: 0; padding-left: var(--space-5); border-left: 2px solid var(--color-accent); display: grid; gap: var(--space-2); }
@@ -47,7 +49,7 @@
 .gif-grid { display: grid; gap: var(--space-4); grid-column: full; width: 100%; max-width: var(--stage-max); justify-self: center; margin: 0; padding: 0; }
 @media (min-width: 810px) { .gif-grid { grid-template-columns: repeat(2, 1fr); } }
 .gif-grid figure { margin: 0; display: grid; gap: var(--space-2); }
-.gif-grid .gif img { border-radius: var(--radius-lg); }
+.gif-grid .gif { border-radius: var(--radius-lg); }
 .gif-grid figcaption { font-size: var(--text-caption); color: var(--color-text-muted); }
 
 /* "Try it": the two-stage CTA hover, built here in CSS. Fill first, then the arrow slides 4px. */
