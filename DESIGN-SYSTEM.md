@@ -59,7 +59,7 @@ Dark values for bg, ink, muted, border, surfaces, accent and the glow are define
 
 | Component | Class | File | Notes |
 |---|---|---|---|
-| Nav | `.nav`, `.nav__pill` | `nav.css` | Glass pill, centred, not sticky. Four links (Work, Experiments, About, Contact) plus sound and theme buttons. The active link slides between pages (View Transitions). Avatar link at top left from 810px. |
+| Nav | `.nav`, `.nav__pill`, `.nav__home` | `nav.css` | The word "Srijan" at the top left, then four links (Work, Experiments, About, Contact). From 1280px it is a fixed left rail: links stacked, a violet dot on the current page, sound and theme buttons at the bottom left. Below that it is a centred glass pill. On case studies the rail keeps only a way back to Work and the section index takes over. The active marker slides between pages (View Transitions). |
 | Buttons | `.btn--primary`, `--secondary`, `--inverse` | `button.css` | 44px, radius 20. Inverse is for dark cards. |
 | Section head | `.section-head`, `.page-head` | `layout.css`, `craft.css` | Heading in ink, second half `.muted`. |
 | Project card | `.project-card` | `project-card.css` | Selected work on Home. |
