@@ -26,6 +26,16 @@ export function initIdCard() {
   // 1. Drop in once, when the About section is visible.
   const section = hang.closest('.id-stage') || hang;
   const reveal = () => hang.classList.add('is-in');
+
+  // On the first Home visit the intro overlay owns the card: stay put until it hands over. If the card flew in from the
+  // overlay it is already in place (no drop-in); if the intro was skipped, drop in as usual.
+  if (document.documentElement.classList.contains('intro-hold')) {
+    document.addEventListener('intro:done', (e) => {
+      if (e.detail && e.detail.landed) hang.classList.add('no-drop');
+      reveal();
+    }, { once: true });
+    return;
+  }
   if (!('IntersectionObserver' in window)) { reveal(); return; }
 
   const io = new IntersectionObserver((entries) => {

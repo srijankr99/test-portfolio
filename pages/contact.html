@@ -14,6 +14,27 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
+      // Home page opening (see assets/js/modules/intro.js). It plays on every real visit to Home: a typed address
+      // or a link from elsewhere, or the replay icon (?intro). A refresh and clicking around inside the site skip it.
+      try {
+        var nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var internal = document.referrer && document.referrer.indexOf(location.origin) === 0;
+        var again = /[?&]intro/.test(location.search), reload = nv && nv.type === 'reload';
+        if (location.pathname.indexOf('/pages/') < 0 && (again || (!internal && !reload)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
+      } catch (e) {}
+      // Arriving on Home at a section (the Work link from another page): land there at once, with no entrance
+      // animations and no smooth scroll, so the page does not load at the top and then slide down.
+      try {
+        if (location.pathname.indexOf('/pages/') < 0 && location.hash && !d.classList.contains('intro-on')) {
+          d.classList.add('jump', 'jump-scroll', 'jump-hold');
+          // The browser scrolls to the section only after the page has loaded, so the top of Home showed first.
+          // Keep the page hidden, jump to the section as soon as it exists, then show it.
+          var land = function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView({ behavior: 'instant' }); };
+          document.addEventListener('DOMContentLoaded', function () { land(); d.classList.remove('jump-hold'); });
+          addEventListener('load', function () { land(); requestAnimationFrame(function () { d.classList.remove('jump-scroll'); }); });
+          setTimeout(function () { d.classList.remove('jump-hold'); }, 1500);
+        }
+      } catch (e) {}
     })();
   </script>
 
@@ -36,6 +57,7 @@
           <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
         <div class="nav__tools">
+          <a class="intro-replay" href="../index.html?intro" aria-label="Replay the opening" title="Replay the opening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l3 5 3-5"/><rect x="5" y="8" width="14" height="14" rx="2.5"/><circle cx="12" cy="13" r="1.2"/><path d="M9 18.5h6"/></svg></a>
           <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound off">
             <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
             <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>

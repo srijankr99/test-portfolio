@@ -43,12 +43,17 @@
 
 /* Name link, top left (desktop): the word "Srijan" in place of a picture. */
 .nav__home {
+  transition: color var(--dur-fast);
   position: absolute; left: var(--page-pad); top: 50%; transform: translateY(-50%); display: none;
   font: var(--fw-medium) var(--text-ui) / 1 var(--font-sans); color: var(--color-ink); text-decoration: none;
 }
-@media (min-width: 810px) { .nav__home { display: block; } }/* Icon buttons inside the pill: sound and theme */
+@media (min-width: 810px) { .nav__home { display: block; } }
+/* On the hero the name itself is the selected item, in red (no dot). */
+.nav__home[aria-current] { color: var(--color-nav-current); }/* Icon buttons inside the pill: sound and theme */
 .nav__tools { display: flex; margin-left: var(--space-1); }
 .nav__tools button { appearance: none; border: 0; background: transparent; cursor: pointer; position: relative; width: 37px; height: 37px; padding: 0; display: grid; place-items: center; }
+.nav__tools .intro-replay { appearance: none; border: 0; background: transparent; cursor: pointer; position: relative; width: 37px; height: 37px; padding: 0; display: grid; place-items: center; color: var(--color-text-muted); transition: color var(--dur-fast); }
+.nav__tools .intro-replay:hover, .nav__tools .intro-replay:focus-visible { color: var(--color-ink); }
 .nav__tools svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: transform var(--dur-ui) var(--ease-spring), opacity var(--dur-ui); }
 .nav__tools button:active svg { transform: scale(0.9); }
 

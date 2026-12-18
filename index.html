@@ -14,6 +14,27 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
+      // Home page opening (see assets/js/modules/intro.js). It plays on every real visit to Home: a typed address
+      // or a link from elsewhere, or the replay icon (?intro). A refresh and clicking around inside the site skip it.
+      try {
+        var nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var internal = document.referrer && document.referrer.indexOf(location.origin) === 0;
+        var again = /[?&]intro/.test(location.search), reload = nv && nv.type === 'reload';
+        if (location.pathname.indexOf('/pages/') < 0 && (again || (!internal && !reload)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
+      } catch (e) {}
+      // Arriving on Home at a section (the Work link from another page): land there at once, with no entrance
+      // animations and no smooth scroll, so the page does not load at the top and then slide down.
+      try {
+        if (location.pathname.indexOf('/pages/') < 0 && location.hash && !d.classList.contains('intro-on')) {
+          d.classList.add('jump', 'jump-scroll', 'jump-hold');
+          // The browser scrolls to the section only after the page has loaded, so the top of Home showed first.
+          // Keep the page hidden, jump to the section as soon as it exists, then show it.
+          var land = function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView({ behavior: 'instant' }); };
+          document.addEventListener('DOMContentLoaded', function () { land(); d.classList.remove('jump-hold'); });
+          addEventListener('load', function () { land(); requestAnimationFrame(function () { d.classList.remove('jump-scroll'); }); });
+          setTimeout(function () { d.classList.remove('jump-hold'); }, 1500);
+        }
+      } catch (e) {}
     })();
   </script>
 
@@ -27,15 +48,16 @@
 
   <header class="nav">
     <div class="container nav__bar">
-      <a class="nav__home" href="index.html" aria-label="Srijan, home">Srijan</a>
+      <a class="nav__home" href="index.html" aria-current="page" aria-label="Srijan, home">Srijan</a>
       <nav class="nav__pill" aria-label="Main">
         <ul class="nav__links">
-          <li><a href="index.html#work" aria-current="page">Work</a></li>
+          <li><a href="index.html#work">Work</a></li>
           <li><a href="pages/experiments.html">Experiments</a></li>
           <li><a href="pages/about.html">About</a></li>
           <li><a href="pages/contact.html">Contact</a></li>
         </ul>
         <div class="nav__tools">
+          <a class="intro-replay" href="index.html?intro" aria-label="Replay the opening" title="Replay the opening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l3 5 3-5"/><rect x="5" y="8" width="14" height="14" rx="2.5"/><circle cx="12" cy="13" r="1.2"/><path d="M9 18.5h6"/></svg></a>
           <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound off">
             <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
             <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
@@ -48,6 +70,7 @@
       </nav>
     </div>
   </header>
+  <script>/* arriving at #work from another page: mark Work, not the name, before the first paint */(function(){var h=location.hash;if(!h)return;var a=document.querySelector('.nav__links a[href$="' + h + '"]');if(!a)return;var c=document.querySelectorAll('.nav [aria-current]');for(var i=0;i<c.length;i++)c[i].removeAttribute('aria-current');a.setAttribute('aria-current','page');})();</script>
 
   <main id="main">
     <!-- HERO: avatar, name, description and two buttons on the left; the ID card hangs from the top of the page on the right -->
@@ -162,9 +185,9 @@
           <a class="see-all" href="pages/experiments.html">See all experiments <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <ul class="craft-grid">
-          <li data-reveal><button class="craft-tile craft-tile--violet" type="button" data-craft aria-haspopup="dialog"><span class="craft-tile__media"><span class="craft-tile__name">Smara</span></span><span class="craft-tile__kind">Brand identity</span><span class="craft-tile__cta">View details</span></button><template class="craft-detail"><h2>Smara</h2><p>An end-to-end identity for an Indian heritage luxury house, covering logo, typography, colour, patterns and packaging.</p><ul class="craft-dialog__tags"><li>Branding</li><li>Identity</li><li>Packaging</li></ul><a class="btn btn--primary" href="https://www.behance.net/gallery/253194689/Smara-Brand-Identity" target="_blank" rel="noopener">See it on Behance <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></template></li>
-          <li data-reveal><button class="craft-tile craft-tile--green" type="button" data-craft aria-haspopup="dialog"><span class="craft-tile__media"><span class="craft-tile__name">USDT Marketplace</span></span><span class="craft-tile__kind">Redesign</span><span class="craft-tile__cta">View details</span></button><template class="craft-detail"><h2>USDT Marketplace</h2><p>A product and website redesign that makes a USDT marketplace simpler and more intuitive, from UX and responsive UI to the brand system and the Framer build.</p><ul class="craft-dialog__tags"><li>Fintech</li><li>Web3</li><li>Framer</li></ul><a class="btn btn--primary" href="https://medium.com/@srijankr99/redesigning-usdt-marketplace-97775bef2458" target="_blank" rel="noopener">Read the case on Medium <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></template></li>
-          <li data-reveal><button class="craft-tile craft-tile--blue" type="button" data-craft aria-haspopup="dialog"><span class="craft-tile__media"><span class="craft-tile__name">Zyrro</span></span><span class="craft-tile__kind">Brand and website</span><span class="craft-tile__cta">View details</span></button><template class="craft-detail"><h2>Zyrro</h2><p>Spend USDT as rupees on any UPI app. A brand and a website for a 2026 payments idea.</p><ul class="craft-dialog__tags"><li>Brand</li><li>Web</li><li>Fintech</li></ul><a class="btn btn--primary" href="https://srijan.framer.website/zyrro" target="_blank" rel="noopener">Visit the project <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></template></li>
+          <li data-reveal><button class="craft-tile craft-tile--violet" type="button" data-craft aria-haspopup="dialog"><span class="craft-tile__media"><span class="craft-tile__name">Smara</span></span><span class="craft-tile__kind">Brand identity</span></button><template class="craft-detail"><h2>Smara</h2><p>An end-to-end identity for an Indian heritage luxury house, covering logo, typography, colour, patterns and packaging.</p><ul class="craft-dialog__tags"><li>Branding</li><li>Identity</li><li>Packaging</li></ul><a class="btn btn--primary" href="https://www.behance.net/gallery/253194689/Smara-Brand-Identity" target="_blank" rel="noopener">See it on Behance <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></template></li>
+          <li data-reveal><button class="craft-tile craft-tile--green" type="button" data-craft aria-haspopup="dialog"><span class="craft-tile__media"><span class="craft-tile__name">USDT Marketplace</span></span><span class="craft-tile__kind">Redesign</span></button><template class="craft-detail"><h2>USDT Marketplace</h2><p>A product and website redesign that makes a USDT marketplace simpler and more intuitive, from UX and responsive UI to the brand system and the Framer build.</p><ul class="craft-dialog__tags"><li>Fintech</li><li>Web3</li><li>Framer</li></ul><a class="btn btn--primary" href="https://medium.com/@srijankr99/redesigning-usdt-marketplace-97775bef2458" target="_blank" rel="noopener">Read the case on Medium <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></template></li>
+          <li data-reveal><button class="craft-tile craft-tile--blue" type="button" data-craft aria-haspopup="dialog"><span class="craft-tile__media"><span class="craft-tile__name">Zyrro</span></span><span class="craft-tile__kind">Brand and website</span></button><template class="craft-detail"><h2>Zyrro</h2><p>Spend USDT as rupees on any UPI app. A brand and a website for a 2026 payments idea.</p><ul class="craft-dialog__tags"><li>Brand</li><li>Web</li><li>Fintech</li></ul><a class="btn btn--primary" href="https://srijan.framer.website/zyrro" target="_blank" rel="noopener">Visit the project <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></template></li>
         </ul>
       </div>
     </section>

@@ -153,6 +153,9 @@
 .js .id-hang:not(.is-in) { transform: translateY(-135%); }
 
 .id-hang.is-in { animation: id-drop 3s linear 0.5s both; }
+/* arrived from the intro overlay: already in place, so no drop-in, and the idle sway starts soon after */
+.id-hang.no-drop.is-in { animation: none; }
+.id-hang.no-drop.is-in .id-hang__sway, .id-hang.no-drop.is-in .id-hang__drift { animation-delay: 0.3s; }
 .id-hang.is-in .id-hang__sway  { animation: id-sway 6s ease-in-out 3.2s infinite both; }
 .id-hang.is-in .id-hang__drift { animation: id-drift 9s ease-in-out 3.2s infinite both; }
 .id-hang__nudge.is-nudged { animation: id-nudge 1.7s ease-out; }

@@ -14,6 +14,27 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
+      // Home page opening (see assets/js/modules/intro.js). It plays on every real visit to Home: a typed address
+      // or a link from elsewhere, or the replay icon (?intro). A refresh and clicking around inside the site skip it.
+      try {
+        var nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var internal = document.referrer && document.referrer.indexOf(location.origin) === 0;
+        var again = /[?&]intro/.test(location.search), reload = nv && nv.type === 'reload';
+        if (location.pathname.indexOf('/pages/') < 0 && (again || (!internal && !reload)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
+      } catch (e) {}
+      // Arriving on Home at a section (the Work link from another page): land there at once, with no entrance
+      // animations and no smooth scroll, so the page does not load at the top and then slide down.
+      try {
+        if (location.pathname.indexOf('/pages/') < 0 && location.hash && !d.classList.contains('intro-on')) {
+          d.classList.add('jump', 'jump-scroll', 'jump-hold');
+          // The browser scrolls to the section only after the page has loaded, so the top of Home showed first.
+          // Keep the page hidden, jump to the section as soon as it exists, then show it.
+          var land = function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView({ behavior: 'instant' }); };
+          document.addEventListener('DOMContentLoaded', function () { land(); d.classList.remove('jump-hold'); });
+          addEventListener('load', function () { land(); requestAnimationFrame(function () { d.classList.remove('jump-scroll'); }); });
+          setTimeout(function () { d.classList.remove('jump-hold'); }, 1500);
+        }
+      } catch (e) {}
     })();
   </script>
 
@@ -36,6 +57,7 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="nav__tools">
+          <a class="intro-replay" href="../index.html?intro" aria-label="Replay the opening" title="Replay the opening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2l3 5 3-5"/><rect x="5" y="8" width="14" height="14" rx="2.5"/><circle cx="12" cy="13" r="1.2"/><path d="M9 18.5h6"/></svg></a>
           <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound off">
             <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
             <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
@@ -245,33 +267,6 @@
             <a class="tool-card" href="https://www.behance.net/Srijan99" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/socials/behance.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Behance</span><span class="tool-card__sub">srijan_behance</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a class="tool-card" href="https://medium.com/@srijankr99" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/socials/medium.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Medium</span><span class="tool-card__sub">srijan_99</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a class="tool-card" href="https://dribbble.com/Srijan_09" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/socials/dribbble.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Dribbble</span><span class="tool-card__sub">srijan_09</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT DETAILS (source: resume) -->
-    <section class="section" aria-labelledby="reach-title">
-      <div class="container section__inner">
-        <div class="section-head"><h2 id="reach-title">Get in touch <span class="muted">hiring, a project, or just a hello</span></h2></div>
-        <div class="reach" data-reveal>
-          <div class="reach__list">
-            <button class="reach-card" type="button" data-copy="srijankr99@gmail.com" aria-label="Copy email address srijankr99@gmail.com">
-              <svg class="reach-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-              <span class="reach-card__text"><span class="reach-card__label">Email</span><span class="reach-card__value">srijankr99@gmail.com</span></span>
-              <svg class="reach-card__end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-            </button>
-            <a class="reach-card" href="https://www.linkedin.com/in/srijan-25b486215/" target="_blank" rel="noopener">
-              <svg class="reach-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 10.5V16M8 7.8v.1M12 16v-5.5M12 13c0-1.5 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg>
-              <span class="reach-card__text"><span class="reach-card__label">LinkedIn</span><span class="reach-card__value">srijan_1734</span></span>
-              <svg class="reach-card__end" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            </a>
-          </div>
-          <div class="reach__cta">
-            <svg class="reach__cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-            <h3>Have something in mind?</h3>
-            <p>Tell me about the project, the team or the idea. I read every message.</p>
-            <a class="btn btn--inverse" href="contact.html">Get in touch <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
         </div>
       </div>
     </section>

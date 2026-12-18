@@ -7,6 +7,22 @@ export function initNav() {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // Home: the name is selected while the hero is on screen, and "Work" once the work section has come up.
+  const work = document.getElementById('work');
+  const workLink = nav.querySelector('.nav__links a[href$="#work"]');
+  const nameLink = nav.querySelector('.nav__home');
+  if (work && workLink && nameLink && document.querySelector('.hero')) {
+    const mark = () => {
+      const inWork = work.getBoundingClientRect().top <= window.innerHeight * 0.45;
+      const on = inWork ? workLink : nameLink, off = inWork ? nameLink : workLink;
+      on.setAttribute('aria-current', 'page');
+      off.removeAttribute('aria-current');
+    };
+    mark();
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+  }
+
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if (!targets.length || !('IntersectionObserver' in window)) return;

@@ -1,0 +1,73 @@
+/* intro.css: the Home page opening (see assets/js/modules/intro.js).
+   Only active while <html> carries `intro-on` (set by an inline script on the first Home visit of a session). */
+
+/* While the intro runs: no scrolling, the hero text waits, the real card is hidden but still laid out (so its
+   position can be measured), and it never plays its own drop-in. */
+html.intro-on { overflow: hidden; }
+.intro-on .hero-anim { animation: none; opacity: 0; }
+.intro-hold .id-stage { visibility: hidden; }
+.intro-hold .id-hang { transform: none !important; animation: none !important; }
+
+.intro { position: fixed; inset: 0; z-index: 300; overflow: hidden; }
+.intro.is-open { pointer-events: none; }
+.intro__bg { position: absolute; inset: 0; background: var(--color-bg); transition: opacity 0.9s var(--ease-ui) 0.1s; }
+.intro.is-open .intro__bg { opacity: 0; }
+
+.intro__card {
+  position: absolute; left: 0; top: 0; width: 19rem; transform-origin: 0 0;
+  touch-action: none; cursor: grab; will-change: transform;
+}
+.intro__card.is-dragging { cursor: grabbing; }
+.intro__card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 8px; border-radius: 6px; }
+.intro__card .id-card-wrap { pointer-events: none; }
+
+/* idle: the card sways gently on its strap until someone grabs it */
+.intro__sway { transform-origin: 50% 0; animation: intro-sway 5.5s ease-in-out infinite; }
+.intro__card.is-dragging .intro__sway,
+.intro.is-open .intro__sway { animation: none; }
+@keyframes intro-sway { 0%, 100% { rotate: -1.8deg; } 50% { rotate: 1.8deg; } }
+
+.intro__lanyard { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--color-strap); }
+
+.intro__hint {
+  position: absolute; left: 0; right: 0; bottom: 2.25rem; margin: 0; display: grid; justify-items: center; gap: 4px;
+  font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted); letter-spacing: 0.02em;
+  pointer-events: none; transition: opacity 0.3s var(--ease-ui);
+}
+.intro__hint svg { width: 18px; height: 18px; animation: intro-bob 1.6s ease-in-out infinite; }
+.intro__hint.is-gone { opacity: 0; }
+@keyframes intro-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(5px); } }
+
+.intro__skip {
+  position: absolute; right: var(--page-pad); bottom: 2rem; appearance: none; border: 0; background: none; cursor: pointer;
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg);
+  font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted);
+  transition: color var(--dur-fast), opacity 0.3s;
+}
+.intro__skip:hover { color: var(--color-ink); }
+.intro__skip.is-gone { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__sway, .intro__hint svg { animation: none; }
+}
+
+/* When the card is let go, the hero text comes up from well below the fold, one line after another. */
+.intro-rise .hero-anim {
+  animation: intro-rise 1.15s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 200ms);
+}
+@keyframes intro-rise { from { opacity: 0; transform: translateY(170px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .intro-rise .hero-anim { animation: none; } }
+
+/* Arriving on Home at a section (Work from another page): everything is already in place, nothing animates in. */
+html.jump-scroll { scroll-behavior: auto; }
+.jump .hero-anim { animation: none; opacity: 1; transform: none; }
+.js.jump .id-hang:not(.is-in) { transform: none; }
+.jump .id-hang.is-in { animation: none; }
+.jump .id-hang.is-in .id-hang__sway, .jump .id-hang.is-in .id-hang__drift { animation-delay: 0.3s; }
+.jump-hold main, .jump-hold .footer { visibility: hidden; }
+
+/* While the opening is up, the nav is not shown (it would sit over the card, and the page-change transition paints it on top of everything). It fades in when the card is pulled. */
+.nav { transition: opacity 0.5s ease; }
+.intro-on .nav { opacity: 0; pointer-events: none; view-transition-name: none; }
+.intro-on .nav__links a[aria-current]::after, .intro-on .nav__home { view-transition-name: none; }
