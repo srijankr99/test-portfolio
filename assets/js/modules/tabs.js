@@ -1,7 +1,14 @@
-// tabs.js: accessible tab switcher (click, arrow keys). Markup: role="tablist" > role="tab" with aria-controls.
+// tabs.js: accessible tab switcher (click, arrow keys) with a sliding thumb.
+// Markup: role="tablist" > role="tab" with aria-controls. The thumb is drawn by CSS from --thumb-x / --thumb-w.
 export function initTabs() {
   document.querySelectorAll('[role="tablist"]').forEach((list) => {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
+
+    const place = () => {
+      const on = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+      list.style.setProperty('--thumb-x', on.offsetLeft + 'px');
+      list.style.setProperty('--thumb-w', on.offsetWidth + 'px');
+    };
 
     const select = (tab) => {
       tabs.forEach((t) => {
@@ -10,6 +17,7 @@ export function initTabs() {
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
+      place();
     };
 
     tabs.forEach((tab, i) => {
@@ -23,5 +31,11 @@ export function initTabs() {
         if (next) { e.preventDefault(); next.focus(); select(next); }
       });
     });
+
+    place();
+    window.addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    // switch the slide animation on only after the first placement, so it does not slide in from 0
+    requestAnimationFrame(() => requestAnimationFrame(() => list.classList.add('is-ready')));
   });
 }

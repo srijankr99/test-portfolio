@@ -1,8 +1,8 @@
-/* id-card.css â€” hanging ID card in the About section.
-   Layer stack (outside â†’ in), each with its own transform so animations never fight:
-     .id-stage            clips the drop-in from above
-     .id-hang             one-time DROP (springy overshoot)
-     .id-hang__sway       idle SWAY: rotateZ Â±2.5Â° around the strap's top anchor (6s)
+/* id-card.css: the ID card that hangs from the top of the home hero.
+   Layer stack (outside to in), each with its own transform so animations never fight:
+     .id-stage            clips the drop-in from above (top edge only)
+     .id-hang             one-time DROP (soft bounce)
+     .id-hang__sway       idle SWAY: rotateZ +/-2.5deg around the strap's top anchor (6s)
      .id-hang__drift      idle DRIFT: small rotateY + translateX (9s, different length = organic)
      .id-hang__nudge      HOVER swing (damped), triggered by id-card.js
    All layers pivot at top-centre (the anchor). */
@@ -86,22 +86,21 @@
 
 /* header */
 .id-card__head { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 1.9rem; }
-.id-card__brand { font-weight: var(--weight-medium); font-size: 1.4rem; line-height: 1; }
+.id-card__brand { font-weight: var(--fw-medium); font-size: 1.4rem; line-height: 1; }
 .id-card__pill {
   display: inline-block; margin-top: var(--space-2);
-  font-size: 0.65rem; font-family: var(--font-sans);
-  border: 1px solid var(--color-accent); color: var(--color-accent-text); border-radius: 999px; padding: 0.1rem 0.6rem;
+  font-size: 0.65rem; font-weight: var(--fw-semibold);
+  border: 1px solid var(--color-card-soft); color: var(--color-card-soft); border-radius: 999px; padding: 0.1rem 0.6rem;
 }
 .id-card__mark { width: 3.2rem; height: 3.2rem; flex: none; }
 
 /* mono labels */
 .id-label {
-  font-family: var(--font-mono);
   font-size: 0.6rem; line-height: 1.35;
   letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--color-card-soft);
 }
-.id-value { font-family: var(--font-mono); font-size: 0.68rem; line-height: 1.35; text-transform: uppercase; font-weight: 600; }
+.id-value { font-family: var(--font-sans); font-size: 0.68rem; line-height: 1.35; text-transform: uppercase; font-weight: 600; }
 
 .id-card__tagline { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 
@@ -110,7 +109,7 @@
 .id-photo {
   position: relative; aspect-ratio: 1 / 1.02;
   border-radius: 3px; overflow: hidden;
-  background: var(--color-accent);
+  background: var(--color-card-photo);
 }
 .id-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .id-photo__tag {
@@ -119,7 +118,7 @@
 }
 
 /* name block */
-.id-card__name { font-size: 2rem; line-height: 1; margin-bottom: var(--space-1); }
+.id-card__name { font: var(--fw-semibold) 1.75rem / 1 var(--font-sans); margin-bottom: var(--space-1); }
 .id-card__role { font-size: 0.85rem; color: var(--color-card-soft); }
 
 /* data row */
@@ -135,7 +134,7 @@
     repeating-linear-gradient(90deg, var(--color-card-ink) 0 1px, transparent 1px 7px),
     repeating-linear-gradient(90deg, var(--color-card-ink) 0 3px, transparent 3px 13px);
 }
-.id-card__number { margin-top: var(--space-2); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; }
+.id-card__number { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 0.62rem; letter-spacing: 0.14em; }
 .id-card__scan { text-align: left; font-size: 0.55rem; }
 .id-card__scan svg { width: 1.4rem; height: 1.4rem; margin-top: var(--space-1); }
 
@@ -186,19 +185,17 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (min-width: 1024px) {
-  .id-stage { justify-items: center; }
-}
 
 
-/* Coral accents + brand mark colours (all from tokens) */
-.id-mark-a { fill: var(--color-accent); }
-.id-mark-b { fill: var(--color-mint); }
+
+/* Brand mark and accents (all from tokens) */
+.id-mark-a { fill: var(--grad-orchid); }
+.id-mark-b { fill: var(--grad-sky); }
 .id-mark-c { fill: var(--color-card-ink); }
-.id-card__head { border-top: 5px solid var(--color-accent); }
-.id-card__number, .id-card__scan { color: var(--color-accent-text); }
+.id-card__head { border-top: 5px solid var(--color-card-ink); }
+.id-card__number, .id-card__scan { color: var(--color-card-soft); }
 .id-photo__tag { color: var(--color-card-ink); }
-.id-card__role { color: var(--color-accent-text); }
+.id-card__role { color: var(--color-card-soft); }
 
 /* Shine: a soft diagonal band sweeping top-left to bottom-right on a loop */
 .id-photo::after {

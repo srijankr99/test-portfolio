@@ -1,0 +1,31 @@
+/* Tool card: icon, name, subtitle, with an arrow that rotates in on hover (the subtitle fades out).
+   Used for side projects. Grid: 3 columns on desktop, 2 on tablet, 1 on mobile, 16px gaps. */
+.tool-grid { display: grid; gap: var(--grid-gap); }
+@media (min-width: 810px) { .tool-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1280px) { .tool-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.tool-card {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: 10px 12px 10px 10px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  text-decoration: none; color: var(--color-ink);
+}
+.tool-card__lead { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.tool-card__icon {
+  flex: none; width: 45px; height: 44px; border-radius: var(--radius-sm);
+  display: grid; place-items: center;
+  background: var(--color-bg);
+  font: var(--fw-semibold) var(--text-h4) / 1 var(--font-sans);
+}
+.tool-card__text { display: grid; gap: 3px; min-width: 0; }
+.tool-card__name { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); }
+.tool-card__sub { font-size: var(--text-meta); line-height: var(--lh-meta); color: var(--color-text-muted); transition: opacity var(--dur-ui) var(--ease-spring); }
+.tool-card__arrow {
+  flex: none; width: 21px; height: 21px; color: var(--color-text-muted);
+  opacity: 0; transform: rotate(50deg);
+  transition: opacity var(--dur-ui) var(--ease-spring), transform var(--dur-ui) var(--ease-spring);
+}
+.tool-card:hover .tool-card__arrow, .tool-card:focus-visible .tool-card__arrow { opacity: 1; transform: rotate(0); }
+.tool-card:hover .tool-card__sub, .tool-card:focus-visible .tool-card__sub { opacity: 0; }
+@media (hover: none) { .tool-card__arrow { opacity: 1; transform: none; } .tool-card__sub { opacity: 1 !important; } }

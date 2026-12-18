@@ -12,8 +12,7 @@ export function initIdCard() {
   if (stage) {
     const fit = () => {
       stage.style.zoom = 1;
-      const navH = document.querySelector('.nav')?.offsetHeight || 0;
-      const room = window.innerHeight - navH - 24;
+      const room = window.innerHeight - 24;   // the strap starts at the very top of the page
       const scale = Math.min(1, room / stage.scrollHeight);
       stage.style.zoom = scale.toFixed(3);
     };

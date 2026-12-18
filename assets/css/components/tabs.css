@@ -1,26 +1,34 @@
-/* Tab switcher: a soft pill track with a raised active tab. Behaviour in modules/tabs.js. */
+/* Tab switcher: the same glass pill as the nav. A thumb slides under the selected tab (positioned by modules/tabs.js). */
 .tabs {
-  display: inline-flex; gap: var(--space-1);
-  padding: var(--space-1);
-  border-radius: 999px;
-  background: var(--color-track);
+  position: relative;
+  display: inline-flex; justify-self: start;
+  padding: 4px;
+  border-radius: var(--radius-xl);
+  background: var(--color-nav-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
   max-width: 100%; overflow-x: auto;
 }
+.tabs::before {
+  content: ""; position: absolute; top: 4px; bottom: 4px; left: 0;
+  width: var(--thumb-w, 0px); transform: translateX(var(--thumb-x, 0px));
+  border-radius: var(--radius-lg); background: var(--color-bg);
+}
+.tabs.is-ready::before { transition: transform var(--dur-ui) var(--ease-spring), width var(--dur-ui) var(--ease-spring); }
 .tabs [role="tab"] {
+  position: relative; z-index: 1;
   appearance: none; border: 0; cursor: pointer;
-  padding: var(--space-2) var(--space-5);
-  border-radius: 999px;
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-lg);
   background: transparent;
-  color: var(--color-ink-faint);
-  font: inherit; font-size: var(--text-sm); white-space: nowrap;
-  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-fast), box-shadow var(--dur-base);
+  color: var(--color-text-nav);
+  font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); white-space: nowrap;
+  transition: color var(--dur-fast);
 }
 .tabs [role="tab"]:hover { color: var(--color-ink); }
-.tabs [role="tab"][aria-selected="true"] {
-  background: var(--color-surface); color: var(--color-ink);
-  box-shadow: 0 1px 3px rgb(var(--color-shadow) / 0.12);
-}
-.tabpanel { margin-top: var(--space-7); animation: tab-in var(--dur-base) var(--ease-out); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--color-ink); }
+.tabpanel { display: grid; gap: var(--space-7); animation: tab-in var(--dur-ui) var(--ease-out-soft); }
+.tabpanel > h3 { margin-bottom: calc(-1 * var(--space-5)); }
 .tabpanel[hidden] { display: none; }
 @keyframes tab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tabpanel { animation: none; } }

@@ -1,37 +1,34 @@
-/* Rows: the one list pattern used for experience, side projects, writing and contact details.
-   Left = muted meta (date, year, label). Right = the thing itself. Lots of air, no boxes. */
+/* Lists. Three patterns, all separated by 1px dashed hairlines:
+   .role  : stacked entry (title, meta line, description). Experience, writing, hobbies.
+   .rows  : label on the left, value on the right. Contact details.
+   Tool cards live in tool-card.css. */
+
+/* Role / entry */
+.roles { display: grid; }
+.role { display: grid; gap: 10px; padding-block: var(--space-5); border-bottom: 1px dashed var(--color-border); text-decoration: none; }
+.role:first-child { padding-top: 0; }
+.role:last-child { border-bottom: 0; padding-bottom: 0; }
+.role__head { display: grid; gap: var(--space-2); }
+.role__title { display: flex; flex-wrap: wrap; gap: 6px; font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); color: var(--color-ink); }
+.role__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: var(--text-meta); line-height: var(--lh-meta); color: var(--color-text-muted); font-feature-settings: var(--font-features); }
+.role__meta > * + *::before { content: ""; display: inline-block; width: 3px; height: 7px; margin-right: 10px; border-radius: 14px; background: var(--color-border); vertical-align: middle; }
+.role__desc { max-width: 960px; color: var(--color-text-muted); }
+a.role:hover .role__title { color: var(--color-accent); }
+a.role .role__title { transition: color var(--dur-fast); }
+@media (max-width: 809.98px) { .role { padding-block: 14px; } .role__meta { font-size: var(--text-body); line-height: var(--lh-body); } }
+
+/* Rows: label and value */
 .rows { display: grid; }
 .row {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: var(--space-4);
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
   padding-block: var(--space-5);
-  align-items: baseline;
-  color: var(--color-ink);
-  text-decoration: none;
-  font-size: var(--text-base);
+  border-bottom: 1px dashed var(--color-border);
+  color: var(--color-ink); text-decoration: none;
 }
-.row__meta { color: var(--color-ink-faint); font-size: var(--text-sm); }
+.row:first-child { border-top: 1px dashed var(--color-border); }
+.row__meta { font-size: var(--text-meta); line-height: var(--lh-meta); color: var(--color-text-muted); }
 .row__main { text-align: right; display: grid; gap: var(--space-1); justify-items: end; }
-.row__sub { color: var(--color-ink-faint); font-size: var(--text-sm); }
-a.row { transition: color var(--dur-fast); }
-a.row:hover .row__title { color: var(--color-accent-text); }
-.row__title { transition: color var(--dur-fast); }
-
-/* Expandable row (details/summary, no JS) */
-details.row-wrap { display: block; }
-details.row-wrap > summary { list-style: none; cursor: pointer; }
-details.row-wrap > summary::-webkit-details-marker { display: none; }
-details.row-wrap > summary .row__title::after {
-  content: "+"; display: inline-block; margin-left: var(--space-3);
-  color: var(--color-ink-faint); transition: transform var(--dur-base) var(--ease-out);
-}
-details.row-wrap[open] > summary .row__title::after { content: "\2212"; }
-details.row-wrap > summary:hover .row__title { color: var(--color-accent-text); }
-.row__detail {
-  margin-left: calc(33.333% + var(--space-3));
-  padding-bottom: var(--space-5);
-  color: var(--color-ink-soft); font-size: var(--text-sm); max-width: 32rem;
-}
-@media (max-width: 639px) { .row__detail { margin-left: 0; } }
-
+.row__title { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); transition: color var(--dur-fast); }
+.row__sub { font-size: var(--text-meta); color: var(--color-text-muted); }
+a.row:hover .row__title { color: var(--color-accent); }
 .rows__label { margin-top: var(--space-7); margin-bottom: var(--space-2); }

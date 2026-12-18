@@ -1,40 +1,66 @@
-/* layout.css: containers, section spacing, grids. Mobile-first: 640px and 1024px. */
+/* layout.css: containers, section rhythm, hero and grids.
+   Breakpoints: tablet from 810px, desktop from 1280px (mobile first). */
 .container {
   width: 100%;
-  max-width: var(--container);
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: var(--page-pad);
 }
 .measure { max-width: 46rem; margin-inline: auto; }   /* narrow reading column */
 
-.section { padding-block: var(--section-gap); }
-.section-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-8);
+/* Section: hairline on top (as wide as the content), 80px above and below, 40px between title and content. */
+.section { padding-block: 0 var(--section-pad-y); }
+.section::before {
+  content: "";
+  display: block;
+  width: calc(100% - 2 * var(--page-pad));
+  max-width: calc(var(--container-max) - 2 * var(--page-pad));
+  margin: 0 auto var(--section-pad-y);
+  border-top: 1px solid var(--color-border);
 }
+.section__inner { display: grid; gap: var(--section-title-gap); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
 
-/* Hero: text + one visual. Mobile: visual first. Desktop (1024px): text left, visual right.
-   DOM order is always text first (better for screen readers). */
-.hero { padding-block: var(--space-8) var(--section-gap); }
-/* The ID card hangs from the nav bar and always fits inside the first screen (id-card.js scales it). */
-.hero--hang { position: relative; z-index: 1; padding-top: 0; padding-bottom: 0; min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; margin-bottom: var(--space-9); }
-.hero__grid { display: grid; gap: var(--space-8); align-items: center; }
+/* Hero: avatar, name, one description, two buttons. The nav floats over its top edge. */
+.hero { position: relative; padding-block: var(--hero-pad-top) 60px; }
+.hero__grid { display: grid; gap: var(--space-6); align-items: center; }
 .hero__grid > .hero-visual,
 .hero__grid > .id-stage { order: -1; }
-.hero__copy { display: grid; justify-items: start; gap: var(--space-5); }
-.hero__copy h1 { margin-top: var(--space-2); }
-.hero__intro { max-width: 32rem; }
-.hero__meta { margin-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
-@media (min-width: 1024px) {
-  .hero__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-9); }
+.hero__copy { display: grid; justify-items: start; gap: var(--space-3); }
+.hero__avatar { width: 60px; height: 60px; border-radius: var(--radius-full); background: var(--color-surface); object-fit: cover; object-position: center top; margin-bottom: var(--space-2); }
+.hero__intro { max-width: 550px; color: var(--color-text-muted); }
+.hero__meta { margin-top: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.hero__tags { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-3); }
+
+/* Hero with the hanging ID card: fills the first screen; the card scales to fit (id-card.js). */
+.hero--hang { z-index: 1; padding-block: 0; min-height: 100svh; display: grid; align-items: center; margin-bottom: var(--space-8); }
+.hero--hang .hero__grid { padding-top: var(--hero-pad-top); }
+
+/* Wave-gradient glow behind the hero's top-right corner (CSS approximation of the reference shader) */
+.hero-glow {
+  position: absolute; inset: 0 0 auto 0; height: 543px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 60% at 55% 0%, color-mix(in srgb, var(--grad-orchid) 55%, transparent), transparent 70%),
+    radial-gradient(45% 70% at 95% 20%, color-mix(in srgb, var(--grad-sky) 75%, transparent), transparent 70%);
+  filter: blur(20px);
+  -webkit-mask: linear-gradient(30deg, transparent 38%, #000 72%), linear-gradient(0deg, transparent 39%, #000 68%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(30deg, transparent 38%, #000 72%), linear-gradient(0deg, transparent 39%, #000 68%);
+  mask-composite: intersect;
+  animation: glow-in 0.6s linear 0.1s both;
+}
+@keyframes glow-in { from { opacity: 0.001; } to { opacity: 1; } }
+
+@media (min-width: 810px) {
+  .hero__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); }
   .hero__grid > .hero-visual,
   .hero__grid > .id-stage { order: 0; }
+  .hero--hang .hero__grid { padding-top: 0; }
+}
+@media (min-width: 810px) and (max-width: 1279.98px) {
+  .hero__tags { gap: var(--space-3); }
 }
 
-/* Selected work */
-.work-grid { display: grid; gap: var(--space-7); }
-@media (min-width: 1024px) { .work-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-8); } }
-
-.hero__accent { font-style: italic; color: var(--color-accent-text); }
-.hero__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* Project grid: two columns from tablet up, 24px between columns, 40px between rows */
+.work-grid { display: grid; gap: var(--space-7) 24px; }
+@media (min-width: 810px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }

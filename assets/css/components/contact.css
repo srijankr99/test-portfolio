@@ -1,22 +1,22 @@
-/* Contact page */
-.contact { padding-block: var(--space-8) var(--section-gap); }
-.contact__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); }
-.contact__head h1 { font-size: var(--text-display); }
-.contact__arrow { width: clamp(2.5rem, 2rem + 4vw, 5rem); height: auto; flex: none; margin-top: var(--space-3); color: var(--color-accent); }
+/* Contact page: title, portrait on the pastel gradient, label/value rows. */
+.contact { padding-block: var(--hero-pad-top) var(--section-pad-y); }
+.contact__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); padding-top: var(--space-6); }
+.contact__arrow { width: 32px; height: 32px; flex: none; color: var(--color-ink); }
 
-.contact__grid { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
+.contact__grid { display: grid; gap: var(--space-7); margin-top: var(--space-7); }
 .contact__media {
   aspect-ratio: 4 / 5; max-width: 16rem;
-  border-radius: var(--radius-md);
-  background: var(--color-mint);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(70% 55% at 20% 0%, color-mix(in srgb, var(--grad-orchid) 85%, transparent), transparent 70%),
+    radial-gradient(80% 60% at 100% 25%, color-mix(in srgb, var(--grad-sky) 90%, transparent), transparent 70%),
+    var(--color-surface);
   overflow: hidden;
 }
 .contact__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.contact__body { display: grid; align-content: space-between; gap: var(--space-9); }
-.contact__rows { border-top: 1px solid var(--color-line); }
-.contact__rows .row { border-bottom: 1px solid var(--color-line); }
-.contact__foot { display: flex; justify-content: flex-end; font-size: var(--text-sm); color: var(--color-ink-faint); }
+.contact__body { display: grid; align-content: space-between; gap: var(--space-8); }
+.contact__foot { font-size: var(--text-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
 
-@media (min-width: 1024px) {
+@media (min-width: 810px) {
   .contact__grid { grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-8); }
 }

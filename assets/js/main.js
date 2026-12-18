@@ -7,6 +7,7 @@ import { initIdCard } from './modules/id-card.js';
 import { initTabs } from './modules/tabs.js';
 import { initSound } from './modules/sound.js';
 import { initCaseIndex } from './modules/case-index.js';
+import { initCopy } from './modules/copy.js';
 
 initTheme();
 initImageFallback();
@@ -16,3 +17,4 @@ initIdCard();
 initTabs();
 initSound();
 initCaseIndex();
+initCopy();

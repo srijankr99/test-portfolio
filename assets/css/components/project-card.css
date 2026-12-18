@@ -1,62 +1,37 @@
-/* Large, image-led work cards, tinted with each project's colour (--tint set inline). */
-.project-card {
-  display: grid; grid-template-rows: auto 1fr;
-  text-decoration: none;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  overflow: hidden;
-  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base);
-}
-.project-card:hover,
-.project-card:focus-visible {
-  transform: translateY(-8px);
-  border-color: var(--tint);
-  box-shadow: 0 22px 44px -16px rgb(var(--color-shadow) / 0.28);
-}
+/* Project card: a 4:3 media tile (20px radius) with a one-line caption under it.
+   Caption: title on the left, "Client · Year" on the right. 14px/600, muted. */
+.project-card { display: grid; gap: 8px; text-decoration: none; color: var(--color-text-muted); }
 
 .project-card__media {
   position: relative;
-  aspect-ratio: 16 / 9;
-  background: var(--tint);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--grad-sky), var(--grad-orchid));   /* shows while the image loads */
 }
 .project-card__media > img {
   width: 100%; height: 100%; object-fit: cover; object-position: center;
-  transition: transform var(--dur-slow) var(--ease-out);
+  transition: transform var(--dur-reveal) var(--ease-out-soft);
 }
-.project-card:hover .project-card__media > img { transform: scale(1.04); }
-.project-card__badge {
-  position: absolute; top: var(--space-4); left: var(--space-4);
-  background: var(--color-bg); color: var(--color-ink);
-  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase;
-  padding: 0.25rem 0.7rem; border-radius: 999px;
-}
+.project-card:hover .project-card__media > img,
+.project-card:focus-visible .project-card__media > img { transform: scale(1.03); }
 
-.project-card__body { padding: var(--space-5); display: grid; gap: var(--space-2); align-content: start; }
-.project-card__meta { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-faint); }
-.project-card__title {
-  font-size: var(--text-xl);
+.project-card__caption {
   display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+  font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans);
 }
-.project-card__arrow {
-  font-family: var(--font-sans); font-size: var(--text-lg);
-  color: var(--color-accent-text);
-  transition: transform var(--dur-base) var(--ease-out);
-}
-.project-card:hover .project-card__arrow { transform: translate(4px, -4px); }
-.project-card__desc { color: var(--color-ink-soft); font-size: var(--text-sm); max-width: 34rem; }
-.project-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.project-card__title { transition: color var(--dur-fast); }
+.project-card:hover .project-card__title, .project-card:focus-visible .project-card__title { color: var(--color-ink); }
+.project-card__meta { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.project-card__meta > * + *::before { content: ""; display: inline-block; width: 3px; height: 3px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 
 /* Placeholder artwork when no project image exists yet */
 .placeholder-art {
   display: grid; place-items: center;
   width: 100%; height: 100%;
-  font-family: var(--font-mono); font-size: var(--text-xs);
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--color-ink-faint);
+  font-size: var(--text-caption); font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
   background:
-    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--color-line) 60%, transparent) 14px 15px),
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--color-border) 60%, transparent) 14px 15px),
     var(--color-surface);
 }
