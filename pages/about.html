@@ -63,12 +63,17 @@
       </div>
     </section>
 
-    <!-- INTRO: portrait + story -->
+    <!-- INTRO: photo slider + story. To add a photo, copy a slide <li>; --pos is the crop focus point. -->
     <section class="section" aria-labelledby="intro-title">
       <div class="container section__inner">
         <div class="about-intro">
-          <div class="about-intro__media" data-reveal>
-            <img src="../assets/images/profile/srijan-portrait-cutout.png" data-fallbacks="../assets/images/profile/placeholder.svg" alt="Black and white portrait of Srijan, smiling, wearing glasses and a hoodie" width="997" height="1600">
+          <div class="photo-slider" data-slider data-reveal tabindex="0" aria-roledescription="carousel" aria-label="Photos of Srijan, use the arrow keys to browse">
+            <ul class="photo-slider__track">
+              <li class="photo-slider__slide"><img src="../assets/images/profile/srijan-portrait-cutout.png" alt="Black and white portrait of Srijan, smiling, wearing glasses and a hoodie" style="--pos: center top" width="997" height="1600" loading="eager" decoding="async"></li>
+              <li class="photo-slider__slide"><img src="../assets/images/about/moment-morning.jpg" alt="Srijan smiling in a green hoodie in soft morning light" style="--pos: 50% 22%" width="900" height="1903" loading="lazy" decoding="async"></li>
+              <li class="photo-slider__slide"><img src="../assets/images/about/moment-trail.jpg" alt="Srijan in sunglasses looking away on a sunlit mountain road" style="--pos: 45% 40%" width="900" height="1202" loading="lazy" decoding="async"></li>
+            </ul>
+            <div class="photo-slider__dots"></div>
           </div>
           <div class="about-intro__body" data-reveal>
             <h2 id="intro-title">Hi, I am Srijan. <span class="muted">Product Designer who tells a story through every product</span></h2>
@@ -90,79 +95,102 @@
       </div>
     </section>
 
-    <!-- SKILLS (source: resume) -->
+    <!-- DETAILS (source: resume) -->
+    <section class="section" aria-labelledby="details-title">
+      <div class="container section__inner">
+        <div class="section-head"><h2 id="details-title">Details <span class="muted">how to reach me, where I studied, where to find me</span></h2></div>
+        <div class="rows" data-reveal>
+          <a class="row" href="mailto:srijankr99@gmail.com"><span class="row__meta">Email</span><span class="row__main"><span class="row__title">srijankr99@gmail.com</span></span></a>
+          <a class="row" href="https://srijan.framer.website" target="_blank" rel="noopener"><span class="row__meta">Website</span><span class="row__main"><span class="row__title">srijan.framer.website ↗</span></span></a>
+          <a class="row" href="tel:+917717747440"><span class="row__meta">Phone</span><span class="row__main"><span class="row__title">(+91) 77177 47440</span></span></a>
+          <div class="row"><span class="row__meta">Address</span><span class="row__main"><span class="row__title">Bengaluru, IN</span></span></div>
+          <div class="row"><span class="row__meta">Education</span><span class="row__main"><span class="row__title">Bachelor of Design (B.Des)</span><span class="row__sub">NIFT Bengaluru</span></span></div>
+            <a class="row" href="https://www.behance.net/Srijan99" target="_blank" rel="noopener"><span class="row__meta">Behance</span><span class="row__main"><span class="row__title">srijan_behance ↗</span></span></a>
+            <a class="row" href="https://medium.com/@srijankr99" target="_blank" rel="noopener"><span class="row__meta">Medium</span><span class="row__main"><span class="row__title">srijan_99 ↗</span></span></a>
+            <a class="row" href="https://dribbble.com/Srijan_09" target="_blank" rel="noopener"><span class="row__meta">Dribbble</span><span class="row__main"><span class="row__title">srijan_09 ↗</span></span></a>
+            <a class="row" href="https://www.linkedin.com/in/srijan-25b486215/" target="_blank" rel="noopener"><span class="row__meta">LinkedIn</span><span class="row__main"><span class="row__title">srijan_1734 ↗</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE (source: resume) -->
+    <section class="section" aria-labelledby="exp-title">
+      <div class="container section__inner">
+        <div class="section-head"><h2 id="exp-title">Experience <span class="muted">where I have worked</span></h2></div>
+        <div class="exp-list">
+          <article class="exp-card exp-card--current" data-reveal>
+            <div class="exp-card__head"><p class="exp-card__role">Freelance Product Designer</p><h3 class="exp-card__company">Independent / Design Studio</h3></div>
+            <p class="exp-card__meta"><span>Oct 2025 to Present</span><span>Bengaluru, IN</span></p>
+            <p class="exp-card__desc">Worked across 7 to 8 independent projects in AI, B2B SaaS, fintech/Web3, web and brand. Alongside product design, developed hands-on understanding of the rapidly evolving AI landscape and integrated emerging AI capabilities into research, ideation and design workflows.</p>
+            <p class="exp-card__desc"><strong>RootX.AI (AI / B2B):</strong> sole designer across research, product flows, conversational interactions, prototyping and UI.</p>
+            <p class="exp-card__desc"><strong>USDT Marketplace (Fintech/Web3):</strong> product and website redesign spanning UX, responsive UI, brand system and Framer implementation.</p>
+            <p class="exp-card__desc"><strong>Smara (Brand Identity):</strong> end-to-end identity system covering logo, typography, colour, patterns and packaging.</p>
+          </article>
+          <article class="exp-card" data-reveal>
+            <div class="exp-card__head"><p class="exp-card__role">Product Designer</p><h3 class="exp-card__company">AIEdge Technologies</h3></div>
+            <p class="exp-card__meta"><span>Oct 2024 to Oct 2025, 1 yr</span><span>Hyderabad, IN</span></p>
+            <p class="exp-card__desc">Designed and evolved a UPSC preparation platform, focusing on intuitive user flows, scalable interfaces and seamless learning experiences.</p>
+            <p class="exp-card__desc">Worked across UX exploration, high-fidelity UI, prototyping, testing and developer handoff while collaborating with product and engineering.</p>
+          </article>
+          <article class="exp-card" data-reveal>
+            <div class="exp-card__head"><p class="exp-card__role">UI/UX Designer, then Product Designer</p><h3 class="exp-card__company">NearBuzz</h3></div>
+            <p class="exp-card__meta"><span>Aug 2022 to Oct 2024, 2 yrs 3 mos</span><span>Hyderabad, IN</span></p>
+            <p class="exp-card__desc">Progressed from UI/UX Designer to Product Designer, taking ownership of end-to-end design across multiple digital products.</p>
+            <p class="exp-card__desc">Designed experiences for UPDEED, UPSTAR and UPSC.pro, balancing usability, visual design and business requirements.</p>
+          </article>
+          <article class="exp-card" data-reveal>
+            <div class="exp-card__head"><p class="exp-card__role">Designer</p><h3 class="exp-card__company">Aquarelle India Pvt Ltd</h3></div>
+            <p class="exp-card__meta"><span>Nov 2020 to Apr 2021, 6 mos</span><span>Bengaluru, IN</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS (source: resume). Each skill has a small icon tile, like the "What I'm into" row on the reference. -->
     <section class="section" aria-labelledby="skills-title">
       <div class="container section__inner">
         <div class="section-head"><h2 id="skills-title">Skills <span class="muted">what I work with</span></h2></div>
         <div class="skill-groups">
           <div class="skill-group" data-reveal>
             <h3>Product and UX</h3>
-            <ul class="chips" aria-label="Product and UX skills">
-              <li class="chip">UX Research</li>
-              <li class="chip">UI Design</li>
-              <li class="chip">Design Systems</li>
-              <li class="chip">Wireframing</li>
-              <li class="chip">User Flows</li>
-              <li class="chip">Web Design</li>
-              <li class="chip">Responsive Design</li>
-              <li class="chip">Prototyping</li>
-              <li class="chip">Accessibility</li>
-              <li class="chip">Usability Testing</li>
+            <ul class="icon-row" aria-label="Product and UX skills">
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg></span>UX Research</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span>UI Design</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>Design Systems</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h6M7 12h10M7 16h4"/></svg></span>Wireframing</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a3 3 0 0 1 3 3v7"/></svg></span>User Flows</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18"/></svg></span>Web Design</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="10" rx="2"/><rect x="14" y="9" width="7" height="11" rx="2"/></svg></span>Responsive Design</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg></span>Prototyping</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4 9h16M12 9v5m0 0-3 6m3-6 3 6"/></svg></span>Accessibility</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>Usability Testing</li>
             </ul>
           </div>
           <div class="skill-group" data-reveal>
             <h3>AI and emerging design</h3>
-            <ul class="chips" aria-label="AI and emerging design skills">
-              <li class="chip">AI Workflow Integration</li>
-              <li class="chip">AI Design Tools</li>
-              <li class="chip">Prompt Engineering</li>
-              <li class="chip">Adaptive Interfaces</li>
-              <li class="chip">Design for Accessibility</li>
-              <li class="chip">Spatial Design</li>
-            </ul>
-          </div>
-          <div class="skill-group" data-reveal>
-            <h3>Tools</h3>
-            <ul class="chips" aria-label="Tools">
-              <li class="chip">Figma</li>
-              <li class="chip">Framer</li>
-              <li class="chip">FigJam</li>
-              <li class="chip">Jira</li>
-              <li class="chip">Photoshop</li>
+            <ul class="icon-row" aria-label="AI and emerging design skills">
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span>AI Workflow Integration</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>AI Design Tools</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Prompt Engineering</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>Adaptive Interfaces</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4 9h16M12 9v5m0 0-3 6m3-6 3 6"/></svg></span>Design for Accessibility</li>
+              <li class="icon-row__item"><span class="icon-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg></span>Spatial Design</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION (source: resume) -->
-    <section class="section" aria-labelledby="edu-title">
+    <!-- TOOLS (source: resume) -->
+    <section class="section" aria-labelledby="tools-title">
       <div class="container section__inner">
-        <div class="section-head"><h2 id="edu-title">Education <span class="muted">where I learned the craft</span></h2></div>
-        <div class="roles">
-          <div class="role">
-            <div class="role__head"><h3 class="role__title">Bachelor of Design (B.Des)</h3><p class="role__meta"><span>NIFT Bengaluru</span></p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAROUSEL: photos. To add one, copy a <li> and change the file, alt text and --pos (the focus point of the crop). -->
-    <section class="section" aria-labelledby="moments-title">
-      <div class="container section__inner">
-        <div class="section-head"><h2 id="moments-title">Beyond the screen <span class="muted">a few moments I keep coming back to</span></h2></div>
-        <div class="gallery" data-gallery data-reveal>
-          <ul class="gallery__track" tabindex="0" aria-label="Photo carousel, use the arrow keys to browse">
-          <li class="gallery__item"><img src="../assets/images/about/moment-morning.jpg" alt="Srijan smiling in a green hoodie in soft morning light" style="--pos: 50% 28%" width="900" height="1903" loading="lazy" decoding="async"></li>
-          <li class="gallery__item"><img src="../assets/images/about/moment-trail.jpg" alt="Srijan in sunglasses looking away on a sunlit mountain road" style="--pos: 45% 40%" width="900" height="1202" loading="lazy" decoding="async"></li>
-          <li class="gallery__item"><img src="../assets/images/about/moment-mountain.jpg" alt="Snow-capped mountain above a green valley with grazing sheep" style="--pos: 50% 40%" width="900" height="1600" loading="lazy" decoding="async"></li>
-          <li class="gallery__item"><img src="../assets/images/about/moment-fireworks.jpg" alt="Srijan smiling in front of red fireworks at night" style="--pos: 55% 60%" width="900" height="1600" loading="lazy" decoding="async"></li>
-          <li class="gallery__item"><img src="../assets/images/about/moment-film.jpg" alt="Srijan laughing in a black shirt, shot on film" style="--pos: 50% 25%" width="900" height="1226" loading="lazy" decoding="async"></li>
-          </ul>
-          <div class="gallery__nav">
-            <button class="gallery__btn" type="button" data-gallery-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-            <button class="gallery__btn" type="button" data-gallery-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-          </div>
+        <div class="section-head"><h2 id="tools-title">Tools <span class="muted">what I design with</span></h2></div>
+        <div class="tool-grid" data-reveal>
+            <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">F</span><span class="tool-card__text"><span class="tool-card__name">Figma</span><span class="tool-card__sub">UI Design · Prototyping</span></span></span></div>
+            <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">Fr</span><span class="tool-card__text"><span class="tool-card__name">Framer</span><span class="tool-card__sub">Web Design</span></span></span></div>
+            <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">FJ</span><span class="tool-card__text"><span class="tool-card__name">FigJam</span><span class="tool-card__sub">Flows · Workshops</span></span></span></div>
+            <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">J</span><span class="tool-card__text"><span class="tool-card__name">Jira</span><span class="tool-card__sub">Product · Agile</span></span></span></div>
+            <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">Ps</span><span class="tool-card__text"><span class="tool-card__name">Photoshop</span><span class="tool-card__sub">Visual Design</span></span></span></div>
         </div>
       </div>
     </section>

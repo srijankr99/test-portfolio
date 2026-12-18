@@ -1,17 +1,7 @@
-/* About page: intro (portrait + story), skill groups, and the photo carousel. */
+/* About page: intro with an in-frame photo slider, details, experience cards, and icon rows for skills and tools. */
 
-/* Intro: portrait on the left, story on the right (stacked on mobile) */
+/* Intro: slider on the left, story on the right (stacked on mobile) */
 .about-intro { display: grid; gap: var(--space-6); align-items: start; }
-.about-intro__media {
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  aspect-ratio: 1 / 1.08;
-  background:
-    radial-gradient(60% 50% at 20% 10%, var(--grad-orchid), transparent 70%),
-    radial-gradient(60% 50% at 90% 40%, var(--grad-sky), transparent 70%),
-    var(--color-surface);
-}
-.about-intro__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .about-intro__body { display: grid; gap: var(--space-4); max-width: 36rem; }
 .about-intro__body p { color: var(--color-text-muted); }
 .about-intro__body .hero__meta { margin-top: var(--space-2); }
@@ -20,46 +10,74 @@
   .about-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); }
 }
 
-/* Skill groups: a small label over a wrap of chips */
+/* Photo slider: slides crossfade inside one rounded frame (modules/slider.js) */
+.photo-slider {
+  position: relative; border-radius: var(--radius-xl); overflow: hidden;
+  aspect-ratio: 1 / 1.08;
+  background:
+    radial-gradient(60% 50% at 20% 10%, var(--grad-orchid), transparent 70%),
+    radial-gradient(60% 50% at 90% 40%, var(--grad-sky), transparent 70%),
+    var(--color-surface);
+  touch-action: pan-y;
+}
+.photo-slider__track { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.photo-slider__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s var(--ease-ui); }
+.photo-slider__slide.is-active { opacity: 1; }
+.photo-slider__slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center top); }
+.photo-slider__dots {
+  position: absolute; left: 50%; bottom: var(--space-3); transform: translateX(-50%);
+  display: flex; gap: 6px; padding: 8px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-nav-glass); -webkit-backdrop-filter: blur(var(--blur-glass)); backdrop-filter: blur(var(--blur-glass));
+}
+.photo-slider__dot {
+  width: 8px; height: 8px; border-radius: var(--radius-full); padding: 0;
+  background: var(--color-text-muted); opacity: 0.45;
+  transition: opacity var(--dur-ui) var(--ease-ui), width var(--dur-ui) var(--ease-spring);
+}
+.photo-slider__dot[aria-current="true"] { opacity: 1; width: 22px; background: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) { .photo-slider__slide { transition: none; } }
+
+/* Experience cards (resume look): soft cards, current role tinted */
+.exp-list { display: grid; gap: var(--space-2); }
+.exp-card {
+  display: grid; gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.exp-card--current { background: color-mix(in srgb, var(--grad-orchid) 22%, var(--color-surface)); }
+.exp-card__head { display: grid; gap: 4px; }
+.exp-card__role { font-size: var(--text-meta); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.exp-card__company { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); }
+.exp-card__meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.exp-card__desc { text-wrap: pretty; color: var(--color-text-muted); font-size: var(--text-meta); line-height: var(--lh-meta); max-width: 60rem; }
+.exp-card__desc + .exp-card__desc { margin-top: calc(-1 * var(--space-1)); }
+.exp-card__desc strong { color: var(--color-ink); font-weight: var(--fw-semibold); }
+@media (min-width: 810px) {
+  .exp-card { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-6); }
+  .exp-card__head { grid-column: 1; }
+  .exp-card__meta { grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+  .exp-card__desc { grid-column: 1 / -1; }
+}
+
+/* Icon rows: a small image tile next to a label, flowing and wrapping (like "What I'm into right now") */
 .skill-groups { display: grid; gap: var(--space-6); }
 .skill-group { display: grid; gap: var(--space-3); }
 .skill-group h3 { font-size: var(--text-h4); line-height: var(--lh-h4); }
+.icon-row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+.icon-row__item { display: inline-flex; align-items: center; gap: var(--space-3); font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted); }
+.icon-row__icon {
+  flex: none; width: 36px; height: 36px; border-radius: var(--radius-sm);
+  display: grid; place-items: center; color: var(--color-ink);
+  background:
+    radial-gradient(90% 90% at 10% 0%, color-mix(in srgb, var(--grad-orchid) 55%, transparent), transparent 70%),
+    radial-gradient(90% 90% at 100% 100%, color-mix(in srgb, var(--grad-sky) 60%, transparent), transparent 70%),
+    var(--color-surface);
+}
+.icon-row__icon svg { width: 18px; height: 18px; }
 @media (min-width: 810px) {
   .skill-group { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 }
-
-/* Photo carousel: native scroll-snap row with previous / next buttons (modules/gallery.js) */
-.gallery { position: relative; display: grid; gap: var(--space-4); }
-.gallery__track {
-  display: flex; gap: var(--space-3);
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  margin-inline: calc(-1 * var(--page-pad)); padding-inline: var(--page-pad);
-  scroll-padding-inline: var(--page-pad);
-  border-radius: var(--radius-xl);
-}
-.gallery__track::-webkit-scrollbar { display: none; }
-.gallery__track:focus-visible { outline-offset: 4px; }
-.gallery__item {
-  flex: 0 0 auto; width: min(72vw, 17.5rem); aspect-ratio: 220 / 300;
-  border-radius: var(--radius-xl); overflow: hidden; scroll-snap-align: start;
-  background: var(--color-surface);
-}
-.gallery__item img {
-  width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
-  transition: transform var(--dur-reveal) var(--ease-out-soft);
-}
-@media (hover: hover) { .gallery__item:hover img { transform: scale(1.04); } }
-.gallery__nav { display: flex; gap: var(--space-2); }
-.gallery__btn {
-  width: 44px; height: 44px; border-radius: var(--radius-full);
-  display: grid; place-items: center;
-  background: var(--color-surface); color: var(--color-ink);
-  box-shadow: inset 0 0 0 1px var(--color-border);
-  transition: background-color var(--dur-ui) var(--ease-ui), opacity var(--dur-ui) var(--ease-ui);
-}
-.gallery__btn svg { width: 18px; height: 18px; }
-.gallery__btn:hover:not(:disabled) { background: var(--color-surface-2); }
-.gallery__btn:disabled { opacity: 0.4; cursor: default; }
-@media (min-width: 810px) { .gallery__item { width: 17.5rem; } }
-@media (prefers-reduced-motion: reduce) { .gallery__track { scroll-behavior: auto; } .gallery__item img { transition: none; } }
+.tool-card--static { cursor: default; }
+.tool-card--static:hover .tool-card__sub { opacity: 1; }
