@@ -42,6 +42,7 @@
 .story > .timeline, .story > .flow-wrap { grid-column: text; }
 
 /* Header extras */
+.case-col { max-width: var(--measure); margin-inline: auto; }
 .case-hero--story { max-width: none; }
 .case-hero--story .case-hero__lede { max-width: var(--measure); }
 .story > .tiles, .story > .swatches, .story > .stats { grid-column: text; width: 100%; }
@@ -49,3 +50,31 @@
 .stats--wide { max-width: none; }
 /* Cards share the reading column with the text, so three across is the most that fits; four stay two by two. */
 @media (min-width: 810px) { .tiles--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* Phases: a month ruler with a bar per phase, so nine months and their overlap read at a glance.
+   Each row sets --s and --e (first and last-plus-one month column of ten, Aug to May). */
+.phases { display: grid; gap: var(--space-2); }
+.phases__list { display: grid; }
+.phases__scale, .phases__list > li { display: grid; gap: var(--space-4); }
+.phases__scale { display: none; }
+.phases__scale > div { display: grid; grid-template-columns: repeat(10, 1fr); }
+.phases__scale span { font-size: var(--text-caption); font-weight: var(--fw-medium); color: var(--color-text-muted); }
+.phases__list > li { padding-block: var(--space-4); border-top: 1px dashed var(--color-border); align-items: center; }
+.phase__text { display: grid; gap: 2px; }
+.phase__text time { font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.phase__text h3 { font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-ink); }
+.story .phase__text p { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
+.phase__track {
+  display: grid; grid-template-columns: repeat(10, 1fr); align-items: center; height: 14px;
+  border-radius: var(--radius-full); background: var(--color-surface);
+}
+.phase__bar { grid-column: var(--s) / var(--e); height: 100%; border-radius: var(--radius-full); background: var(--tint); transform-origin: left; }
+@media (min-width: 810px) {
+  .phases__scale, .phases__list > li { grid-template-columns: 11.5rem minmax(0, 1fr); }
+  .phases__scale { display: grid; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion] .phase__bar { transform: scaleX(0); transition: transform 1.1s var(--ease-out-soft) 0.25s; }
+  [data-motion].is-in .phase__bar { transform: none; }
+}
+.case-hero--story.case-col, .stats--wide.case-col { max-width: var(--measure); }

@@ -71,7 +71,7 @@
     <div class="container">
 
       <!-- HEADER -->
-      <header class="case-hero case-hero--story">
+      <header class="case-hero case-hero--story case-col">
         <p class="eyebrow eyebrow--accent">Case study</p>
         <h1>UPDEED: a positive space for changemakers</h1>
         <p class="case-hero__lede">Half of new users quit onboarding and most never touched their profile. I refined the brand, rebuilt onboarding, redesigned profiles and introduced campaigns, and sign-up completions rose 40%.</p>
@@ -79,7 +79,7 @@
         <figure class="case-cover"><img src="../../assets/images/projects/updeed/cover.png" data-fallbacks="../../assets/images/projects/updeed/cover-phone-banner.png|../../assets/images/projects/placeholder.svg" alt="UPDEED app screens on a green banner" width="1600" height="720" decoding="async"></figure>
       </header>
 
-      <dl class="case-meta">
+      <dl class="case-meta case-col">
         <div><dt class="eyebrow">Role</dt><dd>UI/UX Designer</dd></div>
         <div><dt class="eyebrow">Timeline</dt><dd>Aug 2022 to May 2023</dd></div>
         <div><dt class="eyebrow">Team</dt><dd>Developers, Product Managers</dd></div>
@@ -88,7 +88,7 @@
         <div><dt class="eyebrow">Platform</dt><dd>iOS and Android app</dd></div>
       </dl>
 
-      <dl class="stats stats--wide" aria-label="Snapshot of results">
+      <dl class="stats stats--wide case-col" aria-label="Snapshot of results">
         <div><dt class="eyebrow stats__label">Sign-up completion</dt><dd class="stats__value">+40%</dd></div>
         <div><dt class="eyebrow stats__label">Profile completion</dt><dd class="stats__value">+25%</dd></div>
         <div><dt class="eyebrow stats__label">Campaign launches</dt><dd class="stats__value">+30%</dd></div>
@@ -165,15 +165,18 @@
         <section class="story-section" id="approach" aria-labelledby="approach-h">
           <div class="story__head"><p class="eyebrow">04 · Approach</p><h2 id="approach-h">Nine months, seven phases</h2><p class="story__sub">From discovery in August 2022 to handoff in May 2023.</p></div>
         </section>
-        <ol class="timeline">
-          <li><time>Aug 2022</time><h3>Research and Discovery</h3><p>Researched the brand and interviewed users to gather insights.</p></li>
-          <li><time>Sep to Oct 2022</time><h3>Brand Identity</h3><p>Finalised logo, colours, typography, icons and illustrations.</p></li>
-          <li><time>Oct to Nov 2022</time><h3>Onboarding Redesign</h3><p>Simplified the flow and handed it to developers.</p></li>
-          <li><time>Nov 2022 to Jan 2023</time><h3>Redefining Profiles</h3><p>Redesigned profiles with features like Profile Insights.</p></li>
-          <li><time>Jan to Mar 2023</time><h3>User Testing and Iteration</h3><p>Tested designs and refined them based on feedback.</p></li>
-          <li><time>Feb to Apr 2023</time><h3>Campaigns Feature</h3><p>Designed campaign creation and participation flows.</p></li>
-          <li><time>May 2023</time><h3>Final Testing and Handoff</h3><p>Worked with developers on QA and rollout.</p></li>
-        </ol>
+        <div class="phases">
+          <div class="phases__scale" aria-hidden="true"><span></span><div><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span></div></div>
+          <ol class="phases__list">
+          <li style="--s:1; --e:2"><div class="phase__text"><time>Aug 2022</time><h3>Research and discovery</h3><p>Brand review and user interviews</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+          <li style="--s:2; --e:4"><div class="phase__text"><time>Sep to Oct 2022</time><h3>Brand identity</h3><p>Logo, colours, type, icons</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+          <li style="--s:3; --e:5"><div class="phase__text"><time>Oct to Nov 2022</time><h3>Onboarding redesign</h3><p>A simpler flow, handed to developers</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+          <li style="--s:4; --e:7"><div class="phase__text"><time>Nov 2022 to Jan 2023</time><h3>Redefining profiles</h3><p>Profile Insights and more</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+          <li style="--s:6; --e:9"><div class="phase__text"><time>Jan to Mar 2023</time><h3>Testing and iteration</h3><p>Tested, then refined from feedback</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+          <li style="--s:7; --e:10"><div class="phase__text"><time>Feb to Apr 2023</time><h3>Campaigns feature</h3><p>Creation and participation flows</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+          <li style="--s:10; --e:11"><div class="phase__text"><time>May 2023</time><h3>Testing and handoff</h3><p>QA and rollout with developers</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+          </ol>
+        </div>
 
         <!-- 05 BRAND -->
         <section class="story-section" id="brand" aria-labelledby="brand-h">

@@ -13,11 +13,11 @@ export function initCaseMotion() {
   const mark = (el, i = 0) => { if (el && !targets.has(el)) { el.dataset.motion = ''; el.style.setProperty('--i', i); targets.add(el); } };
 
   // top-level blocks of the story and the case header
-  [...story.children].forEach((el) => { if (!el.matches('.tiles, .insights, .stats, .cols, .steps, .timeline, .swatches, .flow-wrap')) mark(el); });
+  [...story.children].forEach((el) => { if (!el.matches('.tiles, .insights, .stats, .cols, .steps, .timeline, .swatches, .flow-wrap, .phases')) mark(el); });
   document.querySelectorAll('.case-hero > *, .case-meta, .stats--wide').forEach((el, i) => { if (!el.closest('.story')) mark(el, i); });
 
   // groups arrive one by one
-  story.querySelectorAll('.tiles > *, .insights > *, .stats > *, .cols > *, .steps > li, .timeline > li, .swatches > *, .flow > li').forEach((el) => {
+  story.querySelectorAll('.tiles > *, .insights > *, .stats > *, .cols > *, .steps > li, .timeline > li, .phases__list > li, .swatches > *, .flow > li').forEach((el) => {
     const i = [...el.parentElement.children].indexOf(el);
     mark(el, Math.min(i, 7));
   });
