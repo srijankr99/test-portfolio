@@ -27,12 +27,19 @@
 .nav__links a { position: relative; }
 .nav__links a:hover,
 .nav__tools button:hover { color: var(--color-ink); }
-.nav__links a[aria-current] { color: var(--color-ink); view-transition-name: nav-active; }
+.nav__links a[aria-current] { color: var(--color-ink); }
 .nav__links a[aria-current]::after {
   content: ""; position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px;
   border-radius: var(--radius-full); background: var(--color-nav-current);
+  view-transition-name: nav-dot;
 }
-::view-transition-group(nav-active) { animation-duration: var(--dur-ui); animation-timing-function: var(--ease-spring); }
+/* Page-to-page: the nav is held still (it never fades or re-draws) and only the dot glides to the new link.
+   Before, the whole link text morphed between pages, which stretched the words and looked broken. */
+.nav { view-transition-name: site-nav; }
+::view-transition-group(site-nav) { animation-duration: 0s; }
+::view-transition-old(site-nav) { display: none; }
+::view-transition-new(site-nav) { animation: none; }
+::view-transition-group(nav-dot) { animation-duration: var(--dur-ui); animation-timing-function: var(--ease-ui); }
 
 /* Name link, top left (desktop): the word "Srijan" in place of a picture. */
 .nav__home {

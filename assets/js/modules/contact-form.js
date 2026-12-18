@@ -1,11 +1,11 @@
 // contact-form.js: the "leave a short note" form. This is a static site with no server, so submitting opens
-// the visitor's email app with the message filled in (mailto:). The address is read from the email card
+// the visitor's email app with the message filled in (mailto:). The address is read from the copy button
 // on the same page (its data-copy value), so it is only written in one place.
 
 export function initContactForm() {
   const form = document.querySelector('[data-note-form]');
   if (!form) return;
-  const to = document.querySelector('.reach-card[data-copy]')?.dataset.copy;
+  const to = document.querySelector('[data-copy]')?.dataset.copy;
   const status = form.querySelector('.form__status');
   form.addEventListener('submit', (e) => {
     e.preventDefault();

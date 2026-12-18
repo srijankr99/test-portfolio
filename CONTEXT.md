@@ -156,3 +156,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: Owner did not like the left rail. Links are back in the top centre pill; the name stays top left and sound/theme buttons bottom left from 1280px. Home hero: avatar picture removed (small eyebrow 'Product Designer, Bengaluru' instead), 'About me' button removed, primary button reads 'View my work', heading and sub text larger.
 
 - 2026-12-18: Nav is plain text (no pill, no label), fixed to the top, current page marked by darker text and a small dot. Hero text sizes back to the original. Hero button is 'Let's connect' with an always-visible arrow icon, linking to Contact. Hero eyebrow 'Product Designer, Bengaluru' kept.
+
+- 2026-12-18: Nav page-to-page animation fixed: the nav is held still (own view-transition group) and only the dot glides; before, the whole link text morphed. Contact page redesigned (no longer like the reference): two columns, big 'Let's talk.' heading, email as large click-to-copy type, hairline link rows (LinkedIn, Behance, Medium, Dribbble), sticky note form on the right. Email and links are read from the About page markup by the generator.
