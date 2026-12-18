@@ -148,3 +148,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: Layout narrowed to a 56rem (896px) content column (--container-max), case-study stages capped at 60rem. Paper background borrowed from the yuvrajsingh.work technique: a fixed generated SVG grain layer (html::before, --grain-image) plus two hairline frame lines at the column edges (body::before, --frame-line, 1100px and up). Both are tokens with a dark variant. About ID card cap raised to 875 to match the narrower text column.
 
 - 2026-12-18: Nav is now a left rail from 1280px (name text instead of the avatar picture, stacked links, violet dot on the current page, toggles bottom left), like yuvrajsingh.work. Below 1280px it stays the centred pill with the name at the left. Case studies show only Work in the rail plus the On this page index.
+
+- 2026-12-18: One tagline everywhere: "I design products that feel simple to use and worth coming back to." (Home hero line, About heading, footer on every page, meta descriptions, content/site.json). Home heading now ends with a full stop.
