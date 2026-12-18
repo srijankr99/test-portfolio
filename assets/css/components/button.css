@@ -7,17 +7,26 @@
   border-radius: var(--radius-xl);
   font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans);
   text-decoration: none; white-space: nowrap;
-  transition: background-color var(--dur-ui) var(--ease-spring), color var(--dur-fast), box-shadow var(--dur-fast);
 }
 .btn::after { content: ""; position: absolute; inset: 0; background: var(--sheen); opacity: 0; transition: opacity var(--dur-fast); pointer-events: none; }
 .btn:active::after { opacity: 1; }
 .btn--primary { background: var(--color-ink); color: var(--color-bg); }
 .btn--secondary { background: var(--color-surface); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-border); }
 
-/* Every button behaves the same: hover turns it red (the portfolio colour), press turns it a deeper red. */
-.btn:hover, .btn:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
-.btn:active { background: color-mix(in srgb, var(--color-accent) 82%, var(--color-ink)); color: var(--color-accent-ink); box-shadow: none; }
-
+/* Every button behaves the same. Hover: red rises from the bottom edge and fills it, the label turns white, the icon nudges.
+   Press: a deeper red and a slight squeeze. The fill sits on a ::before layer behind the label. */
+.btn { isolation: isolate; border: 0; cursor: pointer; transition: color var(--dur-fast) var(--ease-ui), transform var(--dur-fast) var(--ease-ui); }
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-accent);
+  transform: translateY(101%); border-radius: inherit;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--dur-fast);
+}
+.btn:hover, .btn:focus-visible { color: var(--color-accent-ink); }
+.btn:hover::before, .btn:focus-visible::before { transform: none; }
+.btn:active { transform: scale(0.97); }
+.btn:active::before { background: color-mix(in srgb, var(--color-accent) 82%, var(--color-ink)); }
+.btn:focus-visible { outline-offset: 3px; border-radius: var(--radius-xl); }
+@media (prefers-reduced-motion: reduce) { .btn::before { transition: none; } .btn:active { transform: none; } }
 .btn__icon {
   width: 0; height: 16px; opacity: 0; transform: scale(0.8); flex: none;
   transition: width var(--dur-ui) var(--ease-spring), opacity var(--dur-ui) var(--ease-spring), transform var(--dur-ui) var(--ease-spring);
@@ -45,4 +54,5 @@
 
 /* Icon always visible (not only on hover), for the Home hero button */
 .btn--icon-on .btn__icon { width: 16px; opacity: 1; transform: none; }
+.btn:hover .btn__icon, .btn:focus-visible .btn__icon { transform: translate(2px, -2px); }
 @media (hover: none) { .btn--icon-on .btn__icon { display: block; } }

@@ -188,3 +188,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: One accent colour everywhere: --color-accent changed from violet-blue #4513eb (dark #9a82ff) to the ID card red #e84343 (dark #ff6b6b); --color-nav-current now aliases it. Project tints on the case studies (UPSC blue, UPDEED green), the pastel tags and the hero glow were left alone.
 
 - 2026-12-18: All buttons (.btn: Let's connect, Get in touch, My Resume, Send note, case-study buttons) now behave the same: hover or keyboard focus turns them red (--color-accent, white text), pressing turns them a deeper red. The unused .btn--inverse variant was removed.
+
+- 2026-12-18: Buttons: removed the browser's default border on <button> (the stray border on Send note), and the hover is now an animation: red rises from the bottom edge and fills the button, label turns white, arrow nudges; pressing squeezes it and darkens the red. Same .btn rule for every button.
