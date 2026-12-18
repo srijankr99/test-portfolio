@@ -91,7 +91,7 @@
   --space-9: 120px;
 
   /* ---------- Layout ---------- */
-  --container-max: 1280px;
+  --container-max: calc(52rem + 2 * var(--page-pad)); /* a centred 52rem content column, rails live in the margins */
   --page-pad: 64px;
   --section-pad-y: 80px;
   --section-title-gap: 40px;
@@ -99,7 +99,7 @@
   --hero-pad-top: 140px;      /* clears the floating nav (top 40px + pill 40px + air) */
   --nav-top: 40px;
   --measure: 42rem;           /* case-study reading column */
-  --stage-max: 70rem;         /* widest a case-study stage may grow */
+  --stage-max: min(70rem, calc(100vw - 31rem)); /* wide media may outgrow the column, but never reach the rails */         /* widest a case-study stage may grow */
   --progress-h: 2px;
 
   /* ---------- Radius ---------- */

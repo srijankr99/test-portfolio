@@ -1,4 +1,7 @@
-/* Side index (fixed, 1200px and up) and the reading progress bar. */
+/* Page rails (1280px and up): a numbered "On this page" index fixed on the left, a ruler of ticks fixed on the right that
+   fills as you scroll, with the content in a centred column between them. Both are built by modules/case-index.js on every
+   page with two or more sections. Below 1280px they are hidden (the top nav and the section headings do the job).
+   Also: the thin reading-progress bar used on case studies. */
 .case-progress {
   position: fixed; left: 0; right: 0; top: 0; z-index: 60;
   height: var(--progress-h); pointer-events: none;
@@ -8,35 +11,48 @@
   transform: scaleX(var(--progress, 0)); transform-origin: left;
 }
 
-.case-index { display: none; }
-@media (min-width: 1200px) {
+.case-index, .scroll-ticks { display: none; }
+
+@media (min-width: 1280px) {
   .case-index {
-    display: block; position: fixed; left: var(--space-4); top: 50%; transform: translateY(-50%); z-index: 40;
+    display: block; position: fixed; z-index: 40;
+    left: var(--space-6); top: 11rem; width: 11rem;
+  }
+  .case-index::before {
+    content: "On this page"; display: block; margin-bottom: var(--space-4);
+    font-size: var(--text-meta); font-weight: var(--fw-semibold); color: var(--color-text-muted);
   }
   .case-index ol { display: grid; gap: var(--space-2); }
   .case-index a {
-    position: relative; display: flex; align-items: center; gap: var(--space-2);
-    padding: var(--space-1) var(--space-2) var(--space-1) 0;
-    font-size: var(--text-caption); font-weight: var(--fw-semibold);
+    position: relative; display: flex; align-items: baseline; gap: var(--space-2);
+    font: var(--fw-medium) var(--text-caption) / 1.35 var(--font-sans);
     color: var(--color-text-muted); text-decoration: none;
-    transition: color var(--dur-fast);
+    transition: color var(--dur-fast) var(--ease-ui);
   }
+  /* the dot for the current section sits in the gutter, left of the number */
   .case-index a::before {
-    content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%;
+    content: ""; position: absolute; left: calc(-1 * var(--space-3)); top: 0.45em;
+    width: 6px; height: 6px; border-radius: var(--radius-full);
     background: var(--color-accent); opacity: 0; transform: scale(0.4);
-    transition: opacity var(--dur-fast), transform var(--dur-base) var(--ease-out);
+    transition: opacity var(--dur-fast) var(--ease-ui), transform var(--dur-ui) var(--ease-spring);
   }
   .case-index a[aria-current="true"] { color: var(--color-ink); }
   .case-index a[aria-current="true"]::before { opacity: 1; transform: scale(1); }
   .case-index a:hover { color: var(--color-ink); }
-  /* the section name floats out on hover, focus and for the current section */
-  .case-index__name {
-    position: absolute; left: 100%; top: 50%; transform: translate(-0.25rem, -50%);
-    white-space: nowrap; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm);
-    background: var(--color-surface); color: var(--color-ink);
-    opacity: 0; pointer-events: none;
-    transition: opacity var(--dur-fast), transform var(--dur-base) var(--ease-out);
+  .case-index__name { display: block; }
+
+  /* right rail: ticks */
+  .scroll-ticks {
+    display: flex; flex-direction: column; justify-content: center; gap: 7px;
+    position: fixed; z-index: 40; right: var(--space-6); top: 50%; transform: translateY(-50%);
+    width: 18px; pointer-events: none;
   }
-  .case-index a:hover .case-index__name, .case-index a:focus-visible .case-index__name { opacity: 1; transform: translate(0, -50%); }
+  .scroll-ticks span {
+    display: block; height: 1px; width: 8px; margin-left: auto;
+    background: var(--color-border);
+    transition: width var(--dur-ui) var(--ease-spring), background-color var(--dur-fast) var(--ease-ui);
+  }
+  .scroll-ticks span.is-on { background: var(--color-text-muted); width: 12px; }
+  .scroll-ticks span.is-current { background: var(--color-ink); width: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .case-progress span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .case-progress span, .scroll-ticks span { transition: none; } }
