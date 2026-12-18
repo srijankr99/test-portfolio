@@ -182,3 +182,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18 (branch intro-pull-card): The intro no longer plays on a refresh. It plays when Home is opened fresh (typed address or a link from elsewhere) or via the replay icon (?intro); a refresh and clicking around inside the site skip it.
 
 - 2026-12-18: ID card: Projects replaced by Experience 4+ years, and '4+ years' in the header replaced by 'Brand identity'. Zyrro removed from Experiments and Home (NDA, owner has no permission to show it). Footer: 'Let's chat' replaced by a 'Socials' label, nicer LinkedIn / Dribbble / Behance / Medium icons (grey, dark on hover), Resume link removed from the footer links (still on About).
+
+- 2026-12-18: Shorter tagline for About (heading and meta description) and every footer: 'a product designer making products simple to use and worth coming back to.' The Home hero keeps the longer one ('...blending creativity with purpose, so every product feels simple to use and worth coming back to.').
