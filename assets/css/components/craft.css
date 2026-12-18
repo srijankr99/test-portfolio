@@ -38,18 +38,7 @@
   font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans);
 }
 
-/* "View details" pill on hover and keyboard focus */
-.craft-tile__cta {
-  position: absolute; left: 50%; top: var(--space-5); display: inline-flex; align-items: center; gap: var(--space-2);
-  padding: 10px 16px; border-radius: var(--radius-full); background: var(--color-ink); color: var(--color-bg);
-  font: var(--fw-semibold) var(--text-ui) / 1 var(--font-sans); white-space: nowrap;
-  opacity: 0; transform: translate(-50%, -6px);
-  transition: opacity var(--dur-fast) var(--ease-ui), transform var(--dur-ui) var(--ease-out-soft);
-}
-.craft-tile__cta::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-accent); }
-.craft-tile:hover .craft-tile__cta, .craft-tile:focus-visible .craft-tile__cta { opacity: 1; transform: translate(-50%, 0); }
 .craft-tile:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-@media (hover: none) { .craft-tile__cta { display: none; } }
 
 /* Details dialog */
 .craft-dialog {
