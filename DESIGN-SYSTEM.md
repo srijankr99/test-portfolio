@@ -6,7 +6,7 @@ The site uses the "Tabfolio" system, measured from the reference site plum-recta
 
 1. **One typeface.** Manrope, weights 500 and 600 only. No serif anywhere.
 2. **Every colour is a token.** No hex values in component CSS. The one exception is standalone SVG logo files (tools, socials).
-3. **Calm and quiet.** Pale canvas, near-black ink, muted grey for body text, one violet accent used sparingly (focus rings, the copy toast, the current-section dot).
+3. **Calm and quiet.** Pale canvas, near-black ink, muted grey for body text, one red accent (the red of the ID card) used sparingly: focus rings, hovers, text selection, the copy toast and the current-page mark in the nav.
 4. **Dashed lines divide lists and sections**, not boxes or shadows. Surfaces are flat tints.
 5. **Round, but consistent.** Cards 20px, buttons 44px tall pills, chips fully round.
 6. **Motion is short and soft.** 200ms for hovers, 400ms for UI, 700ms for reveals. Everything respects `prefers-reduced-motion`.
@@ -25,7 +25,7 @@ The site uses the "Tabfolio" system, measured from the reference site plum-recta
 | `--color-surface` | #F0F1F3 | Secondary button, tool cards, contact cards |
 | `--color-surface-2` | #F0F2F5 | Skill chips, form tags |
 | `--color-nav-glass` | rgb(218 218 230 / 0.5) | Nav pill, with a 10px blur |
-| `--color-accent` | #4513EB | Focus rings, toast, current-section dot, form status |
+| `--color-accent` | #E84343 (dark: #FF6B6B) | The one portfolio colour: focus rings, row hovers, selection, toast, form status, current nav item. `--color-nav-current` is an alias. |
 | `--grad-orchid`, `--grad-sky` | #D7A9EB, #C0D8ED | Hero glow and the "glow" experiment tile |
 | `--tag-violet-*`, `--tag-green-*`, `--tag-blue-*` | pastel bg plus deep ink | Experiment tiles and tags |
 | `--color-card*` | white card, `--color-card-photo` red | The ID card (a light card in both themes; the red photo is a deliberate exception) |
@@ -71,7 +71,7 @@ Dark values for bg, ink, muted, border, surfaces, accent and the glow are define
 | Form | `.form`, `.field` | `contact.css`, `modules/contact-form.js` | Opens the visitor's email app with the note filled in. |
 | ID card | `.id-card` | `id-card.css`, `modules/id-card.js` | Hanging card that fits the first screen, with sound. |
 | Rows and roles | `.rows`, `.roles` | `rows.css` | Dashed-divider lists. |
-| Footer | `.footer` | `footer.css` | Four columns, copy-email button with a violet toast. |
+| Footer | `.footer` | `footer.css` | Four columns, copy-email button with a red toast. |
 | Case study | `.story`, `.stage`, `.stats`, `.tiles`, `.timeline`, `.flow` | `case-story.css`, `stage.css`, `stats.css`, `timeline.css`, `flow.css` | Process-led layout, a dashed line opens each section. |
 | Page rails | `.scroll-ticks`, `.case-index`, `.case-progress` | `case-index.css`, `modules/case-index.js` | From 1280px. Right: tick ruler that fills as you scroll, on every page. Left: numbered "On this page" index, case studies only. A thin reading bar sits under the nav. |
 | Reveal | `[data-reveal]` | `reveal.css` | Fade up on scroll. |
