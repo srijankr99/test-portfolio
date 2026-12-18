@@ -14,13 +14,13 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
-      // Home page opening (see assets/js/modules/intro.js). It plays on every real visit to Home: a typed address,
-      // a link from elsewhere, a refresh, or the replay icon (?intro). Clicking around inside the site skips it.
+      // Home page opening (see assets/js/modules/intro.js). It plays on every real visit to Home: a typed address
+      // or a link from elsewhere, or the replay icon (?intro). A refresh and clicking around inside the site skip it.
       try {
         var nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         var internal = document.referrer && document.referrer.indexOf(location.origin) === 0;
-        var again = (nv && nv.type === 'reload') || /[?&]intro/.test(location.search);
-        if (location.pathname.indexOf('/pages/') < 0 && (again || !internal) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
+        var again = /[?&]intro/.test(location.search), reload = nv && nv.type === 'reload';
+        if (location.pathname.indexOf('/pages/') < 0 && (again || (!internal && !reload)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
       } catch (e) {}
       // Arriving on Home at a section (the Work link from another page): land there at once, with no entrance
       // animations and no smooth scroll, so the page does not load at the top and then slide down.

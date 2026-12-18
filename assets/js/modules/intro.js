@@ -7,7 +7,8 @@
 //   2. This file builds the overlay: a copy of the card, a lanyard drawn in SVG, a hint and a Skip button.
 //   3. On release the hero is revealed (`intro-on` removed), the overlay background fades, and the copy of the card
 //      flies to exactly where the real card sits (measured from the real one), then the real card takes over.
-// It plays on every real visit to Home (not when clicking around inside the site). The replay icon in the nav links to\n// Home with ?intro. Reduced-motion visitors never see it.
+// It plays when Home is opened fresh (typed address or a link from elsewhere), not on a refresh and not when clicking around
+// inside the site. The replay icon in the nav links to Home with ?intro. Reduced-motion visitors never see it.
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const THRESHOLD = 100;     // px of pull needed to let go of the card
@@ -34,7 +35,7 @@ export function initIntro() {
   if (!realCard) { root.classList.remove('intro-on', 'intro-hold'); return; }
 
   window.scrollTo(0, 0);
-  // keep the address clean after a replay (?intro); a refresh still plays the opening
+  // keep the address clean after a replay (?intro); a refresh then does not play it again
   if (/[?&]intro/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
 
   // ---------- build the overlay ----------
