@@ -64,8 +64,6 @@
 /* Project grid: two columns from tablet up, 24px between columns, 40px between rows */
 .work-grid { display: grid; gap: var(--space-7) 24px; }
 @media (min-width: 810px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
-/* a third card spans the row so the grid has no gap; its media is wider to suit */
-@media (min-width: 810px) { .work-grid__wide { grid-column: 1 / -1; } .work-grid__wide .project-card__media { aspect-ratio: 21 / 9; } .work-grid__wide .project-card__media > img { object-position: center 38%; } }
 
 /* Home hero: a quiet eyebrow line above the heading */
 .hero__eyebrow { font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted); letter-spacing: 0.02em; }
