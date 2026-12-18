@@ -176,3 +176,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18 (branch intro-pull-card): On release the hero text now rises from 170px below, line by line (.intro-rise), and the card travels to the right on a separate sideways animation (the CSS translate property) so it is over the hero before its bounces finish.
 
 - 2026-12-18 (branch intro-pull-card): Fixed the odd Work-from-another-page transition: Home used to load at the top, play its entrance animations and then smooth-scroll down to #work. Now a head snippet adds html.jump when Home is opened with a hash: the page lands on the section at once, no entrance animations, smooth scroll back on after load.
+
+- 2026-12-18 (branch intro-pull-card): Footer now has a hairline above it (same as sections). Home nav: the name 'Srijan' is the selected item while the hero is on screen and 'Work' once the work section is reached (scroll-spy in nav.js). Work from another page: Home stays hidden, jumps to #work as soon as the page is parsed, then shows, so the hero is never seen first.

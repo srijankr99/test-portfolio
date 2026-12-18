@@ -65,3 +65,4 @@ html.jump-scroll { scroll-behavior: auto; }
 .js.jump .id-hang:not(.is-in) { transform: none; }
 .jump .id-hang.is-in { animation: none; }
 .jump .id-hang.is-in .id-hang__sway, .jump .id-hang.is-in .id-hang__drift { animation-delay: 0.3s; }
+.jump-hold main, .jump-hold .footer { visibility: hidden; }

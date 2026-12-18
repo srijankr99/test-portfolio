@@ -28,7 +28,8 @@
 .nav__links a:hover,
 .nav__tools button:hover { color: var(--color-ink); }
 .nav__links a[aria-current] { color: var(--color-ink); }
-.nav__links a[aria-current]::after {
+.nav__links a[aria-current]::after,
+.nav__home[aria-current]::after {
   content: ""; position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px;
   border-radius: var(--radius-full); background: var(--color-nav-current);
   view-transition-name: nav-dot;
@@ -46,7 +47,8 @@
   position: absolute; left: var(--page-pad); top: 50%; transform: translateY(-50%); display: none;
   font: var(--fw-medium) var(--text-ui) / 1 var(--font-sans); color: var(--color-ink); text-decoration: none;
 }
-@media (min-width: 810px) { .nav__home { display: block; } }/* Icon buttons inside the pill: sound and theme */
+@media (min-width: 810px) { .nav__home { display: block; } }
+.nav__home[aria-current]::after { bottom: -9px; }/* Icon buttons inside the pill: sound and theme */
 .nav__tools { display: flex; margin-left: var(--space-1); }
 .nav__tools button { appearance: none; border: 0; background: transparent; cursor: pointer; position: relative; width: 37px; height: 37px; padding: 0; display: grid; place-items: center; }
 .nav__tools .intro-replay { appearance: none; border: 0; background: transparent; cursor: pointer; position: relative; width: 37px; height: 37px; padding: 0; display: grid; place-items: center; }

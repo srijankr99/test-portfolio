@@ -26,8 +26,13 @@
       // animations and no smooth scroll, so the page does not load at the top and then slide down.
       try {
         if (location.pathname.indexOf('/pages/') < 0 && location.hash && !d.classList.contains('intro-on')) {
-          d.classList.add('jump', 'jump-scroll');
-          addEventListener('load', function () { requestAnimationFrame(function () { d.classList.remove('jump-scroll'); }); });
+          d.classList.add('jump', 'jump-scroll', 'jump-hold');
+          // The browser scrolls to the section only after the page has loaded, so the top of Home showed first.
+          // Keep the page hidden, jump to the section as soon as it exists, then show it.
+          var land = function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView({ behavior: 'instant' }); };
+          document.addEventListener('DOMContentLoaded', function () { land(); d.classList.remove('jump-hold'); });
+          addEventListener('load', function () { land(); requestAnimationFrame(function () { d.classList.remove('jump-scroll'); }); });
+          setTimeout(function () { d.classList.remove('jump-hold'); }, 1500);
         }
       } catch (e) {}
     })();
@@ -43,10 +48,10 @@
 
   <header class="nav">
     <div class="container nav__bar">
-      <a class="nav__home" href="index.html" aria-label="Srijan, home">Srijan</a>
+      <a class="nav__home" href="index.html" aria-current="page" aria-label="Srijan, home">Srijan</a>
       <nav class="nav__pill" aria-label="Main">
         <ul class="nav__links">
-          <li><a href="index.html#work" aria-current="page">Work</a></li>
+          <li><a href="index.html#work">Work</a></li>
           <li><a href="pages/experiments.html">Experiments</a></li>
           <li><a href="pages/about.html">About</a></li>
           <li><a href="pages/contact.html">Contact</a></li>
@@ -65,6 +70,7 @@
       </nav>
     </div>
   </header>
+  <script>/* arriving at #work from another page: mark Work, not the name, before the first paint */(function(){var h=location.hash;if(!h)return;var a=document.querySelector('.nav__links a[href$="' + h + '"]');if(!a)return;var c=document.querySelectorAll('.nav [aria-current]');for(var i=0;i<c.length;i++)c[i].removeAttribute('aria-current');a.setAttribute('aria-current','page');})();</script>
 
   <main id="main">
     <!-- HERO: avatar, name, description and two buttons on the left; the ID card hangs from the top of the page on the right -->

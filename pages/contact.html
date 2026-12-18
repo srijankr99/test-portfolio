@@ -26,8 +26,13 @@
       // animations and no smooth scroll, so the page does not load at the top and then slide down.
       try {
         if (location.pathname.indexOf('/pages/') < 0 && location.hash && !d.classList.contains('intro-on')) {
-          d.classList.add('jump', 'jump-scroll');
-          addEventListener('load', function () { requestAnimationFrame(function () { d.classList.remove('jump-scroll'); }); });
+          d.classList.add('jump', 'jump-scroll', 'jump-hold');
+          // The browser scrolls to the section only after the page has loaded, so the top of Home showed first.
+          // Keep the page hidden, jump to the section as soon as it exists, then show it.
+          var land = function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView({ behavior: 'instant' }); };
+          document.addEventListener('DOMContentLoaded', function () { land(); d.classList.remove('jump-hold'); });
+          addEventListener('load', function () { land(); requestAnimationFrame(function () { d.classList.remove('jump-scroll'); }); });
+          setTimeout(function () { d.classList.remove('jump-hold'); }, 1500);
         }
       } catch (e) {}
     })();
