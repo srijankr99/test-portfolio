@@ -72,27 +72,18 @@
 
 .id-card__sec { position: relative; padding: var(--space-4) var(--space-4); }
 
-/* dashed perforation + side notches between sections */
+/* dashed perforation between sections (no side cut-outs) */
 .id-card__sec + .id-card__sec { border-top: 1.5px dashed color-mix(in srgb, var(--color-card-ink) 35%, transparent); }
-.id-card__sec + .id-card__sec::before,
-.id-card__sec + .id-card__sec::after {
-  content: "";
-  position: absolute; top: -8px;
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--color-bg);
-}
-.id-card__sec + .id-card__sec::before { left: -8px; }
-.id-card__sec + .id-card__sec::after  { right: -8px; }
 
 /* header */
-.id-card__head { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 1.9rem; }
+.id-card__head { display: flex; justify-content: space-between; align-items: center; padding-top: 1.9rem; }
 .id-card__brand { font-weight: var(--fw-medium); font-size: 1.4rem; line-height: 1; }
 .id-card__pill {
-  display: inline-block; margin-top: var(--space-2);
+  display: inline-block;
   font-size: 0.65rem; font-weight: var(--fw-semibold);
   border: 1px solid var(--color-card-soft); color: var(--color-card-soft); border-radius: 999px; padding: 0.1rem 0.6rem;
 }
-.id-card__mark { width: 3.2rem; height: 3.2rem; flex: none; }
+.id-card__mark { width: 2.6rem; height: 2.6rem; flex: none; }
 
 /* mono labels */
 .id-label {
@@ -125,19 +116,10 @@
 .id-card__data { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3); }
 .id-card__data > div + div { border-left: 1px dashed color-mix(in srgb, var(--color-card-ink) 35%, transparent); padding-left: var(--space-3); }
 
-/* barcode (pure CSS: three bar patterns of different periods overlap into an irregular code) */
-.id-card__foot { display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: end; padding-bottom: var(--space-5); }
-.id-barcode {
-  height: 2.4rem;
-  background:
-    repeating-linear-gradient(90deg, var(--color-card-ink) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(90deg, var(--color-card-ink) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(90deg, var(--color-card-ink) 0 3px, transparent 3px 13px);
-}
-.id-card__number { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 0.62rem; letter-spacing: 0.14em; }
-.id-card__scan { text-align: left; font-size: 0.55rem; }
-.id-card__scan svg { width: 1.4rem; height: 1.4rem; margin-top: var(--space-1); }
-
+/* footer: a real QR code (it opens the portfolio) with a short caption */
+.id-card__foot { display: flex; align-items: center; gap: var(--space-4); padding-bottom: var(--space-5); }
+.id-qr { flex: none; width: 4.6rem; height: 4.6rem; color: var(--color-card-ink); background: var(--color-card); }
+.id-card__scan { font-size: 0.6rem; }
 /* ---------- Motion ---------- */
 /* Hidden above the stage until JS says the About section is in view. Only when JS is running. */
 .js .id-hang:not(.is-in) { transform: translateY(-135%); }
@@ -189,11 +171,12 @@
 
 
 /* Brand mark and accents (all from tokens) */
-.id-mark-a { fill: var(--grad-orchid); }
-.id-mark-b { fill: var(--grad-sky); }
-.id-mark-c { fill: var(--color-card-ink); }
+.id-mark-curve { fill: none; stroke: var(--color-card-ink); stroke-width: 2.6; stroke-linecap: round; }
+.id-mark-handle { fill: none; stroke: var(--color-card-soft); stroke-width: 1.2; }
+.id-mark-ctrl { fill: var(--grad-orchid); stroke: var(--color-card-ink); stroke-width: 1.2; }
+.id-mark-anchor { fill: var(--grad-sky); stroke: var(--color-card-ink); stroke-width: 1.4; }
 .id-card__head { border-top: 5px solid var(--color-card-ink); }
-.id-card__number, .id-card__scan { color: var(--color-card-soft); }
+.id-card__scan { color: var(--color-card-soft); }
 .id-photo__tag { color: var(--color-card-ink); }
 .id-card__role { color: var(--color-card-soft); }
 
