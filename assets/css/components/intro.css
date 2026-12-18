@@ -10,7 +10,20 @@ html.intro-on { overflow: hidden; }
 
 .intro { position: fixed; inset: 0; z-index: 300; overflow: hidden; }
 .intro.is-open { pointer-events: none; }
-.intro__bg { position: absolute; inset: 0; background: var(--color-bg); transition: opacity 0.9s var(--ease-ui) 0.1s; }
+/* The backdrop is the page itself: same colour, paper grain and top-right glow as Home, so going into and out of the
+   opening never looks like a plain flat screen (in dark mode that read as a black flash). */
+.intro__bg { position: absolute; inset: 0; background: var(--grain-image) 0 0 / 240px 240px repeat, var(--color-bg); transition: opacity 0.9s var(--ease-ui) 0.1s; }
+.intro__bg::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 543px; pointer-events: none;
+  background:
+    radial-gradient(40% 60% at 55% 0%, color-mix(in srgb, var(--grad-orchid) 55%, transparent), transparent 70%),
+    radial-gradient(45% 70% at 95% 20%, color-mix(in srgb, var(--grad-sky) 75%, transparent), transparent 70%);
+  filter: blur(20px);
+  -webkit-mask: linear-gradient(30deg, transparent 38%, #000 72%), linear-gradient(0deg, transparent 39%, #000 68%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(30deg, transparent 38%, #000 72%), linear-gradient(0deg, transparent 39%, #000 68%);
+  mask-composite: intersect;
+}
 .intro.is-open .intro__bg { opacity: 0; }
 
 .intro__card {

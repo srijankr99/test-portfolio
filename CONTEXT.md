@@ -192,3 +192,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: Buttons: removed the browser's default border on <button> (the stray border on Send note), and the hover is now an animation: red rises from the bottom edge and fills the button, label turns white, arrow nudges; pressing squeezes it and darkens the red. Same .btn rule for every button.
 
 - 2026-12-18: Button hover simplified to a quiet fade: the background fades to red and the label to white over 0.28s, pressed is a slightly deeper red; no fill sweep, no movement (the fill-up version was too much).
+
+- 2026-12-18: Intro backdrop now carries the page's paper grain and the top-right glow (same tokens as .hero-glow), so in dark mode the opening no longer shows a flat black screen with the gradient missing when switching to or from it.
