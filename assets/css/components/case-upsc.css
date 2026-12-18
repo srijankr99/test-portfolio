@@ -1,0 +1,114 @@
+/* UPSC.PRO case study extras (pages/work/upsc-pro.html): the two group side index, the "deep dive" chapter bands,
+   the ecosystem cards, week timeline and the flow viewer (tabs plus a snap strip of phones). */
+
+/* Side index: group labels (only visible with the rail, 1280px and up) */
+@media (min-width: 1280px) {
+  .case-index .case-index__group {
+    margin-top: var(--space-3); padding-bottom: 2px;
+    font: var(--fw-semibold) var(--text-caption) / 1.35 var(--font-sans); letter-spacing: 0.02em;
+    color: var(--color-accent);
+  }
+  .case-index .case-index__group:first-child { margin-top: 0; }
+}
+
+/* Chapter bands: the deep dive is a chapter inside the case study */
+.chapter {
+  grid-column: full; width: 100%; max-width: var(--stage-max); justify-self: center;
+  border-radius: var(--radius-xl); background: var(--color-blue); color: var(--color-on-blue);
+}
+.chapter--open { display: grid; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
+@media (min-width: 810px) { .chapter--open { grid-template-columns: auto 1fr; column-gap: var(--space-6); align-items: center; padding: var(--space-7) var(--space-7); } }
+.chapter__icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25); }
+.chapter__body { display: grid; gap: var(--space-2); }
+.chapter__label { font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+.story .chapter h2, .chapter h2 { font: var(--fw-medium) var(--text-display) / var(--lh-display) var(--font-sans); color: var(--color-on-blue); }
+.story .chapter p { color: var(--color-on-blue); }
+.chapter__facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-2); font-size: var(--text-ui); }
+.chapter__facts dt { font-size: var(--text-caption); opacity: 0.8; }
+.chapter__facts dd { font-weight: var(--fw-semibold); }
+.chapter--close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding: var(--space-4) var(--space-5); font-size: var(--text-ui); }
+.chapter--close a { color: var(--color-on-blue); font-weight: var(--fw-semibold); text-underline-offset: 3px; }
+
+/* Chips (competitors studied) */
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chips li { padding: 6px 12px; border-radius: var(--radius-full); background: var(--color-surface-2); color: var(--color-ink); font: var(--fw-medium) var(--text-chip) / var(--lh-chip) var(--font-sans); }
+.cols--2 { grid-template-columns: 1fr; }
+@media (min-width: 810px) { .cols--2 { grid-template-columns: repeat(2, 1fr); } }
+.insight__to { font-size: var(--text-ui); color: var(--color-text-muted); }
+
+/* Ecosystem cards */
+.eco-grid { grid-column: full; width: 100%; max-width: var(--stage-max); justify-self: center; display: grid; gap: var(--space-4); margin: 0; padding: 0; }
+@media (min-width: 810px) { .eco-grid { grid-template-columns: repeat(3, 1fr); } }
+.eco { display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius-xl); overflow: hidden; background: var(--color-surface); }
+.eco__media { background: var(--color-blue); aspect-ratio: 4 / 3; }
+.eco__media img { width: 100%; height: 100%; object-fit: cover; }
+.eco__media--dark { background: var(--color-stage); }
+.eco__body { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-5); }
+.eco__body h3 { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); color: var(--color-ink); }
+.story .eco__body p { font-size: var(--text-ui); color: var(--color-text-muted); }
+.eco__status { justify-self: start; padding: 3px 10px; border-radius: var(--radius-full); background: var(--color-surface-2); font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-ink); }
+.eco__status--live { background: var(--color-accent); color: var(--color-accent-ink); }
+.eco__link { font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-accent); text-underline-offset: 3px; }
+
+/* Week timeline: the shared .phases component with its own column count (--n) */
+.phases--weeks .phases__scale { display: none; }
+.phases--weeks .phase__track { grid-template-columns: repeat(var(--n, 16), 1fr); }
+
+/* Flow viewer: tabs over a snap strip of phones */
+.viewer { gap: var(--space-5); }
+.viewer .tabs { background: color-mix(in srgb, var(--color-stage-ink) 12%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.viewer .tabs::before { background: var(--color-stage-ink); }
+.viewer .tabs [role="tab"] { color: var(--color-stage-faint); }
+.viewer .tabs [role="tab"]:hover { color: var(--color-stage-ink); }
+.viewer .tabs [role="tab"][aria-selected="true"] { color: var(--color-stage); }
+.viewer .tabpanel { gap: var(--space-5); }
+
+.strip-wrap { position: relative; min-width: 0; }
+.strip {
+  display: flex; gap: var(--space-4); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding-bottom: var(--space-3);
+  scrollbar-width: thin; scrollbar-color: var(--color-stage-line) transparent;
+}
+.strip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: var(--radius-lg); }
+.phone { flex: 0 0 72%; scroll-snap-align: start; margin: 0; display: grid; gap: var(--space-2); align-content: start; }
+@media (min-width: 540px) { .phone { flex-basis: 44%; } }
+@media (min-width: 810px) { .phone { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }
+@media (min-width: 1280px) { .phone { flex-basis: calc((100% - 3 * var(--space-4)) / 4); } }
+.stage .phone img { width: 100%; max-width: none; height: auto; border-radius: 0; }
+.phone__tag { justify-self: start; padding: 2px 10px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--color-stage-ink) 14%, transparent); color: var(--color-stage-ink); font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans); }
+.stage .phone figcaption { text-align: left; font-size: var(--text-caption); line-height: 1.35; }
+.strip--lofi .phone img, .stage .strip--lofi .phone img { border-radius: var(--radius-lg); }
+.strip--lofi .phone { flex-basis: 60%; }
+@media (min-width: 540px) { .strip--lofi .phone { flex-basis: 34%; } }
+@media (min-width: 810px) { .strip--lofi .phone { flex-basis: calc((100% - 3 * var(--space-4)) / 4); } }
+@media (min-width: 1280px) { .strip--lofi .phone { flex-basis: calc((100% - 4 * var(--space-4)) / 5); } }
+
+.strip__btn {
+  position: absolute; top: 38%; z-index: 2; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: var(--radius-full); cursor: pointer;
+  background: var(--color-stage-ink); color: var(--color-stage); box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+  transition: opacity var(--dur-fast) var(--ease-ui), transform var(--dur-fast) var(--ease-ui);
+}
+.strip__btn svg { width: 18px; height: 18px; }
+.strip__btn--prev { left: var(--space-2); }
+.strip__btn--next { right: var(--space-2); }
+.strip__btn:hover { transform: scale(1.06); }
+.strip__btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.strip__btn[disabled] { opacity: 0; pointer-events: none; }
+.strip__count { font-size: var(--text-caption); color: var(--color-stage-faint); text-align: right; }
+@media (hover: none) { .strip__btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .strip__btn { transition: none; } .strip { scroll-behavior: auto; } }
+
+/* Dashboard: one large screen with an annotation list beside it */
+.dash { display: grid; gap: var(--space-5); align-items: center; }
+@media (min-width: 810px) { .dash { grid-template-columns: minmax(0, 17rem) 1fr; gap: var(--space-7); } }
+.dash .phone { flex: none; max-width: 17rem; margin-inline: auto; }
+.notes { display: grid; gap: var(--space-3); }
+.notes li { display: grid; grid-template-columns: 1.75rem 1fr; gap: var(--space-3); align-items: start; color: var(--color-stage-ink); font-size: var(--text-ui); line-height: var(--lh-ui); }
+.notes li::before { content: ""; width: 0.5rem; height: 0.5rem; margin: 0.45rem 0 0 0.5rem; border-radius: var(--radius-full); background: var(--color-accent); }
+.notes strong { display: block; font-weight: var(--fw-semibold); }
+.notes span { color: var(--color-stage-faint); }
+.phone__tag, .phone__tag--empty { height: 1.5rem; padding-block: 0; display: inline-flex; align-items: center; box-sizing: border-box; }
+.phone__tag--empty { background: none; padding: 0; }
+/* Screens inside a scrolling strip are always visible: no fade-in when they scroll into view */
+.strip [data-motion-img], .strip [data-motion-img].is-in { opacity: 1; transform: none; transition: none; }

@@ -27,6 +27,8 @@ $mime = @{
   '.woff2' = 'font/woff2'
   '.txt'   = 'text/plain; charset=utf-8'
   '.md'    = 'text/markdown; charset=utf-8'
+  '.mp4'   = 'video/mp4'
+  '.pdf'   = 'application/pdf'
 }
 
 $listener = New-Object System.Net.HttpListener

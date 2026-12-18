@@ -17,3 +17,6 @@ dist/
 
 # USDT case study GIFs are too heavy for the repo; replaced by MP4 once converted
 assets/images/projects/usdt-marketplace/*.gif
+
+# Raw design sources (Figma exports, PDFs): large, local only
+docs/assets-src/

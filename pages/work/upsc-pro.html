@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UPSC.PRO case study | Srijan</title>
-  <meta name="description" content="Led the design of a comprehensive UPSC test series app for mobile, web, and admin platforms.">
+  <meta name="description" content="Digitizing UPSC coaching with UPSC.PRO: a mobile app, web app and admin platform for LA Excellence, with a deep dive into the UPSC Prelims app, from research and lo-fi wireframes to client feedback and hi-fi flows.">
   <meta name="theme-color" content="#fafafa">
   <script>
     (function () {
@@ -49,123 +49,319 @@
     </div>
   </header>
 
+  <div class="case-progress" aria-hidden="true"><span></span></div>
+
+  <nav class="case-index" aria-label="Sections">
+    <ol>
+      <li class="case-index__group">UPSC.PRO</li>
+      <li><a href="#context">01<span class="case-index__name">Context</span></a></li>
+      <li><a href="#problem">02<span class="case-index__name">Problem</span></a></li>
+      <li><a href="#research">03<span class="case-index__name">Research</span></a></li>
+      <li><a href="#solution">04<span class="case-index__name">Solution</span></a></li>
+      <li><a href="#brand">05<span class="case-index__name">Brand</span></a></li>
+      <li class="case-index__group">Deep dive: Prelims</li>
+      <li><a href="#p-research">06<span class="case-index__name">Research</span></a></li>
+      <li><a href="#p-structure">07<span class="case-index__name">Structure</span></a></li>
+      <li><a href="#p-iteration">08<span class="case-index__name">Iteration</span></a></li>
+      <li><a href="#p-flows">09<span class="case-index__name">Hi-fi flows</span></a></li>
+      <li><a href="#p-web">10<span class="case-index__name">Web and QA</span></a></li>
+      <li class="case-index__group">Back to UPSC.PRO</li>
+      <li><a href="#impact">11<span class="case-index__name">Impact</span></a></li>
+      <li><a href="#reflection">12<span class="case-index__name">Reflection</span></a></li>
+    </ol>
+  </nav>
+
   <main id="main" class="case" style="--tint: var(--color-blue); --on-tint: var(--color-on-blue)">
     <div class="container">
 
-      <header class="case-hero">
-        <p class="eyebrow eyebrow--accent">Case study · 2023 to 2025</p>
-        <h1>UPSC.PRO</h1>
-        <p class="case-hero__lede">Digitizing UPSC coaching: an end-to-end test series platform across mobile, web and admin for LA Excellence.</p>
-        <div class="case-cover"><img src="../../assets/images/projects/upsc-pro/mock-tablet-dark.png" data-fallbacks="../../assets/images/projects/placeholder.svg" alt="UPSC.PRO app shown on a tablet and phone on a dark background" width="1600" height="700"></div>
+      <!-- HEADER -->
+      <header class="case-hero case-hero--story case-col">
+        <p class="eyebrow eyebrow--accent">Case study</p>
+        <h1>Digitizing UPSC coaching with UPSC.PRO</h1>
+        <p class="case-hero__lede">LA Excellence taught brilliantly in a classroom. We built the mobile app, web app and admin platform that took it to aspirants across India.</p>
+        <figure class="case-cover"><img src="../../assets/images/projects/upsc-pro/mockup-prelims-phones.png" alt="Two phones showing the UPSC Prelims app: a blue splash screen and the log in screen" width="1800" height="1350" decoding="async"></figure>
       </header>
 
-      <!-- TODO (owner): this study is dated Aug 2023 to May 2025, and the AIEdge role (Oct 2025 to present) also describes a UPSC platform. Check these are not the same project. -->
-      <dl class="case-meta">
-        <div><dt class="eyebrow">Role</dt><dd>Lead Product Designer</dd></div>
-        <div><dt class="eyebrow">Timeline</dt><dd>August 2023 to May 2025</dd></div>
+      <!-- OWNER: this study runs Aug 2023 to May 2025; the AIEdge role (Oct 2025 to present) also describes a UPSC platform. Check they are not the same project. -->
+      <dl class="case-meta case-col">
+        <div><dt class="eyebrow">Role</dt><dd>Lead product designer</dd></div>
+        <div><dt class="eyebrow">Platforms</dt><dd>iOS, Android, web, admin</dd></div>
+        <div><dt class="eyebrow">Duration</dt><dd>Aug 2023 to May 2025</dd></div>
+        <div><dt class="eyebrow">Team</dt><dd>Developers and product managers</dd></div>
         <div><dt class="eyebrow">Tools</dt><dd>Figma, Zoho CRM</dd></div>
-        <div><dt class="eyebrow">Team</dt><dd>Developers, Product Managers</dd></div>
       </dl>
 
-      <section class="case-section" aria-labelledby="overview">
-        <div class="case-section__head"><p class="eyebrow">01</p><h2 id="overview">Overview</h2></div>
-        <div class="case-section__body">
-          <p>LA Excellence, a premier UPSC coaching institute with a strong offline reputation, wanted to reach a pan-India audience. The goal was an integrated digital platform with mobile and web apps for Prelims and Mains preparation, plus robust admin systems to run and scale operations.</p>
-          <p>I was the lead product designer, responsible for the experience and interface across the mobile app, web app and backend admin, working closely with developers, product managers, educators and students.</p>
-        </div>
-      </section>
+      <!-- OWNER: confirm "3 products designed and handed over" (Prelims is live; Mains and Admin are in internal testing) -->
+      <dl class="stats stats--wide case-col" aria-label="Snapshot of results">
+        <div><dt class="eyebrow stats__label">Use Daily Practice 5+ days a week</dt><dd class="stats__value">70%</dd></div>
+        <div><dt class="eyebrow stats__label">Report clearer self-assessment</dt><dd class="stats__value">85%</dd></div>
+        <div><dt class="eyebrow stats__label">Products designed and handed over</dt><dd class="stats__value">3</dd></div>
+      </dl>
 
-      <section class="case-section" aria-labelledby="problem">
-        <div class="case-section__head"><p class="eyebrow">02</p><h2 id="problem">Problem</h2></div>
-        <div class="case-section__body">
-          <p>The teaching model was exceptional, but its reach was limited. Students outside metro cities, or with full-time jobs, found it hard to attend in person. Manual evaluations, paper tests and classroom-only interaction made scale and personalisation difficult, and there was no digital system for feedback, analytics or publishing content.</p>
-        </div>
-      </section>
+      <div class="story">
 
-      <section class="case-section" aria-labelledby="research">
-        <div class="case-section__head"><p class="eyebrow">03</p><h2 id="research">Research and insights</h2></div>
-        <div class="case-section__body case-section__body--wide">
-          <div class="case-section__body">
-            <p>I interviewed aspirants (freshers, repeaters and toppers) and educators, analysed competitors including Unacademy, InsightsIAS, VisionIAS, Testbook, Physics Wallah and PrepAiro, and ran surveys through the institute's classroom network.</p>
+        <!-- 01 CONTEXT -->
+        <section class="story-section" id="context" aria-labelledby="context-h">
+          <div class="story__head"><p class="eyebrow">01 &middot; Context</p><h2 id="context-h">A premier institute, offline</h2><p class="story__sub">LA Excellence wanted to reach students across India.</p></div>
+        </section>
+        <p>LA Excellence is a premier UPSC coaching institute with a strong offline reputation. It wanted to take its offerings online: mobile and web apps for Prelims and Mains preparation, plus admin systems to manage and scale them.</p>
+        <p>I was the lead product designer, responsible for UX and UI across the mobile app, web app and admin systems, working closely with developers, product managers, educators and students.</p>
+        <blockquote class="pullquote"><p>Great teaching, limited reach.</p></blockquote>
+        <ol class="timeline">
+          <li><time>Aug to Oct 2023</time><h3>First attempt</h3><p>An initial app combining Prelims and Mains.</p></li>
+          <li><time>Nov 2023 to Feb 2024</time><h3>Prelims app and web app</h3><p>The final direction, and the first product to ship.</p></li>
+          <li><time>Mar to Aug 2024</time><h3>Mains web app</h3><p>The student app for structured answer writing.</p></li>
+          <li><time>Sep 2024 to May 2025</time><h3>Admin app</h3><p>Internal apps to run content, evaluation and tests.</p></li>
+        </ol>
+
+        <!-- 02 PROBLEM -->
+        <section class="story-section" id="problem" aria-labelledby="problem-h">
+          <div class="story__head"><p class="eyebrow">02 &middot; The problem</p><h2 id="problem-h">Good teaching that could not scale</h2><p class="story__sub">Four gaps stood between the classroom and the aspirant.</p></div>
+        </section>
+        <p>LA Excellence taught very well offline, but its reach was limited. Evaluation was manual, tests were on paper, and classroom only interaction made it hard to scale or personalise.</p>
+        <div class="tiles">
+          <div class="tile"><span class="tile__value">Reach</span><span class="tile__label">Students outside metro cities, and those with full-time jobs, found it hard to attend in person.</span></div>
+          <div class="tile"><span class="tile__value">Marking</span><span class="tile__label">Evaluation was manual, so feedback was slow and hard to personalise.</span></div>
+          <div class="tile"><span class="tile__value">Paper</span><span class="tile__label">Tests were on paper, and interaction happened only in the classroom.</span></div>
+          <div class="tile"><span class="tile__value">Data</span><span class="tile__label">There was no digital system for feedback, analytics or publishing content.</span></div>
+        </div>
+
+        <!-- 03 RESEARCH -->
+        <section class="story-section" id="research" aria-labelledby="research-h">
+          <div class="story__head"><p class="eyebrow">03 &middot; Research</p><h2 id="research-h">Listening before building</h2><p class="story__sub">Interviews, competitors and a survey across the classroom network.</p></div>
+        </section>
+        <div class="cols cols--2">
+          <div>
+            <h3>Goals</h3>
+            <ul class="list">
+              <li>Understand the gaps when coaching models move online.</li>
+              <li>Identify student needs across Prelims and Mains.</li>
+              <li>Explore educator pain points in content creation and evaluation.</li>
+              <li>Study existing EdTech platforms for patterns that work.</li>
+            </ul>
           </div>
-          <div class="tiles">
-            <div class="tile"><span class="tile__value">72%</span><span class="tile__label">of surveyed students prefer mobile apps for study material and tests</span></div>
-            <div class="tile"><span class="tile__value">60%</span><span class="tile__label">of Mains aspirants felt unprepared, with little access to model answers and feedback</span></div>
-          </div>
-          <div class="case-section__body">
-            <h3>Key insights</h3>
-            <ul>
-              <li><strong>Modular practice is key.</strong> Most wanted topic-wise tests and daily quizzes over lengthy weekly mocks.</li>
-              <li><strong>Admin and faculty needs.</strong> Educators wanted one backend for test creation, content uploads, results and user management.</li>
-              <li><strong>Demand for analytics.</strong> Trend analysis, performance graphs and percentile ranks were high on the wish list.</li>
+          <div>
+            <h3>Methods</h3>
+            <ul class="list">
+              <li>Interviews with aspirants (freshers, repeaters and toppers) and educators.</li>
+              <li>Competitor analysis.</li>
+              <li>Surveys through LA Excellence's offline classroom network.</li>
             </ul>
           </div>
         </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="solution">
-        <div class="case-section__head"><p class="eyebrow">04</p><h2 id="solution">Process and solution</h2></div>
-        <div class="case-section__body case-section__body--wide">
-          <div class="case-section__body">
-            <p>The product grew in phases: an initial combined app, then a Mains web app, the Prelims app and web app, and finally the admin app. I split the experience into three platforms, each tuned to how people actually study.</p>
-          </div>
-          <div class="pillars">
-            <div class="pillar"><h3>Prelims</h3><p>Mobile-first, for daily practice and self-evaluation: topic-wise MCQs, current affairs quizzes, full mocks and instant analytics on accuracy, speed and rank.</p></div>
-            <div class="pillar"><h3>Mains</h3><p>A web platform for structured answer writing, with study plans, online and offline submissions, personalised evaluations and peer benchmarking.</p></div>
-            <div class="pillar"><h3>Admin</h3><p>An internal system to manage content, evaluate answers, publish ranks and scale test operations.</p></div>
-          </div>
-          <div class="screens">
-            <figure><img src="../../assets/images/projects/upsc-pro/mock-iphone.png" alt="UPSC.PRO mobile app on an iPhone" width="572" height="1024" loading="lazy"><figcaption>Prelims mobile app</figcaption></figure>
-          </div>
-          <div class="figure-wide"><img src="../../assets/images/projects/upsc-pro/mock-laptop-dark.png" alt="UPSC.PRO web platform on a laptop" width="1600" height="700" loading="lazy"></div>
+        <h3 class="t-label story__label">Competitors studied</h3>
+        <ul class="chips"><li>Unacademy</li><li>InsightsIAS</li><li>VisionIAS</li><li>Testbook</li><li>Physics Wallah</li><li>PrepAiro</li></ul>
+        <h3 class="t-label story__label">Key insights</h3>
+        <div class="tiles tiles--3">
+          <div class="tile"><span class="tile__value">72%</span><span class="tile__label">of surveyed students prefer study material and tests on mobile</span></div>
+          <div class="tile"><span class="tile__value">60%</span><span class="tile__label">of Mains aspirants lack structured answer writing, with little access to model answers and feedback</span></div>
+          <div class="tile"><span class="tile__value">Modular</span><span class="tile__label">Most wanted topic-wise tests and daily quizzes instead of long weekly mocks</span></div>
         </div>
-      </section>
-
-      <section class="case-section" aria-labelledby="brand">
-        <div class="case-section__head"><p class="eyebrow">05</p><h2 id="brand">Brand</h2></div>
-        <div class="case-section__body case-section__body--wide">
-          <div class="case-section__body">
-            <p>A confident blue with a fiery orange accent, set in Open Sans and Montserrat, for a platform that feels trustworthy and energetic.</p>
-          </div>
-          <div class="swatches" role="list" aria-label="UPSC.PRO brand colours">
-            <div class="swatch" role="listitem" style="--swatch: var(--swatch-upsc-blue)"><div class="swatch__chip"></div><span class="swatch__name">Vibrant Blue</span><span class="swatch__hex">#3A5BCD</span></div>
-            <div class="swatch" role="listitem" style="--swatch: var(--swatch-upsc-orange)"><div class="swatch__chip"></div><span class="swatch__name">Fiery Orange</span><span class="swatch__hex">#E75D24</span></div>
-            <div class="swatch" role="listitem" style="--swatch: var(--swatch-upsc-gray)"><div class="swatch__chip"></div><span class="swatch__name">Subtle Gray</span><span class="swatch__hex">#36393E</span></div>
-            <div class="swatch" role="listitem" style="--swatch: var(--swatch-upsc-white)"><div class="swatch__chip"></div><span class="swatch__name">Pure White</span><span class="swatch__hex">#FFFFFF</span></div>
-          </div>
-          <div class="figure-wide"><img src="../../assets/images/projects/upsc-pro/badge-upsc-pro.png" alt="UPSC.PRO badge logo with a flame emblem" width="1024" height="796" loading="lazy"></div>
+        <div class="insights insights--2">
+          <div class="insight"><span class="insight__n">Demand for analytics</span><p>Strong interest in trend analysis, performance graphs and percentile ranks.</p></div>
+          <div class="insight"><span class="insight__n">Admin and faculty needs</span><p>A streamlined backend for test creation, content uploads, result generation and user management.</p></div>
         </div>
-      </section>
 
-      <section class="case-section" aria-labelledby="outcome">
-        <div class="case-section__head"><p class="eyebrow">06</p><h2 id="outcome">Outcomes</h2></div>
-        <div class="case-section__body case-section__body--wide">
-          <div class="tiles">
-            <div class="tile tile--accent"><span class="tile__value">70%</span><span class="tile__label">of students use Daily Practice at least 5 days a week</span></div>
-            <div class="tile"><span class="tile__value">85%</span><span class="tile__label">of surveyed users report better self-assessment and clarity on weak areas</span></div>
-            <div class="tile"><span class="tile__value">3</span><span class="tile__label">platforms designed: Prelims, Mains and Admin</span></div>
-            <div class="tile"><span class="tile__value">Live</span><span class="tile__label">Prelims app and web app, in daily use at LA Excellence</span></div>
-          </div>
-          <div class="case-section__body">
-            <p>The Mains web app and Admin platform are designed, built and handed over, and are in internal testing before public rollout.</p>
-            <h3>What I learned</h3>
-            <ul>
-              <li>Designing for aspirants, mentors and admins taught me to think in systems and modular workflows.</li>
-              <li>Balancing offline habits with online UX led to hybrid ideas like dual answer modes.</li>
-              <li>Scaling one design across platforms while keeping brand and usability consistent was a major exercise.</li>
-            </ul>
+        <!-- 04 SOLUTION -->
+        <section class="story-section" id="solution" aria-labelledby="solution-h">
+          <div class="story__head"><p class="eyebrow">04 &middot; Solution</p><h2 id="solution-h">One institute, three products</h2><p class="story__sub">Each one tuned to how people actually study.</p></div>
+        </section>
+        <p>Instead of one combined app, the work was split by audience and shipped in sequence: Prelims first, then Mains, then Admin.</p>
+        <div class="eco-grid">
+          <article class="eco">
+            <div class="eco__media"><img src="../../assets/images/projects/upsc-pro/mockup-prelims-phones.png" alt="Two phones showing the Prelims app" width="1800" height="1350" loading="lazy" decoding="async"></div>
+            <div class="eco__body"><span class="eco__status eco__status--live">Live</span><h3>UPSC Prelims app and web app</h3><p>Mobile first daily practice and self-evaluation: topic-wise MCQs, current affairs quizzes, full mocks and instant analytics on accuracy, speed and rank.</p><a class="eco__link" href="#deepdive">Deep dive below</a></div>
+          </article>
+          <article class="eco">
+            <div class="eco__media eco__media--dark"><img src="../../assets/images/projects/upsc-pro/mockup-mains-laptop.jpg" alt="The Mains web app on a laptop, showing a student home with programs and tasks" width="1500" height="1125" loading="lazy" decoding="async"></div>
+            <div class="eco__body"><span class="eco__status">Designed and handed over, in testing</span><h3>UPSC Mains web app</h3><p>Structured preparation: study plans, tasks, online and offline answer submissions, personalised evaluations and peer benchmarking.</p><a class="eco__link" href="#impact">See the status</a></div>
+          </article>
+          <article class="eco">
+            <div class="eco__media eco__media--dark"><img src="../../assets/images/projects/upsc-pro/mockup-admin-laptop.jpg" alt="The admin platform log in screen on a laptop" width="1500" height="1125" loading="lazy" decoding="async"></div>
+            <div class="eco__body"><span class="eco__status">Designed and handed over, in testing</span><h3>Admin platform (Laex.pro)</h3><p>LA Excellence's internal system to manage content, evaluate answers, publish ranks and scale test operations.</p><a class="eco__link" href="#impact">See the status</a></div>
+          </article>
+        </div>
+        <!-- OWNER: confirm the reasoning behind sequencing the launch (the first attempt, Aug to Oct 2023, was a combined app; the PDF calls the split the final direction) -->
+        <p class="tradeoff"><strong>Trade-off:</strong> we sequenced the launch, Prelims first, then Mains, then Admin, instead of building one combined app. The first attempt was a combined app, and the split became the final direction.</p>
+
+        <!-- 05 BRAND -->
+        <section class="story-section" id="brand" aria-labelledby="brand-h">
+          <div class="story__head"><p class="eyebrow">05 &middot; Brand</p><h2 id="brand-h">A trustworthy blue, one orange spark</h2><p class="story__sub">A shield crest, set in Open Sans and Montserrat.</p></div>
+        </section>
+        <p>The identity for La Excellence IAS Academy is a shield crest with a torch and the Sanskrit motto, built on a construction grid and shown in light and blue lockups.</p>
+        <figure class="stage stage--pair stage--sm">
+          <img src="../../assets/images/projects/upsc-pro/logo-la-excellence.png" alt="The La Excellence IAS Academy logo: a shield crest with a torch beside the name" width="1024" height="497" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/upsc-pro/banner-la-excellence-blue.png" alt="The La Excellence IAS Academy logo on a blue background" width="1024" height="497" loading="lazy" decoding="async">
+          <figcaption>The crest, in light and blue lockups.</figcaption>
+        </figure>
+        <div class="swatches" role="list" aria-label="UPSC.PRO brand colours">
+          <div class="swatch" role="listitem" style="--swatch: var(--swatch-upsc-blue)"><div class="swatch__chip"></div><span class="swatch__name">Vibrant Blue</span><span class="swatch__hex">#3A5BCD</span></div>
+          <div class="swatch" role="listitem" style="--swatch: var(--swatch-upsc-orange)"><div class="swatch__chip"></div><span class="swatch__name">Fiery Orange</span><span class="swatch__hex">#E75D24</span></div>
+          <div class="swatch" role="listitem" style="--swatch: var(--swatch-upsc-white)"><div class="swatch__chip"></div><span class="swatch__name">Pure White</span><span class="swatch__hex">#FFFFFF</span></div>
+          <div class="swatch" role="listitem" style="--swatch: var(--swatch-upsc-gray)"><div class="swatch__chip"></div><span class="swatch__name">Subtle Gray</span><span class="swatch__hex">#36393E</span></div>
+        </div>
+        <p>Open Sans carries the reading. Montserrat gives headings their weight.</p>
+
+        <!-- ACT 2: CHAPTER OPENER -->
+        <div class="chapter chapter--open" id="deepdive" role="region" aria-labelledby="deepdive-h">
+          <img class="chapter__icon" src="../../assets/images/projects/upsc-pro/app-icon.png" alt="The UPSC Prelims app icon: the La Excellence shield crest on blue" width="96" height="96" loading="lazy" decoding="async">
+          <div class="chapter__body">
+            <p class="chapter__label">Deep dive</p>
+            <h2 id="deepdive-h">UPSC Prelims app</h2>
+            <p>One of three products in UPSC.PRO. The one that shipped first.</p>
+            <dl class="chapter__facts">
+              <div><dt>When</dt><dd>Nov 2023 to Feb 2024</dd></div>
+              <div><dt>Tools</dt><dd>Figma, Photoshop</dd></div>
+              <div><dt>Status</dt><dd>Live</dd></div>
+            </dl>
           </div>
         </div>
-      </section>
 
-      <a class="case-next" style="--tint: var(--color-green)" href="updeed.html">
-        <span class="eyebrow">Next project</span>
-        <span class="case-next__title">UPDEED <span aria-hidden="true">→</span></span>
-      </a>
+        <!-- 06 PRELIMS RESEARCH -->
+        <section class="story-section" id="p-research" aria-labelledby="p-research-h">
+          <div class="story__head"><p class="eyebrow">06 &middot; Prelims research</p><h2 id="p-research-h">A crowded market, a clear gap</h2><p class="story__sub">Cluttered navigation, no progress tracking and one size fits all.</p></div>
+        </section>
+        <p>To help LA Excellence move from offline coaching to digital first, we designed a dedicated Prelims app and web app for daily practice, test taking and progress tracking: a structured learning system that fits into an aspirant's day without compromising academic rigour.</p>
+        <p>I led the design end to end: competitor research, information architecture, wireframes, hi-fi UI and developer handoff, working closely with educators and developers.</p>
+        <div class="phases phases--weeks" style="--n:16">
+          <ol class="phases__list">
+            <li style="--s:1; --e:3"><div class="phase__text"><time>2 weeks</time><h3>Research and process</h3><p>Surveys, competitor analysis, user flows</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+            <li style="--s:3; --e:5"><div class="phase__text"><time>2 weeks</time><h3>Initial design</h3><p>Information architecture, lo-fi wireframes</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+            <li style="--s:5; --e:8"><div class="phase__text"><time>3 weeks</time><h3>Iteration</h3><p>Simpler features, new test modes</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+            <li style="--s:8; --e:12"><div class="phase__text"><time>4 weeks</time><h3>App UI design</h3><p>Hi-fi screens, mobile and web</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+            <li style="--s:12; --e:17"><div class="phase__text"><time>5 weeks</time><h3>Development and testing</h3><p>Assisted build and QA before launch</p></div><div class="phase__track"><span class="phase__bar"></span></div></li>
+          </ol>
+        </div>
+        <p>The market was saturated, so we focused on friction points. A student survey ran through Google Forms and classroom channels.</p>
+        <div class="tiles tiles--3">
+          <div class="tile"><span class="tile__value">180+</span><span class="tile__label">survey responses</span></div>
+          <div class="tile"><span class="tile__value">10</span><span class="tile__label">student interviews</span></div>
+          <div class="tile"><span class="tile__value">2</span><span class="tile__label">mentor discussions</span></div>
+        </div>
+        <h3 class="t-label story__label">What we heard, and what it became</h3>
+        <div class="insights insights--2">
+          <div class="insight"><span class="insight__n">Insight 1</span><p>70% preferred mobile-first daily practice.</p><p class="insight__to">Became: a mobile first app, with the web app following.</p></div>
+          <div class="insight"><span class="insight__n">Insight 2</span><p>Strong demand for custom test creation and better result analytics.</p><p class="insight__to">Became: Create test, and detailed Results.</p></div>
+          <div class="insight"><span class="insight__n">Insight 3</span><p>Students asked for an OMR-like interface for real exam simulation.</p><p class="insight__to">Became: OMR mode.</p></div>
+          <div class="insight"><span class="insight__n">Insight 4</span><p>Students wanted low-pressure revision modes.</p><p class="insight__to">Became: Tutor mode.</p></div>
+        </div>
 
+        <!-- 07 PRELIMS STRUCTURE -->
+        <section class="story-section" id="p-structure" aria-labelledby="p-structure-h">
+          <div class="story__head"><p class="eyebrow">07 &middot; Prelims structure</p><h2 id="p-structure-h">Six flows, then grayscale</h2><p class="story__sub">Plan the flow before the look.</p></div>
+        </section>
+        <p>We analysed existing apps, mapped the core user flows, built the first information architecture and only then drew wireframes.</p>
+        <figure class="stage">
+          <div class="flow-wrap">
+            <ol class="flow">
+              <li><span class="flow__node">1 Onboarding and profiling</span></li>
+              <li><span class="flow__node">2 Subscription and payment</span></li>
+              <li><span class="flow__node">3 Dashboard and test creation</span></li>
+              <li><span class="flow__node">4 Test taking</span></li>
+              <li><span class="flow__node">5 Results and reports</span></li>
+              <li><span class="flow__node flow__node--end">6 Profile and settings</span></li>
+            </ol>
+          </div>
+          <figcaption>The six user flows, in order.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li><h3>Onboarding and profiling</h3><p>A two step flow capturing the basics and UPSC preferences.</p></li>
+          <li><h3>Subscription and payment</h3><p>Plan selection, PhonePe payment and access controls.</p></li>
+          <li><h3>Dashboard and test creation</h3><p>A GS and CSAT split, daily tests and a create-your-own test.</p></li>
+          <li><h3>Test taking</h3><p>Tutor and Exam modes, with or without OMR.</p></li>
+          <li><h3>Results and reports</h3><p>A summary, analytics and PDF export.</p></li>
+          <li><h3>Profile and settings</h3><p>User info, subscription, referrals and settings.</p></li>
+        </ol>
+        <p>Quick grayscale wireframes for onboarding, test creation, test taking and results validated the UX early, aligned stakeholders and let us iterate fast.</p>
+        <figure class="stage">
+          <div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip strip--lofi" tabindex="0" role="region" aria-label="Lo-fi wireframes"><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-01.jpg" alt="Grayscale wireframe, screen 1 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 01</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-02.jpg" alt="Grayscale wireframe, screen 2 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 02</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-03.jpg" alt="Grayscale wireframe, screen 3 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 03</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-04.jpg" alt="Grayscale wireframe, screen 4 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 04</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-05.jpg" alt="Grayscale wireframe, screen 5 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 05</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-06.jpg" alt="Grayscale wireframe, screen 6 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 06</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-07.jpg" alt="Grayscale wireframe, screen 7 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 07</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-08.jpg" alt="Grayscale wireframe, screen 8 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 08</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-09.jpg" alt="Grayscale wireframe, screen 9 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 09</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-10.jpg" alt="Grayscale wireframe, screen 10 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 10</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-11.jpg" alt="Grayscale wireframe, screen 11 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 11</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/lofi/lofi-12.jpg" alt="Grayscale wireframe, screen 12 of 12" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Wireframe 12</figcaption></figure></div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div>
+          <figcaption>Grayscale first: validate the flow before the look.</figcaption>
+        </figure>
+
+        <!-- 08 PRELIMS ITERATION -->
+        <section class="story-section" id="p-iteration" aria-labelledby="p-iteration-h">
+          <div class="story__head"><p class="eyebrow">08 &middot; Client feedback</p><h2 id="p-iteration-h">What the client changed</h2><p class="story__sub">Four decisions that reshaped the first version.</p></div>
+        </section>
+        <p>After client discussions the goal became: reduce friction, simplify navigation and support realistic test taking, while keeping the performance insights.</p>
+        <table class="diff">
+          <thead><tr><th scope="col">First version</th><th scope="col">After client review</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Four tabs: Home, My Tests, Performance, Coach</th><td>Only the essentials: Prelims GS and CSAT</td></tr>
+            <tr><th scope="row">A single answer mode, basic MCQ selection</th><td>Two answer modes: with OMR and without OMR</td></tr>
+            <tr><th scope="row">A basic performance card</th><td>A detailed performance report</td></tr>
+            <tr><th scope="row">A generic sign-up</th><td>Two step profiling by UPSC year and attempts</td></tr>
+          </tbody>
+        </table>
+        <p>With an OMR sheet, the test is an authentic Prelims simulation. Without one, attempts are faster and more casual.</p>
+        <figure class="stage stage--pair stage--sm">
+          <img src="../../assets/images/projects/upsc-pro/prelims/component-mcq-selection.jpg" alt="The multiple choice selection component" width="640" height="781" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/upsc-pro/prelims/component-performance-card.jpg" alt="The performance card component" width="640" height="1171" loading="lazy" decoding="async">
+          <figcaption>Two components after review: answer selection and the performance card.</figcaption>
+        </figure>
+        <!-- OWNER: confirm "revisit after launch" (the PDF states only that Coach was removed to keep the MVP focused) -->
+        <p class="tradeoff"><strong>Trade-off:</strong> we removed Coach to keep the MVP on core test workflows. Worth revisiting after launch.</p>
+
+        <!-- 09 PRELIMS HI-FI FLOWS -->
+        <section class="story-section" id="p-flows" aria-labelledby="p-flows-h">
+          <div class="story__head"><p class="eyebrow">09 &middot; Hi-fi flows</p><h2 id="p-flows-h">The app, flow by flow</h2><p class="story__sub">Modern and focused, with room for the depth UPSC prep needs.</p></div>
+        </section>
+        <p>Pick a flow, then scroll through its screens. Swipe on a phone, or use the arrow keys and buttons on a keyboard.</p>
+        <!-- OWNER: confirm the screen captions in the viewer (written from the screens and the PDF flow notes) -->
+        <div class="stage viewer">
+          <div class="tabs" role="tablist" aria-label="Prelims flows"><button class="tab" role="tab" id="tab-onb" type="button" aria-selected="true" aria-controls="panel-onb" tabindex="0">Onboarding</button><button class="tab" role="tab" id="tab-dash" type="button" aria-selected="false" aria-controls="panel-dash" tabindex="-1">Dashboard</button><button class="tab" role="tab" id="tab-create" type="button" aria-selected="false" aria-controls="panel-create" tabindex="-1">Create test</button><button class="tab" role="tab" id="tab-take" type="button" aria-selected="false" aria-controls="panel-take" tabindex="-1">Take test</button><button class="tab" role="tab" id="tab-result" type="button" aria-selected="false" aria-controls="panel-result" tabindex="-1">Results</button><button class="tab" role="tab" id="tab-profile" type="button" aria-selected="false" aria-controls="panel-profile" tabindex="-1">Profile</button></div>
+          <div class="tabpanel" role="tabpanel" id="panel-onb" aria-labelledby="tab-onb"><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip " tabindex="0" role="region" aria-label="Onboarding screens"><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-01-splash.png" alt="Prelims app screen: Launch screen" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Launch screen</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-02-intro-question-bank.png" alt="Prelims app screen: Intro: an exam-centric question bank" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Intro: an exam-centric question bank</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-03-intro-self-assessment.png" alt="Prelims app screen: Intro: self assessment" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Intro: self assessment</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-04-intro-analyze.png" alt="Prelims app screen: Intro: analyse results and progress" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Intro: analyse results and progress</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-05-login.png" alt="Prelims app screen: Log in or sign up with a phone number" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Log in or sign up with a phone number</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-06-otp.png" alt="Prelims app screen: Verify with a one time password" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Verify with a one time password</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-07-profile-basics.png" alt="Prelims app screen: Profile setup, step 1: the basics" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Profile setup, step 1: the basics</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-08-profile-upsc.png" alt="Prelims app screen: Profile setup, step 2: UPSC year and attempts" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Profile setup, step 2: UPSC year and attempts</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-09-subscribe.png" alt="Prelims app screen: Choose a subscription plan" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Choose a subscription plan</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-10-payment.png" alt="Prelims app screen: Pay with PhonePe" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Pay with PhonePe</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-11-payment-success.png" alt="Prelims app screen: Payment success" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Payment success</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/onb-12-welcome.png" alt="Prelims app screen: Welcome aboard" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Welcome aboard</figcaption></figure></div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div><div class="tabpanel" role="tabpanel" id="panel-dash" aria-labelledby="tab-dash" hidden><div class="dash"><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/dash-01-home.png" alt="Prelims app screen: Home: the dashboard" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Home: the dashboard</figcaption></figure><ol class="notes"><li><div><strong>Notifications and profile</strong><span>Alerts and the profile sit in the top bar.</span></div></li><li><div><strong>Question Bank card</strong><span>Create your own test, and see how many questions you have used.</span></div></li><li><div><strong>Test of the day</strong><span>One daily test, ready to start.</span></div></li><li><div><strong>PYQ tests and Model tests</strong><span>Past year papers and model papers, one tap away.</span></div></li><li><div><strong>Performance card</strong><span>A summary of progress, with a link to the full report.</span></div></li><li><div><strong>GS and CSAT switch</strong><span>Move between the two Prelims papers from the bottom bar.</span></div></li></ol></div><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip " tabindex="0" role="region" aria-label="More dashboard screens"><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/dash-02-notifications.png" alt="Prelims app screen: Notifications" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Notifications</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/dash-03-notifications-empty.png" alt="Prelims app screen: Notifications, empty state" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Notifications, empty state</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/dash-04-question-bank.png" alt="Prelims app screen: Question bank: not started, ongoing and completed tests" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Question bank: not started, ongoing and completed tests</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/dash-05-model-tests.png" alt="Prelims app screen: Model tests" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Model tests</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/dash-06-pyq-tests.png" alt="Prelims app screen: Previous year question tests" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Previous year question tests</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/dash-07-test-of-the-day.png" alt="Prelims app screen: Test of the day" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Test of the day</figcaption></figure></div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div><div class="tabpanel" role="tabpanel" id="panel-create" aria-labelledby="tab-create" hidden><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip " tabindex="0" role="region" aria-label="Create test screens"><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/create-01-subjects.png" alt="Prelims app screen: From the dashboard to Create test: select subjects" width="640" height="1331" loading="lazy" decoding="async"><figcaption>From the dashboard to Create test: select subjects</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/create-02-subjects-selected.png" alt="Prelims app screen: Subjects selected" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Subjects selected</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/create-03-topics.png" alt="Prelims app screen: Select topics" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Select topics</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/create-04-customize.png" alt="Prelims app screen: Customise: question mode, test size and title" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Customise: question mode, test size and title</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/create-05-created.png" alt="Prelims app screen: Test created" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Test created</figcaption></figure></div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div><div class="tabpanel" role="tabpanel" id="panel-take" aria-labelledby="tab-take" hidden><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip " tabindex="0" role="region" aria-label="Take test screens, in five groups"><figure class="phone"><span class="phone__tag">Instructions and mode</span><img src="../../assets/images/projects/upsc-pro/prelims/take-01-instructions.png" alt="Prelims app screen: Test instructions" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Test instructions</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-02-mode-exam.png" alt="Prelims app screen: Test mode: Exam" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Test mode: Exam</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-03-mode-tutor.png" alt="Prelims app screen: Test mode: Tutor" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Test mode: Tutor</figcaption></figure><figure class="phone"><span class="phone__tag">Without OMR</span><img src="../../assets/images/projects/upsc-pro/prelims/take-04-answer-mode.png" alt="Prelims app screen: Answer mode: without OMR" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Answer mode: without OMR</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-06-question.png" alt="Prelims app screen: A simple multiple choice question" width="640" height="1331" loading="lazy" decoding="async"><figcaption>A simple multiple choice question</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-07-question-answered.png" alt="Prelims app screen: An answered question" width="640" height="1331" loading="lazy" decoding="async"><figcaption>An answered question</figcaption></figure><figure class="phone"><span class="phone__tag">With OMR</span><img src="../../assets/images/projects/upsc-pro/prelims/take-05-answer-mode-omr.png" alt="Prelims app screen: Answer mode: with OMR" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Answer mode: with OMR</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-08-question-omr.png" alt="Prelims app screen: A question beside its OMR sheet" width="640" height="1331" loading="lazy" decoding="async"><figcaption>A question beside its OMR sheet</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-09-omr-sheet.png" alt="Prelims app screen: The OMR sheet, bubbled like the real exam" width="640" height="1331" loading="lazy" decoding="async"><figcaption>The OMR sheet, bubbled like the real exam</figcaption></figure><figure class="phone"><span class="phone__tag">Navigation, summary and submit</span><img src="../../assets/images/projects/upsc-pro/prelims/take-10-palette-list.png" alt="Prelims app screen: Question navigation, list view" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Question navigation, list view</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-11-palette-grid.png" alt="Prelims app screen: Question navigation, grid view" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Question navigation, grid view</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-12-summary.png" alt="Prelims app screen: Test summary before submitting" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Test summary before submitting</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-13-result-loading.png" alt="Prelims app screen: Submitted: the result is loading" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Submitted: the result is loading</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-14-result-ready.png" alt="Prelims app screen: The result is ready" width="640" height="1331" loading="lazy" decoding="async"><figcaption>The result is ready</figcaption></figure><figure class="phone"><span class="phone__tag">Tutor mode</span><img src="../../assets/images/projects/upsc-pro/prelims/take-15-tutor-explanation.png" alt="Prelims app screen: Tutor mode: explanations stay visible" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Tutor mode: explanations stay visible</figcaption></figure><figure class="phone"><span class="phone__tag phone__tag--empty" aria-hidden="true"></span><img src="../../assets/images/projects/upsc-pro/prelims/take-16-tutor-complete.png" alt="Prelims app screen: Tutor mode: complete, no result" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Tutor mode: complete, no result</figcaption></figure></div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div><div class="tabpanel" role="tabpanel" id="panel-result" aria-labelledby="tab-result" hidden><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip " tabindex="0" role="region" aria-label="Result screens"><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/result-01-summary.png" alt="Prelims app screen: Result summary" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Result summary</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/result-02-question-list.png" alt="Prelims app screen: Question wise result" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Question wise result</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/result-03-question-detail.png" alt="Prelims app screen: Question detail with the right answer" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Question detail with the right answer</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/result-04-performance.png" alt="Prelims app screen: Performance report, with share and download" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Performance report, with share and download</figcaption></figure></div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div><div class="tabpanel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" hidden><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip " tabindex="0" role="region" aria-label="Profile screens"><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/profile-01-profile.png" alt="Prelims app screen: Profile" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Profile</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/profile-02-edit.png" alt="Prelims app screen: Edit profile" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Edit profile</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/profile-03-subscription.png" alt="Prelims app screen: My subscription" width="640" height="1331" loading="lazy" decoding="async"><figcaption>My subscription</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/profile-04-settings.png" alt="Prelims app screen: Settings" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Settings</figcaption></figure><figure class="phone"><img src="../../assets/images/projects/upsc-pro/prelims/profile-05-contact.png" alt="Prelims app screen: Contact us" width="640" height="1331" loading="lazy" decoding="async"><figcaption>Contact us</figcaption></figure></div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+        </div>
+
+        <!-- 10 WEB, HANDOFF, QA -->
+        <section class="story-section" id="p-web" aria-labelledby="p-web-h">
+          <div class="story__head"><p class="eyebrow">10 &middot; Web and handoff</p><h2 id="p-web-h">From app to web, then to developers</h2><p class="story__sub">Same UX, adjusted for larger screens and a mouse.</p></div>
+        </section>
+        <p>After the app design was final, the same UX was translated into a responsive web app, with layout changes for larger screens and mouse based interaction. Development began on the app while the web specs were handed off in parallel.</p>
+        <!-- Optional web screens: when exported, add prelims/web-01.jpg and a figure.stage with an img here (width and height set, loading="lazy"). -->
+        <p>I worked closely with developers on mobile and web, provided detailed specs and interactive prototypes, and supported sprints with regular design reviews. Final QA caught UI and UX issues before client delivery.</p>
+
+        <!-- ACT 2: CHAPTER CLOSE -->
+        <div class="chapter chapter--close" role="region" aria-label="End of the deep dive">
+          <span>End of deep dive: UPSC Prelims</span>
+          <a href="#impact">Back to UPSC.PRO</a>
+        </div>
+
+        <!-- 11 IMPACT -->
+        <section class="story-section" id="impact" aria-labelledby="impact-h">
+          <div class="story__head"><p class="eyebrow">11 &middot; Impact</p><h2 id="impact-h">Live, and in testing</h2><p class="story__sub">Prelims is live. Mains and Admin are handed over.</p></div>
+        </section>
+        <p>The Prelims app and web app launched and are in active use by LA Excellence students for daily practice and performance tracking. They improved engagement, enabled remote learning and gave Prelims preparation more structure.</p>
+        <div class="tiles">
+          <div class="tile tile--accent"><span class="tile__value">70%</span><span class="tile__label">of students use Daily Practice at least 5 days a week</span></div>
+          <div class="tile"><span class="tile__value">85%</span><span class="tile__label">of surveyed users report better self-assessment and a clearer view of weak areas</span></div>
+        </div>
+        <figure class="stage stage--pair">
+          <img src="../../assets/images/projects/upsc-pro/mockup-mains-laptop.jpg" alt="The Mains web app on a laptop" width="1500" height="1125" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/upsc-pro/mockup-admin-laptop.jpg" alt="The admin platform on a laptop" width="1500" height="1125" loading="lazy" decoding="async">
+          <figcaption>The Mains web app and the Admin platform: fully designed, developed and handed over, now in internal testing and bug fixing before public rollout.</figcaption>
+        </figure>
+
+        <!-- 12 REFLECTION -->
+        <section class="story-section" id="reflection" aria-labelledby="reflection-h">
+          <div class="story__head"><p class="eyebrow">12 &middot; Reflection</p><h2 id="reflection-h">What I would carry forward</h2><p class="story__sub">Lessons from the platform and from Prelims.</p></div>
+        </section>
+        <!-- OWNER: confirm these notes (merged from the platform and the Prelims learnings) -->
+        <p><strong>Design for several users at once.</strong> Aspirants, mentors and admins meant thinking in systems and modular workflows.</p>
+        <p><strong>Balance offline habits with online UX.</strong> It led to hybrid ideas such as dual answer modes, with and without OMR.</p>
+        <p><strong>Structure needs flexibility.</strong> In test-heavy products, exam and practice modes both have a place.</p>
+        <p><strong>Scale across platforms without losing clarity.</strong> Mobile, web and admin share one brand and one standard of usability.</p>
+        <p><strong>Embrace iteration.</strong> Client needs shifted, and working with educators, developers and stakeholders kept the experience consistent and intuitive.</p>
+        <h3 class="t-label story__label">What's next</h3>
+        <p>The Prelims platform sets the standard for structured daily practice, and the Mains and Admin tools are on their way to launch.</p>
+
+        <a class="case-next" style="--tint: var(--color-green)" href="updeed.html">
+          <span class="eyebrow">Next case study</span>
+          <span class="case-next__title">UPDEED <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+      </div>
     </div>
   </main>
-
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
