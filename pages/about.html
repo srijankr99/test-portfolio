@@ -52,32 +52,118 @@
     <section class="hero" aria-labelledby="about-title">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero__grid">
-
         <div class="hero__copy">
-          <h1 class="hero-anim" style="--i:0" id="about-title">Hey! I'm Srijan,</h1>
-          <p class="hero__intro hero-anim" style="--i:1">a Product Designer passionate about creating intuitive and impactful designs that blend creativity with purpose, telling a unique story through every product and experience.</p>
-          <p class="hero__intro hero-anim" style="--i:2">Design has its own story, and it's the creativity that draws me in.</p>
-          <ul class="chips hero__tags hero-anim" style="--i:3" aria-label="Skills">
-            <li class="chip">UX Design</li><li class="chip">UI Design</li><li class="chip">UX Research</li>
-            <li class="chip">Prototyping</li><li class="chip">Wireframing</li><li class="chip">Testing</li>
+          <h1 class="hero-anim" style="--i:0" id="about-title">Srijan</h1>
+          <p class="hero__intro hero-anim" style="--i:1">Product Designer creating intuitive and impactful designs that blend creativity with purpose.</p>
+          <div class="hero__meta hero-anim" style="--i:2">
+            <a class="btn btn--primary" href="../index.html#work">My latest work <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></a>
+            <a class="btn btn--secondary" href="contact.html">Let's chat <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO: portrait + story -->
+    <section class="section" aria-labelledby="intro-title">
+      <div class="container section__inner">
+        <div class="about-intro">
+          <div class="about-intro__media" data-reveal>
+            <img src="../assets/images/profile/srijan-portrait-cutout.png" data-fallbacks="../assets/images/profile/placeholder.svg" alt="Black and white portrait of Srijan, smiling, wearing glasses and a hoodie" width="997" height="1600">
+          </div>
+          <div class="about-intro__body" data-reveal>
+            <h2 id="intro-title">Hi, I am Srijan. <span class="muted">Product Designer who tells a story through every product</span></h2>
+            <!-- TODO (owner): the three paragraphs below are written from the resume. Add your own voice, for example why you design, how you work, what you do outside work. -->
+            <p>I'm a Product Designer based in Bengaluru, with a Bachelor of Design from NIFT Bengaluru. Design has its own story, and it's the creativity that draws me in.</p>
+            <p>Right now I freelance across 7 to 8 independent projects in AI, B2B SaaS, fintech and Web3, web and brand, and I use emerging AI tools in research, ideation and design workflows.</p>
+            <p>Before that I designed a UPSC preparation platform at AIEdge Technologies, and at NearBuzz I grew from UI/UX Designer into Product Designer on UPDEED, UPSTAR and UPSC.pro.</p>
+            <div class="hero__meta">
+              <a class="btn btn--primary" href="contact.html">Get in touch <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></a>
+              <a class="btn btn--secondary" href="https://framerusercontent.com/assets/423siQBepGqUym4s8yGQRDNQ18c.pdf" target="_blank" rel="noopener">My Resume <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+            <dl class="stats">
+              <div><dt class="t-caption stats__label">Years of design experience</dt><dd class="stats__value">4+</dd></div>
+              <div><dt class="t-caption stats__label">Projects completed</dt><dd class="stats__value">15+</dd></div>
+              <div><dt class="t-caption stats__label">Domains: AI, SaaS, Fintech, EdTech, Web3</dt><dd class="stats__value">5+</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS (source: resume) -->
+    <section class="section" aria-labelledby="skills-title">
+      <div class="container section__inner">
+        <div class="section-head"><h2 id="skills-title">Skills <span class="muted">what I work with</span></h2></div>
+        <div class="skill-groups">
+          <div class="skill-group" data-reveal>
+            <h3>Product and UX</h3>
+            <ul class="chips" aria-label="Product and UX skills">
+              <li class="chip">UX Research</li>
+              <li class="chip">UI Design</li>
+              <li class="chip">Design Systems</li>
+              <li class="chip">Wireframing</li>
+              <li class="chip">User Flows</li>
+              <li class="chip">Web Design</li>
+              <li class="chip">Responsive Design</li>
+              <li class="chip">Prototyping</li>
+              <li class="chip">Accessibility</li>
+              <li class="chip">Usability Testing</li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal>
+            <h3>AI and emerging design</h3>
+            <ul class="chips" aria-label="AI and emerging design skills">
+              <li class="chip">AI Workflow Integration</li>
+              <li class="chip">AI Design Tools</li>
+              <li class="chip">Prompt Engineering</li>
+              <li class="chip">Adaptive Interfaces</li>
+              <li class="chip">Design for Accessibility</li>
+              <li class="chip">Spatial Design</li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal>
+            <h3>Tools</h3>
+            <ul class="chips" aria-label="Tools">
+              <li class="chip">Figma</li>
+              <li class="chip">Framer</li>
+              <li class="chip">FigJam</li>
+              <li class="chip">Jira</li>
+              <li class="chip">Photoshop</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION (source: resume) -->
+    <section class="section" aria-labelledby="edu-title">
+      <div class="container section__inner">
+        <div class="section-head"><h2 id="edu-title">Education <span class="muted">where I learned the craft</span></h2></div>
+        <div class="roles">
+          <div class="role">
+            <div class="role__head"><h3 class="role__title">Bachelor of Design (B.Des)</h3><p class="role__meta"><span>NIFT Bengaluru</span></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAROUSEL: photos. To add one, copy a <li> and change the file, alt text and --pos (the focus point of the crop). -->
+    <section class="section" aria-labelledby="moments-title">
+      <div class="container section__inner">
+        <div class="section-head"><h2 id="moments-title">Beyond the screen <span class="muted">a few moments I keep coming back to</span></h2></div>
+        <div class="gallery" data-gallery data-reveal>
+          <ul class="gallery__track" tabindex="0" aria-label="Photo carousel, use the arrow keys to browse">
+          <li class="gallery__item"><img src="../assets/images/about/moment-morning.jpg" alt="Srijan smiling in a green hoodie in soft morning light" style="--pos: 50% 28%" width="900" height="1903" loading="lazy" decoding="async"></li>
+          <li class="gallery__item"><img src="../assets/images/about/moment-trail.jpg" alt="Srijan in sunglasses looking away on a sunlit mountain road" style="--pos: 45% 40%" width="900" height="1202" loading="lazy" decoding="async"></li>
+          <li class="gallery__item"><img src="../assets/images/about/moment-mountain.jpg" alt="Snow-capped mountain above a green valley with grazing sheep" style="--pos: 50% 40%" width="900" height="1600" loading="lazy" decoding="async"></li>
+          <li class="gallery__item"><img src="../assets/images/about/moment-fireworks.jpg" alt="Srijan smiling in front of red fireworks at night" style="--pos: 55% 60%" width="900" height="1600" loading="lazy" decoding="async"></li>
+          <li class="gallery__item"><img src="../assets/images/about/moment-film.jpg" alt="Srijan laughing in a black shirt, shot on film" style="--pos: 50% 25%" width="900" height="1226" loading="lazy" decoding="async"></li>
           </ul>
-          <dl class="stats hero-anim" style="--i:4">
-            <div><dt class="t-caption stats__label">Years of design experience</dt><dd class="stats__value">4+</dd></div>
-            <div><dt class="t-caption stats__label">Projects completed</dt><dd class="stats__value">15+</dd></div>
-            <div><dt class="t-caption stats__label">Domains: AI, SaaS, Fintech, EdTech, Web3</dt><dd class="stats__value">5+</dd></div>
-          </dl>
-          <div class="hero__meta hero-anim" style="--i:5">
-            <a class="btn btn--primary" href="contact.html">Get in touch <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></a>
-            <a class="btn btn--secondary" href="https://framerusercontent.com/assets/423siQBepGqUym4s8yGQRDNQ18c.pdf" target="_blank" rel="noopener">My Resume <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <div class="gallery__nav">
+            <button class="gallery__btn" type="button" data-gallery-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+            <button class="gallery__btn" type="button" data-gallery-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="hero-visual__panel">
-            <img class="hero-visual__portrait" src="../assets/images/profile/srijan-portrait-cutout.png" data-fallbacks="../assets/images/profile/placeholder.svg" alt="Black and white portrait of Srijan, smiling, wearing glasses and a hoodie" width="997" height="1600">
-          </div>
-        </div>
-
       </div>
     </section>
   </main>
@@ -105,8 +191,8 @@
 
       <div class="footer__col">
         <h2 class="footer__label">Contact</h2>
-        <!-- TODO: owner email. When you have one, add it first: <li><button class="footer__copy" type="button" data-copy="you@example.com">you@example.com</button></li> (click copies it and shows the Copied toast) -->
         <ul>
+          <li><button class="footer__copy" type="button" data-copy="srijankr99@gmail.com">srijankr99@gmail.com</button></li>
           <li><a href="contact.html">Let's chat</a></li>
         </ul>
         <ul class="footer__icons" aria-label="Social links">

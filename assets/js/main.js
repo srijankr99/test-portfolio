@@ -8,6 +8,7 @@ import { initTabs } from './modules/tabs.js';
 import { initSound } from './modules/sound.js';
 import { initCaseIndex } from './modules/case-index.js';
 import { initCopy } from './modules/copy.js';
+import { initGallery } from './modules/gallery.js';
 
 initTheme();
 initImageFallback();
@@ -18,3 +19,4 @@ initTabs();
 initSound();
 initCaseIndex();
 initCopy();
+initGallery();
