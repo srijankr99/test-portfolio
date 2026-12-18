@@ -94,3 +94,18 @@ a:hover { text-decoration-color: currentColor; }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Paper: a fixed grain layer over the page background, and two hairlines framing the content column (wide screens only). */
+html::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--grain-image); background-size: 240px 240px; background-repeat: repeat;
+}
+@media (min-width: 1100px) {
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    --half: calc((var(--container-max) - var(--page-pad)) / 2);
+    background:
+      linear-gradient(var(--frame-line), var(--frame-line)) calc(50% - var(--half)) 0 / 1px 100% no-repeat,
+      linear-gradient(var(--frame-line), var(--frame-line)) calc(50% + var(--half)) 0 / 1px 100% no-repeat;
+  }
+}

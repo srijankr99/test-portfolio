@@ -17,6 +17,10 @@
   --color-accent: #4513eb;                   /* the one brand colour: toast, focus, current-section marks */
   --color-accent-ink: #fafafa;               /* text on accent */
   --color-white: #ffffff;
+
+  /* Paper: a fine grain over the canvas plus two hairlines framing the content column (generated SVG noise, no file) */
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.5 0 0 0 0 0.58 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0.03 0.1 0.22 0.34'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --frame-line: #e5e7ea;
   --color-shadow: 0 0 0;                     /* rgb triplet, used by --shadow-soft only */
 
   /* Hero glow (wave gradient approximation) */
@@ -91,7 +95,7 @@
   --space-9: 120px;
 
   /* ---------- Layout ---------- */
-  --container-max: 1280px;
+  --container-max: calc(56rem + 2 * var(--page-pad));  /* a 56rem (896px) content column; the frame and page rails sit in the margins */
   --page-pad: 64px;
   --section-pad-y: 80px;
   --section-title-gap: 40px;
@@ -99,7 +103,7 @@
   --hero-pad-top: 140px;      /* clears the floating nav (top 40px + pill 40px + air) */
   --nav-top: 40px;
   --measure: 42rem;           /* case-study reading column */
-  --stage-max: 70rem;         /* widest a case-study stage may grow */
+  --stage-max: 60rem;         /* widest a case-study stage may grow */
   --progress-h: 2px;
 
   /* ---------- Radius ---------- */
@@ -140,6 +144,8 @@
   --color-nav-glass: rgb(38 48 62 / 0.55);
   --color-accent: #9a82ff;
   --color-accent-ink: #0b1118;
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.85 0 0 0 0 0.95 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0.012 0.04 0.08 0.12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --frame-line: #1b2631;
   --grad-orchid: #4b3563;
   --grad-sky: #274560;
   --color-strap: #fafafa;
