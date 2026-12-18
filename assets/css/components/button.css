@@ -7,13 +7,16 @@
   border-radius: var(--radius-xl);
   font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans);
   text-decoration: none; white-space: nowrap;
-  transition: background-color var(--dur-ui) var(--ease-spring);
+  transition: background-color var(--dur-ui) var(--ease-spring), color var(--dur-fast), box-shadow var(--dur-fast);
 }
 .btn::after { content: ""; position: absolute; inset: 0; background: var(--sheen); opacity: 0; transition: opacity var(--dur-fast); pointer-events: none; }
 .btn:active::after { opacity: 1; }
 .btn--primary { background: var(--color-ink); color: var(--color-bg); }
-.btn--primary:hover { background: var(--color-ink-hover); }
 .btn--secondary { background: var(--color-surface); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-border); }
+
+/* Every button behaves the same: hover turns it red (the portfolio colour), press turns it a deeper red. */
+.btn:hover, .btn:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
+.btn:active { background: color-mix(in srgb, var(--color-accent) 82%, var(--color-ink)); color: var(--color-accent-ink); box-shadow: none; }
 
 .btn__icon {
   width: 0; height: 16px; opacity: 0; transform: scale(0.8); flex: none;
@@ -39,10 +42,6 @@
   color: var(--color-ink);
 }
 .chips { display: flex; flex-wrap: wrap; gap: var(--grid-gap); }
-
-/* Inverse button: for sitting on a dark (ink) card */
-.btn--inverse { background: var(--color-bg); color: var(--color-ink); }
-.btn--inverse:hover { background: var(--color-surface); }
 
 /* Icon always visible (not only on hover), for the Home hero button */
 .btn--icon-on .btn__icon { width: 16px; opacity: 1; transform: none; }
