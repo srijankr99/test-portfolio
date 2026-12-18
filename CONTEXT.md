@@ -194,3 +194,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: Button hover simplified to a quiet fade: the background fades to red and the label to white over 0.28s, pressed is a slightly deeper red; no fill sweep, no movement (the fill-up version was too much).
 
 - 2026-12-18: Intro backdrop now carries the page's paper grain and the top-right glow (same tokens as .hero-glow), so in dark mode the opening no longer shows a flat black screen with the gradient missing when switching to or from it.
+
+- 2026-12-18: Case-study motion, inspired by a reference portfolio case study (structure and feel only, nothing copied). New assets/js/modules/case-motion.js + assets/css/components/case-motion.css: story blocks rise and fade in once, groups (tiles, insights, steps, timeline, flow, swatches, columns) arrive one by one, pictures settle from a slight zoom, and numbers such as +40% count up. Skipped for reduced motion. UPDEED: three draft '.why' callouts (Onboarding, Profiles, Campaigns) built only from numbers already on the page; marked OWNER in the HTML, to confirm or rewrite. Left nav and all existing content untouched.

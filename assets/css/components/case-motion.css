@@ -1,0 +1,20 @@
+/* Case-study motion (see modules/case-motion.js). Blocks rise and fade in once; groups arrive in turn; pictures settle
+   from a slight zoom. Only hidden when the script has marked an element, so nothing is lost without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion] {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.8s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-motion].is-in { opacity: 1; transform: none; }
+  [data-motion-img] { opacity: 0; transform: scale(1.04); transition: opacity 0.9s var(--ease-out-soft), transform 1.4s var(--ease-out-soft); }
+  [data-motion-img].is-in { opacity: 1; transform: none; }
+  .stage { overflow: hidden; }
+  /* the progress line in the timeline grows as it appears */
+  .timeline > li[data-motion] { transform: translateY(14px); }
+}
+
+/* "Why" callout: the reason behind a feature, stated plainly before the details. */
+.why { display: grid; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-xl); background: var(--color-surface); }
+.why__label { font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-accent); }
+.story .why p.why__text { color: var(--color-ink); font: var(--fw-medium) var(--text-h4) / var(--lh-h4) var(--font-sans); }
