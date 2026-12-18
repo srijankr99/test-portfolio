@@ -1,0 +1,95 @@
+/* Experiments: a grid of square media tiles. Click one and a dialog opens with the details.
+   Each tile is tinted with a token colour until a real image or video is dropped into .craft-tile__media (see the TODO in the page). */
+.craft-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+.craft-grid > li { aspect-ratio: 1; min-width: 0; }
+@media (min-width: 810px) {
+  .craft-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* the Experiments page leads with one large tile, like a gallery wall */
+  .craft-grid--feature > li:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+}
+
+.craft-tile {
+  position: relative; display: block; width: 100%; height: 100%; overflow: hidden;
+  padding: 0; border: 0; border-radius: var(--radius-xl); cursor: pointer; text-align: left;
+  background: var(--color-surface); color: var(--color-ink);
+  font: inherit;
+}
+.craft-tile--violet { background: var(--tag-violet-bg); color: var(--tag-violet-ink); }
+.craft-tile--green { background: var(--tag-green-bg); color: var(--tag-green-ink); }
+.craft-tile--blue { background: var(--tag-blue-bg); color: var(--tag-blue-ink); }
+.craft-tile--glow {
+  background:
+    radial-gradient(70% 55% at 20% 0%, color-mix(in srgb, var(--grad-orchid) 85%, transparent), transparent 70%),
+    radial-gradient(80% 60% at 100% 30%, color-mix(in srgb, var(--grad-sky) 90%, transparent), transparent 70%),
+    var(--color-surface);
+}
+.craft-tile--ink { background: var(--color-ink); color: var(--color-bg); }
+
+.craft-tile__media { position: absolute; inset: 0; display: grid; place-items: center; transition: transform var(--dur-reveal) var(--ease-out-soft); }
+.craft-tile__media img, .craft-tile__media video { width: 100%; height: 100%; object-fit: cover; }
+.craft-tile:hover .craft-tile__media { transform: scale(1.03); }
+
+/* placeholder lettering until real media exists */
+.craft-tile__name { padding: var(--space-5); font: var(--fw-semibold) clamp(1.5rem, 3.2vw, 2.5rem) / 1.05 var(--font-sans); text-align: center; text-wrap: balance; }
+.craft-tile__kind {
+  position: absolute; left: var(--space-3); top: var(--space-3);
+  padding: 4px 10px; border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent); color: var(--color-ink);
+  font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans);
+}
+
+/* "View details" pill on hover and keyboard focus */
+.craft-tile__cta {
+  position: absolute; left: 50%; top: var(--space-5); display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 10px 16px; border-radius: var(--radius-full); background: var(--color-ink); color: var(--color-bg);
+  font: var(--fw-semibold) var(--text-ui) / 1 var(--font-sans); white-space: nowrap;
+  opacity: 0; transform: translate(-50%, -6px);
+  transition: opacity var(--dur-fast) var(--ease-ui), transform var(--dur-ui) var(--ease-out-soft);
+}
+.craft-tile__cta::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-accent); }
+.craft-tile:hover .craft-tile__cta, .craft-tile:focus-visible .craft-tile__cta { opacity: 1; transform: translate(-50%, 0); }
+.craft-tile:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (hover: none) { .craft-tile__cta { display: none; } }
+
+/* Details dialog */
+.craft-dialog {
+  width: min(56rem, calc(100vw - 2 * var(--page-pad))); max-height: calc(100dvh - 2 * var(--page-pad));
+  margin: auto; padding: 0; border: 0; border-radius: var(--radius-xl); overflow: auto;
+  background: var(--color-bg); color: var(--color-ink);
+  box-shadow: var(--shadow-soft);
+}
+.craft-dialog[open] { display: grid; animation: craft-in var(--dur-ui) var(--ease-out-soft); }
+.craft-dialog::backdrop { background: rgb(4 17 31 / 0.4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: craft-fade var(--dur-fast) var(--ease-ui); }
+.craft-dialog__media { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; }
+.craft-dialog__media:not([class*="craft-tile--"]) { background: var(--color-surface); }
+.craft-dialog__media img, .craft-dialog__media video { width: 100%; height: 100%; object-fit: cover; }
+.craft-dialog__body { display: grid; align-content: center; gap: var(--space-4); padding: var(--space-7) var(--space-6); }
+.craft-dialog__body h2 { font: var(--fw-semibold) var(--text-display) / var(--lh-display) var(--font-sans); }
+.craft-dialog__body p { color: var(--color-text-muted); }
+.craft-dialog__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.craft-dialog__tags li { padding: 6px 12px; border-radius: var(--radius-full); background: var(--color-surface-2); font: var(--fw-medium) var(--text-chip) / var(--lh-chip) var(--font-sans); }
+.craft-dialog__close {
+  position: absolute; right: var(--space-3); top: var(--space-3); z-index: 2; display: grid; place-items: center;
+  width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--radius-full);
+  background: var(--color-surface); color: var(--color-ink); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-ui);
+}
+.craft-dialog__close:hover { background: var(--color-border); }
+.craft-dialog__close svg { width: 16px; height: 16px; }
+@media (min-width: 810px) {
+  .craft-dialog[open] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .craft-dialog__media { aspect-ratio: auto; min-height: 26rem; }
+}
+@keyframes craft-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes craft-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .craft-dialog[open], .craft-dialog::backdrop { animation: none; }
+  .craft-tile__media, .craft-tile__cta { transition: none; }
+}
+
+/* Experiments page header */
+.page-head { display: grid; gap: var(--space-3); }
+.page-head p { color: var(--color-text-muted); max-width: 36rem; }
+.see-all { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-border); transition: border-color var(--dur-fast) var(--ease-ui); }
+.see-all:hover { border-color: var(--color-ink); }
+.see-all svg { width: 14px; height: 14px; }

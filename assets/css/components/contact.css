@@ -1,22 +1,26 @@
-/* Contact page: title, portrait on the pastel gradient, label/value rows. */
-.contact { padding-block: var(--hero-pad-top) var(--section-pad-y); }
-.contact__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); padding-top: var(--space-6); }
-.contact__arrow { width: 32px; height: 32px; flex: none; color: var(--color-ink); }
+/* Contact page: a heading, the Get in touch cards (styled in about.css as .reach), a dashed divider, then a short-note form. */
+.contact-page .section--first { padding-bottom: var(--section-pad-y); }
+.contact-note { display: grid; gap: var(--space-5); }
+.contact-note__lede { color: var(--color-text-muted); max-width: 34rem; }
 
-.contact__grid { display: grid; gap: var(--space-7); margin-top: var(--space-7); }
-.contact__media {
-  aspect-ratio: 4 / 5; max-width: 16rem;
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(70% 55% at 20% 0%, color-mix(in srgb, var(--grad-orchid) 85%, transparent), transparent 70%),
-    radial-gradient(80% 60% at 100% 25%, color-mix(in srgb, var(--grad-sky) 90%, transparent), transparent 70%),
-    var(--color-surface);
-  overflow: hidden;
+.form { display: grid; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-xl); background: var(--color-surface); }
+.form__row { display: grid; gap: var(--space-4); }
+.field { display: grid; gap: var(--space-2); }
+.field__label { font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-text-muted); }
+.field__input {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  background: var(--color-bg); color: var(--color-ink);
+  font: var(--fw-medium) var(--text-body) / var(--lh-body) var(--font-sans);
+  transition: border-color var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
 }
-.contact__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.contact__body { display: grid; align-content: space-between; gap: var(--space-8); }
-.contact__foot { font-size: var(--text-caption); line-height: var(--lh-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.field__input:hover { border-color: var(--color-text-muted); }
+.field__input:focus-visible { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+textarea.field__input { min-height: 9rem; resize: vertical; }
+.form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.form__hint { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
+.form__status { font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-accent); }
 
 @media (min-width: 810px) {
-  .contact__grid { grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-8); }
+  .form { padding: var(--space-6); }
+  .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

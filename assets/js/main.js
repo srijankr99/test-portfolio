@@ -9,6 +9,8 @@ import { initSound } from './modules/sound.js';
 import { initCaseIndex } from './modules/case-index.js';
 import { initCopy } from './modules/copy.js';
 import { initAccordion } from './modules/accordion.js';
+import { initCraft } from './modules/craft.js';
+import { initContactForm } from './modules/contact-form.js';
 
 initTheme();
 initImageFallback();
@@ -20,3 +22,5 @@ initSound();
 initCaseIndex();
 initCopy();
 initAccordion();
+initCraft();
+initContactForm();

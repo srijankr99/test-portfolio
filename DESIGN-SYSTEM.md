@@ -1,97 +1,86 @@
 # Design system
 
-A lean system. **Everything visual comes from `assets/css/tokens.css` (values) and `assets/css/base.css` (text styles).** Components only reference those. When something new is needed, add it here first, then use it.
+The site uses the "Tabfolio" system, measured from the reference site plum-rectangle-244758.framer.app and adopted on 2026-12-18. Every value below lives in `assets/css/tokens.css`. Components read tokens only, so a change there changes the whole site.
 
 ## The rules
 
-1. **No raw values in components.** No hex colours, no pixel font sizes, no one-off spacing. Use `var(--token)`. (The only exceptions are the alpha mask stops in `id-card.css`, which are not colours.)
-2. **Need something new?** Add a token in `tokens.css` (and its dark value if it is a colour), add a line to this file, then use it.
-3. **Reuse before you build.** Check the component list below. A list of things is a `.rows`; a switcher is `.tabs`; a big number is a `.tile` or `.stats`.
-4. **Serif is for headings only** (`h1` to `h3`). Everything else is sans, with mono for small labels.
-5. **Themes:** light is the default, dark overrides live under `[data-theme="dark"]` in `tokens.css`. Never write theme-specific CSS in a component unless a token cannot do it.
-6. **Mobile first.** Breakpoints: 640px and 1024px.
-7. **Space is the hierarchy.** Prefer more space over borders, boxes and colour.
+1. **One typeface.** Manrope, weights 500 and 600 only. No serif anywhere.
+2. **Every colour is a token.** No hex values in component CSS. The one exception is standalone SVG logo files (tools, socials).
+3. **Calm and quiet.** Pale canvas, near-black ink, muted grey for body text, one violet accent used sparingly (focus rings, the copy toast, the current-section dot).
+4. **Dashed lines divide lists and sections**, not boxes or shadows. Surfaces are flat tints.
+5. **Round, but consistent.** Cards 20px, buttons 44px tall pills, chips fully round.
+6. **Motion is short and soft.** 200ms for hovers, 400ms for UI, 700ms for reveals. Everything respects `prefers-reduced-motion`.
+7. **No em dashes or en dashes in site files.** Use commas, colons, full stops, or "to" for ranges.
+8. **Light is the reference theme.** Dark is derived and lives under `[data-theme="dark"]`.
 
 ## Colour tokens
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--color-bg` | `#FAF7F2` | `#151312` | Page background |
-| `--color-surface` | `#FFFFFF` | `#1E1B19` | Cards, active tab, chips |
-| `--color-track` | 6% ink on bg | same | Tab switcher track |
-| `--color-ink` | `#151312` | `#F3EEE8` | Main text |
-| `--color-ink-soft` | `#4D4743` | `#CFC7BF` | Body and lead text |
-| `--color-ink-faint` | `#6B6460` | `#A39A93` | Meta, labels, muted text |
-| `--color-line` | `#E6E0D8` | `#332E2B` | Hairlines, borders |
-| `--color-accent` | `#E84343` | `#FF6B5E` | Signature coral: buttons, panels, highlights |
-| `--color-accent-ink` | `#FFFFFF` | `#151312` | Text on coral |
-| `--color-accent-text` | `#C92F2F` | `#FF6B5E` | Coral for small text (readable) |
-| `--color-mint` | `#A8C8BE` | `#7FB3A5` | Secondary: swash, contact image panel |
-| `--color-focus` | `#2457FF` | `#8AA4FF` | Focus ring |
-| `--color-shine` | white 40% | white 40% | Shine band on the ID card photo |
-| `--color-shadow` | rgb triplet | rgb triplet | Used as `rgb(var(--color-shadow) / 0.2)` |
-| `--color-card`, `-card-ink`, `-card-soft` | cream | cream | ID card (same in both themes) |
-| `--color-green`, `--color-blue` | project tints | | Work cards and case studies |
-| `--color-on-green`, `--color-on-blue` | | | Text on those tints |
-| `--swatch-*` | | | Real brand colours shown in case studies |
-| `--color-stage`, `-stage-ink`, `-stage-faint`, `-stage-line` | near black | darker | Stage panel for dark Figma renders |
+| Token | Light | Use |
+|---|---|---|
+| `--color-bg` | #FAFAFA | Page, active nav tab, text on dark buttons |
+| `--color-ink` | #04111F | Headings, primary text, primary button |
+| `--color-text-muted` | #717880 | Body copy, meta, descriptions |
+| `--color-text-nav` | #5B5F63 | Inactive nav tabs, footer links |
+| `--color-border` | #E8EAED | Dividers, dashed lines, outlines |
+| `--color-surface` | #F0F1F3 | Secondary button, tool cards, contact cards |
+| `--color-surface-2` | #F0F2F5 | Skill chips, form tags |
+| `--color-nav-glass` | rgb(218 218 230 / 0.5) | Nav pill, with a 10px blur |
+| `--color-accent` | #4513EB | Focus rings, toast, current-section dot, form status |
+| `--grad-orchid`, `--grad-sky` | #D7A9EB, #C0D8ED | Hero glow and the "glow" experiment tile |
+| `--tag-violet-*`, `--tag-green-*`, `--tag-blue-*` | pastel bg plus deep ink | Experiment tiles and tags |
+| `--color-card*` | white card, `--color-card-photo` red | The ID card (a light card in both themes; the red photo is a deliberate exception) |
+| `--color-stage*` | near-black | Dark frames for Figma renders in case studies |
+| `--color-green`, `--swatch-*` | brand colours | Case-study tints and swatches |
 
-Use coral with restraint: the primary button, the portrait panel, eyebrow labels, small highlights.
+Dark values for bg, ink, muted, border, surfaces, accent and the glow are defined in `[data-theme="dark"]`.
 
 ## Text styles
 
-Set in `base.css`. Headings get their style from the element; the classes give the same style to anything else.
+| Style | Size | Notes |
+|---|---|---|
+| Display (h1) | 40px, 36px tablet, 34px mobile | Line height 1.1 |
+| Page heading (`.t-h2`) | 20px | Name in ink plus a `.muted` second half, the pattern for every section head |
+| h3 / h4 | 20px / 17px | Card titles |
+| Body | 16px | Line height 1.45 |
+| Meta | 15px | Descriptions, facts |
+| UI | 14px | Buttons, nav, chips |
+| Caption | 12px | Labels, tile kind chips |
 
-| Style | Element / class | Font | Size token |
-|---|---|---|---|
-| Display | `.t-display` (page titles, Contact) | Serif | `--text-display` |
-| H1 | `h1`, `.t-h1` | Serif | `--text-hero` |
-| H2 | `h2`, `.t-h2` | Serif | `--text-2xl` |
-| H3 | `h3`, `.t-h3` | Serif | `--text-xl` |
-| Lead | `.t-lead` | Sans | `--text-lg` |
-| Body | `.t-body` (default) | Sans | `--text-base` |
-| Small | `.t-small` | Sans | `--text-sm` |
-| Label | `.t-label`, `.eyebrow` | Mono, uppercase | `--text-xs` |
-| Muted | `.t-muted` | any | colour only |
+## Spacing, shape, layout
 
-Other tokens: `--lh-tight`, `--lh-body`, `--weight-regular`, `--weight-medium`, `--tracking-label`.
-Fonts: `--font-serif` (Instrument Serif), `--font-sans` (Inter), `--font-mono` (system mono).
-
-## Spacing, shape, motion
-
-- **Space scale:** `--space-1` (0.25rem), `-2` (0.5), `-3` (0.75), `-4` (1), `-5` (1.5), `-6` (2), `-7` (3), `-8` (4.5), `-9` (7).
-- **Case study sizes:** `--measure` (42rem reading column), `--stage-max` (70rem), `--progress-h` (2px).
-- **Layout:** `--gutter` (page side padding, grows at 640 and 1024), `--section-gap` (space between sections), `--container` (72rem), `--nav-h`.
-- **Radius:** `--radius-sm` 6, `-md` 12, `-lg` 20, `-xl` 32, and `999px` for pills.
-- **Motion:** `--ease-out`, `--dur-fast` 180ms, `--dur-base` 320ms, `--dur-slow` 700ms. Animate `transform` and `opacity`. Always honour `prefers-reduced-motion` (already global in `base.css`).
+- **Spacing scale:** 4, 8, 12, 16, 20, 32, 40, 80, 120 px (`--space-1` to `--space-9`). Mobile shrinks the two largest.
+- **Radius:** 8, 10, 12, 16, 20 px and full (`--radius-xs` to `--radius-full`).
+- **Container:** 1280px max, page padding 64px (40px tablet, 20px mobile). Section padding 80px (40px mobile).
+- **Breakpoints:** mobile up to 809px, tablet 810 to 1279px, desktop 1280px and up.
+- **Hero top padding:** `--hero-pad-top` (140px) clears the floating nav.
+- **Reading column:** `--measure` 42rem on case studies, with wide stages up to `--stage-max`.
 
 ## Components
 
 | Component | Class | File | Notes |
 |---|---|---|---|
-| Nav | `.nav` | `nav.css` | Sticky, opaque, theme toggle inside. Links: Work, About, Contact. |
-| Buttons and links | `.btn`, `.link-arrow`, `.tag` | `button.css` | One primary button style (coral). |
-| Rows | `.rows` > `.row` | `rows.css` | The list pattern: muted meta left, content right. Use `details.row-wrap` for expandable rows. Used for experience, side projects, writing, contact. |
-| Tabs | `.tabs` + `.tabpanel` | `tabs.css`, `modules/tabs.js` | Pill switcher. Add a tab by adding a button and a panel. |
-| Project card | `.project-card` | `project-card.css` | Set `--tint` inline to the project colour. |
-| Portrait card | `.hero-visual` | `portrait-card.css` | Coral panel, portrait, mint swash, chips. Used on About. |
-| ID card | `.id-stage` | `id-card.css`, `modules/id-card.js` | Hangs from the nav on Home, drops in, sways. |
-| Stats | `.stats` | `stats.css` | Big number plus mono label. |
-| Case study | `.case`, `.case-section`, `.tile`, `.swatch`, `.screens`, `.case-next` | `case-study.css` | Set `--tint` and `--on-tint` on `<main class="case">`. |
-| Contact page | `.contact` | `contact.css` | Uses `.rows` for the detail lines. |
-| Footer | `.footer` | `footer.css` | Heading links to the contact page. |
-| Case story layout | `.story`, `.story-section`, `.cols`, `.insights`, `.tradeoff`, `.steps` | `case-story.css` | Process-led case study: narrow reading column (`--measure`), `.stage`/`.tiles`/`.cols` break out to `--stage-max`. Section heads are `.story__head` (eyebrow number, claim h2, one-line sub). |
-| Stage | `.stage` | `stage.css` | Dark rounded panel (`--color-stage`) for Figma renders, with a verb-led `figcaption`. Image slots use `data-fallbacks` so dropping a file in makes it appear. |
-| Timeline | `.timeline` | `timeline.css` | Vertical on mobile, horizontal from 1024px. `li` holds `time`, `h3`, `p`. |
-| Flow diagram | `.flow`, `.flow__node`, `.flow__branch` | `flow.css` | Information architecture as nested lists. Put it in a `.stage`; scrolls sideways on mobile. |
-| Side index and progress | `.case-index`, `.case-progress` | `case-index.css`, `modules/case-index.js` | Fixed numbered index (1200px and up, coral dot on the current section) and a 2px reading bar under the nav. |
-| Sound | `#sound-toggle` | `modules/sound.js` | Synthesized hover, click and ID card sounds (no files). Mute button in the nav, choice saved. |
+| Nav | `.nav`, `.nav__pill` | `nav.css` | Glass pill, centred, not sticky. Four links (Work, Experiments, About, Contact) plus sound and theme buttons. The active link slides between pages (View Transitions). Avatar link at top left from 810px. |
+| Buttons | `.btn--primary`, `--secondary`, `--inverse` | `button.css` | 44px, radius 20. Inverse is for dark cards. |
+| Section head | `.section-head`, `.page-head` | `layout.css`, `craft.css` | Heading in ink, second half `.muted`. |
+| Project card | `.project-card` | `project-card.css` | Selected work on Home. |
+| Experiment tile | `.craft-tile` | `craft.css`, `modules/craft.js` | Square tinted tile. Hover shows a "View details" pill; click opens a dialog with the details. `.craft-grid--feature` makes the first tile large. Drop an image or video into `.craft-tile__media` to replace the lettering. |
+| Tool card | `.tool-card` | `tool-card.css` | Icon, name, subtitle. 3 columns on desktop, 2 on tablet, 1 on mobile. |
+| Chips | `.chip` | `tool-card.css` | Skill groups on About. |
+| Experience accordion | `.exp` | `about.css`, `modules/accordion.js` | Company left, dates and chevron right, details expand left aligned. |
+| Contact cards | `.reach`, `.reach-card`, `.reach__cta` | `about.css` | Surface cards with icon, label and value, beside a dark call-to-action card. |
+| Form | `.form`, `.field` | `contact.css`, `modules/contact-form.js` | Opens the visitor's email app with the note filled in. |
+| ID card | `.id-card` | `id-card.css`, `modules/id-card.js` | Hanging card that fits the first screen, with sound. |
+| Rows and roles | `.rows`, `.roles` | `rows.css` | Dashed-divider lists. |
+| Footer | `.footer` | `footer.css` | Four columns, copy-email button with a violet toast. |
+| Case study | `.story`, `.stage`, `.stats`, `.tiles`, `.timeline`, `.flow` | `case-story.css`, `stage.css`, `stats.css`, `timeline.css`, `flow.css` | Process-led layout, a dashed line opens each section. |
+| Page rails | `.scroll-ticks`, `.case-index`, `.case-progress` | `case-index.css`, `modules/case-index.js` | From 1280px. Right: tick ruler that fills as you scroll, on every page. Left: numbered "On this page" index, case studies only. A thin reading bar sits under the nav. |
 | Reveal | `[data-reveal]` | `reveal.css` | Fade up on scroll. |
+| Theme, sound | `#theme-toggle`, `#sound-toggle` | `modules/theme.js`, `modules/sound.js` | Circle reveal theme switch; synthesized hover and click sounds. |
 
 ## How to add things
 
-- **A new colour:** add `--color-name` to `:root` and to `[data-theme="dark"]` in `tokens.css`, then add a row to the colour table above.
-- **A new text style:** add the size token, add a `.t-name` class in `base.css`, add a row to the text table above.
-- **A new project:** copy `docs/templates/case-study-template.html` to `pages/work/`, set `--tint`, add its colour as a token, add a card on Home.
-- **A new side project, job or hobby:** add a `.row` to the matching panel in `index.html`. Nothing else changes.
-- **A new component:** create `components/name.css`, use tokens only, add it to `main.css` and to the table above.
+- **A new colour:** add `--color-name` to `:root` and to `[data-theme="dark"]` in `tokens.css`, then add a row to the table above.
+- **A new text style:** add the size token and a `.t-name` class in `base.css`, then a row above.
+- **A new project:** copy `docs/templates/case-study-template.html` to `pages/work/`, add a card on Home.
+- **A new experiment:** copy an existing `<li>` (a `.craft-tile` button plus its `<template class="craft-detail">`) in both the Home grid and `pages/experiments.html`. Change the name, kind chip, tint class (`craft-tile--violet`, `--green`, `--blue`, `--glow`), details and link.
+- **A new component:** create `components/name.css`, use tokens only, `@import` it in `main.css`, and add it to the table above.

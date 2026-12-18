@@ -21,9 +21,9 @@ A simple, hand-coded UX/product designer portfolio. Plain HTML, CSS and JavaScri
 
 | Path | What lives there |
 |---|---|
-| `index.html` | The home page: hero with the hanging ID card, two highlighted projects, and the Experience / Side projects / Hobbies switcher. |
-| `pages/about.html`, `pages/contact.html` | The About and Contact pages. |
-| `DESIGN-SYSTEM.md` | Colours, text styles, spacing and components. Read it before changing styles. |
+| `index.html` | The home page: hero with the hanging ID card, two highlighted projects, and an Experiments tile grid. |
+| `pages/about.html`, `pages/experiments.html`, `pages/contact.html` | About, all Experiments (tiles that open a details dialog, plus Writing) and Contact (Get in touch cards and a short-note form that opens your email app). |
+| `DESIGN-SYSTEM.md` | The Tabfolio design system: colours, text styles, spacing and components. Read it before changing styles. |
 | `pages/work/` | One HTML file per case study (`updeed.html`, `upsc-pro.html`). |
 | `docs/templates/` | `case-study-template.html`: copy it to start a new case study. |
 | `assets/css/` | Styles. `tokens.css` (colours, fonts, spacing), `base.css` (resets), `layout.css` (page grid), `main.css` (imports all). |
