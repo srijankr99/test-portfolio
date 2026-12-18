@@ -1,7 +1,8 @@
 /* Tool card: icon, name, subtitle, with an arrow that rotates in on hover (the subtitle fades out).
-   Used for side projects. Grid: 2 columns from tablet up (the page column is narrow), 1 on mobile, 16px gaps. */
+   Used for side projects. Grid: 3 columns on desktop, 2 on tablet, 1 on mobile, 16px gaps. */
 .tool-grid { display: grid; gap: var(--grid-gap); }
 @media (min-width: 810px) { .tool-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1280px) { .tool-grid { grid-template-columns: repeat(3, 1fr); } }
 
 .tool-card {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);

@@ -1,7 +1,10 @@
-/* Page rails (1280px and up): a numbered "On this page" index fixed on the left, a ruler of ticks fixed on the right that
-   fills as you scroll, with the content in a centred column between them. Both are built by modules/case-index.js on every
-   page with two or more sections. Below 1280px they are hidden (the top nav and the section headings do the job).
-   Also: the thin reading-progress bar used on case studies. */
+/* Page rails (1280px and up).
+   Right, every page: a ruler of ticks that fills as you scroll.
+   Left, case studies only: a numbered "On this page" index with a dot on the current section.
+   Both sit in the page margins, inset from the screen edge. On case studies the wide stages are narrowed
+   so they never run under the rails. Below 1280px the rails are hidden. */
+:root { --rail-inset: clamp(2rem, 4.5vw, 5rem); --rail-index-w: 11rem; }
+
 .case-progress {
   position: fixed; left: 0; right: 0; top: 0; z-index: 60;
   height: var(--progress-h); pointer-events: none;
@@ -14,24 +17,26 @@
 .case-index, .scroll-ticks { display: none; }
 
 @media (min-width: 1280px) {
+  /* keep wide case-study stages clear of both rails */
+  :root:has(.case-index) { --stage-max: min(70rem, calc(100vw - 2 * (var(--rail-inset) + var(--rail-index-w) + 2rem))); }
+
   .case-index {
     display: block; position: fixed; z-index: 40;
-    left: var(--space-6); top: 11rem; width: 11rem;
+    left: var(--rail-inset); top: 11rem; width: var(--rail-index-w);
   }
   .case-index::before {
     content: "On this page"; display: block; margin-bottom: var(--space-4);
     font-size: var(--text-meta); font-weight: var(--fw-semibold); color: var(--color-text-muted);
   }
-  .case-index ol { display: grid; gap: var(--space-2); }
+  .case-index ol { display: grid; gap: var(--space-3); }
   .case-index a {
     position: relative; display: flex; align-items: baseline; gap: var(--space-2);
     font: var(--fw-medium) var(--text-caption) / 1.35 var(--font-sans);
     color: var(--color-text-muted); text-decoration: none;
     transition: color var(--dur-fast) var(--ease-ui);
   }
-  /* the dot for the current section sits in the gutter, left of the number */
   .case-index a::before {
-    content: ""; position: absolute; left: calc(-1 * var(--space-3)); top: 0.45em;
+    content: ""; position: absolute; left: calc(-1 * var(--space-4)); top: 0.45em;
     width: 6px; height: 6px; border-radius: var(--radius-full);
     background: var(--color-accent); opacity: 0; transform: scale(0.4);
     transition: opacity var(--dur-fast) var(--ease-ui), transform var(--dur-ui) var(--ease-spring);
@@ -41,10 +46,9 @@
   .case-index a:hover { color: var(--color-ink); }
   .case-index__name { display: block; }
 
-  /* right rail: ticks */
   .scroll-ticks {
     display: flex; flex-direction: column; justify-content: center; gap: 7px;
-    position: fixed; z-index: 40; right: var(--space-6); top: 50%; transform: translateY(-50%);
+    position: fixed; z-index: 40; right: var(--rail-inset); top: 50%; transform: translateY(-50%);
     width: 18px; pointer-events: none;
   }
   .scroll-ticks span {

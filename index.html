@@ -30,6 +30,7 @@
       <nav class="nav__pill" aria-label="Main">
         <ul class="nav__links">
           <li><a href="index.html#work" aria-current="page">Work</a></li>
+          <li><a href="pages/experiments.html">Experiments</a></li>
           <li><a href="pages/about.html">About</a></li>
           <li><a href="pages/contact.html">Contact</a></li>
         </ul>
@@ -49,7 +50,7 @@
 
   <main id="main">
     <!-- HERO: avatar, name, description and two buttons on the left; the ID card hangs from the top of the page on the right -->
-    <section class="hero hero--hang" id="top" data-rail="Intro" aria-labelledby="hero-title">
+    <section class="hero hero--hang" id="top" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero__grid">
 
@@ -156,70 +157,20 @@
       </div>
     </section>
 
-    <!-- MORE: switcher with experience, side projects and hobbies -->
-    <section class="section" id="more" aria-labelledby="more-title">
+    <!-- EXPERIMENTS: a few side projects; the rest live on pages/experiments.html -->
+    <section class="section" id="experiments" aria-labelledby="experiments-title">
       <div class="container section__inner">
-        <div class="section-head"><h2 id="more-title">More <span class="muted">experience, side projects and hobbies</span></h2></div>
-
-        <div class="tabs" role="tablist" aria-label="More about my work">
-          <button type="button" role="tab" id="tab-experience" aria-selected="true" aria-controls="panel-experience">Experience</button>
-          <button type="button" role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" tabindex="-1">Side projects</button>
-          <button type="button" role="tab" id="tab-hobbies" aria-selected="false" aria-controls="panel-hobbies" tabindex="-1">Hobbies</button>
+        <div class="section-head">
+          <h2 id="experiments-title">Experiments <span class="muted">side projects and explorations</span></h2>
+          <a class="btn btn--secondary" href="pages/experiments.html">View all <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
-
-        <!-- EXPERIENCE (source: resume, Dec 2026) -->
-        <div class="tabpanel" role="tabpanel" id="panel-experience" aria-labelledby="tab-experience">
-          <div class="roles">
-            <div class="role">
-              <div class="role__head"><h3 class="role__title"><span>Freelance Product Designer</span><span>@</span><span>Independent / Design Studio</span></h3><p class="role__meta"><span>Oct 2025 to Present</span><span>Bengaluru, IN</span></p></div>
-              <p class="role__desc">Worked across 7 to 8 independent projects in AI, B2B SaaS, fintech/Web3, web and brand. Alongside product design, developed hands-on understanding of the rapidly evolving AI landscape and integrated emerging AI capabilities into research, ideation and design workflows.</p>
-              <p class="role__desc">RootX.AI (AI / B2B): sole designer across research, product flows, conversational interactions, prototyping and UI. USDT Marketplace (Fintech/Web3): product and website redesign spanning UX, responsive UI, brand system and Framer implementation. Smara (Brand Identity): end-to-end identity system covering logo, typography, colour, patterns and packaging.</p>
-            </div>
-            <div class="role">
-              <div class="role__head"><h3 class="role__title"><span>Product Designer</span><span>@</span><span>AIEdge Technologies</span></h3><p class="role__meta"><span>Oct 2024 to Oct 2025</span><span>Hyderabad, IN</span></p></div>
-              <p class="role__desc">Designed and evolved a UPSC preparation platform, focusing on intuitive user flows, scalable interfaces and seamless learning experiences. Worked across UX exploration, high-fidelity UI, prototyping, testing and developer handoff while collaborating with product and engineering.</p>
-            </div>
-            <div class="role">
-              <div class="role__head"><h3 class="role__title"><span>UI/UX Designer, then Product Designer</span><span>@</span><span>NearBuzz</span></h3><p class="role__meta"><span>Aug 2022 to Oct 2024</span><span>Hyderabad, IN</span></p></div>
-              <p class="role__desc">Progressed from UI/UX Designer to Product Designer, taking ownership of end-to-end design across multiple digital products. Designed experiences for UPDEED, UPSTAR and UPSC.pro, balancing usability, visual design and business requirements.</p>
-            </div>
-            <div class="role">
-              <div class="role__head"><h3 class="role__title"><span>Designer</span><span>@</span><span>Aquarelle India Pvt Ltd</span></h3><p class="role__meta"><span>Nov 2020 to Apr 2021</span><span>Bengaluru, IN</span></p></div>
-              <p class="role__desc">Worked across communication and visual design, developing creative concepts and design outputs for fashion and brand communication.</p>
-            </div>
-            <!-- TODO (owner): the Creative Dignity textile designer role (Sep 2020 to Nov 2020) was on the old site but is not on your resume, so it is removed. Say if you want it back. -->
-          </div>
-        </div>
-        <!-- SIDE PROJECTS: add a new one by copying a card (change the letter, name, subtitle and link). -->
-        <div class="tabpanel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" hidden>
-          <!-- TODO (owner): the Zyrro, Spatial Design and Interactions links point to the old Framer site. Replace them when those pages exist here. -->
-          <div class="tool-grid">
+        <div class="tool-grid">
             <a class="tool-card" href="https://www.behance.net/gallery/253194689/Smara-Brand-Identity" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">S</span><span class="tool-card__text"><span class="tool-card__name">Smara, Brand Identity</span><span class="tool-card__sub">Branding · An Indian heritage luxury house</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a class="tool-card" href="https://medium.com/@srijankr99/redesigning-usdt-marketplace-97775bef2458" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">U</span><span class="tool-card__text"><span class="tool-card__name">USDT Marketplace</span><span class="tool-card__sub">Redesign · A simpler, more intuitive marketplace</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a class="tool-card" href="https://srijan.framer.website/zyrro" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">Z</span><span class="tool-card__text"><span class="tool-card__name">Zyrro, Brand and Website</span><span class="tool-card__sub">2026 · Spend USDT as rupees on any UPI app</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="tool-card" href="https://srijan.framer.website/spatialdesign" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">N</span><span class="tool-card__text"><span class="tool-card__name">Navigating Spatial Design</span><span class="tool-card__sub">visionOS · Blending realities with Apple Vision Pro</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="tool-card" href="https://srijan.framer.website/interactioninfigma" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true">I</span><span class="tool-card__text"><span class="tool-card__name">Interactions in Figma</span><span class="tool-card__sub">Motion · Micro to macro: UI animation exploration</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
-          <h3>Writing</h3>
-          <div class="roles">
-            <a class="role" href="https://medium.com/@srijankr99/exploring-micro-interactions-in-prototyping-for-product-design-2a147bb2e2b4" target="_blank" rel="noopener"><span class="role__head"><span class="role__title">Exploring Micro-Interactions in Prototyping</span><span class="role__meta"><span>14 May 2024</span><span>2 min read</span></span></span></a>
-            <a class="role" href="https://medium.com/@srijankr99/leveraging-prototyping-a-crucial-step-in-product-design-182c11079889" target="_blank" rel="noopener"><span class="role__head"><span class="role__title">Leveraging Prototyping: A Crucial Step</span><span class="role__meta"><span>6 May 2024</span><span>3 min read</span></span></span></a>
-            <!-- TODO (owner): no read time is shown for this article on the old site. -->
-            <a class="role" href="https://medium.com/@srijankr99/understanding-the-difference-between-ui-and-ux-a-year-in-reflection-924d0cd1ced3" target="_blank" rel="noopener"><span class="role__head"><span class="role__title">Understanding the Difference Between UI and UX</span><span class="role__meta"><span>9 Aug 2023</span></span></span></a>
-          </div>
-        </div>
-
-        <!-- HOBBIES -->
-        <div class="tabpanel" role="tabpanel" id="panel-hobbies" aria-labelledby="tab-hobbies" hidden>
-          <!-- TODO (owner): add your hobbies as entries, for example:
-               <div class="role"><div class="role__head"><h3 class="role__title">Photography</h3><p class="role__meta"><span>Street and travel</span></p></div></div> -->
-          <div class="roles">
-            <div class="role"><div class="role__head"><h3 class="role__title">Coming soon</h3><p class="role__meta"><span>Hobbies and experiments will live here.</span></p></div></div>
-          </div>
         </div>
       </div>
-    </section>
-  </main>
+    </section>  </main>
 
   <footer class="footer">
     <div class="container footer__grid">
@@ -236,6 +187,7 @@
         <h2 class="footer__label">Links</h2>
         <ul>
           <li><a href="index.html#work">Work</a></li>
+          <li><a href="pages/experiments.html">Experiments</a></li>
           <li><a href="pages/about.html">About</a></li>
           <li><a href="pages/contact.html">Contact</a></li>
           <li><a href="https://framerusercontent.com/assets/423siQBepGqUym4s8yGQRDNQ18c.pdf" target="_blank" rel="noopener">Resume</a></li>

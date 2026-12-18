@@ -50,3 +50,9 @@
 .sound-toggle.is-muted .icon-on { display: none; }
 .sound-toggle.is-muted .icon-off { display: block; }
 .sound-toggle.is-muted { color: var(--color-text-muted); }
+
+/* Four links plus two tools: tighter on phones so the pill fits a 360px screen. */
+@media (max-width: 480px) {
+  .nav__links a, .nav__tools button { padding-inline: 6px; }
+  .nav__links a[aria-current] { padding-inline: 8px; }
+}

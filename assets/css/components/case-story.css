@@ -1,10 +1,12 @@
 /* Process-led case study layout. Reading column in the middle, stages break out wider.
    Named grid lines: full (stage width) and text (reading column). */
-.story { display: grid; grid-template-columns: [full-start] minmax(0, 1fr) [text-start] minmax(0, var(--measure)) [text-end] minmax(0, 1fr) [full-end]; row-gap: var(--space-6); }
+.story { display: grid; grid-template-columns: [full-start] minmax(0, 1fr) [text-start] minmax(0, var(--measure)) [text-end] minmax(0, 1fr) [full-end]; row-gap: var(--space-7); }
 .story > * { grid-column: text; }
 .story > .stage { grid-column: full; }
 
-.story-section { padding-top: var(--space-9); scroll-margin-top: var(--space-7); }
+.story-section { position: relative; padding-top: calc(var(--space-9) + var(--space-6)); scroll-margin-top: var(--space-7); }
+/* a quiet dashed divider opens every section after the first */
+.story-section:not(:first-of-type)::before { content: ""; position: absolute; top: calc(var(--space-9) * 0.6); left: 0; right: 0; border-top: 1px dashed var(--color-border); }
 .story-section:first-of-type { padding-top: var(--space-8); }
 .story__head { display: grid; gap: var(--space-3); }
 .story__sub { color: var(--color-text-muted); }
