@@ -39,3 +39,7 @@
   color: var(--color-ink);
 }
 .chips { display: flex; flex-wrap: wrap; gap: var(--grid-gap); }
+
+/* Inverse button: for sitting on a dark (ink) card */
+.btn--inverse { background: var(--color-bg); color: var(--color-ink); }
+.btn--inverse:hover { background: var(--color-surface); }

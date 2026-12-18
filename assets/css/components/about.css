@@ -16,6 +16,19 @@
 
 /* The hanging ID card (same one as the home hero) sits in the left column. It rises by the top padding so the strap starts at the very top of the page. */
 .about-intro > .id-stage { margin-top: calc(-1 * var(--hero-pad-top)); }
+/* The card is height-capped (data-id-max) so it matches the story. id-card.js publishes its zoom as --id-zoom on .about-intro;
+   the story then starts level with the top edge of the card (strap 11rem minus the 1.35rem overlap, scaled). */
+@media (min-width: 810px) {
+  .about-intro { align-items: start; }
+  .about-intro__body { padding-top: max(0px, calc(9.65rem * var(--id-zoom, 1) - var(--hero-pad-top))); }
+}
+
+/* Education and location under the stats: two quiet label/value lines */
+.facts { display: grid; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px dashed var(--color-border); }
+.facts > div { display: grid; gap: 2px; }
+.facts dt { font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.facts dd { font: var(--fw-medium) var(--text-body) / var(--lh-body) var(--font-sans); color: var(--color-ink); }
+@media (min-width: 560px) { .facts > div { grid-template-columns: 7rem 1fr; gap: var(--space-3); align-items: baseline; } }
 
 /* Experience accordion: a quiet list (date left, company right). Click a row to read the details. */
 .exp { border-top: 1px solid var(--color-border); }
@@ -55,3 +68,32 @@
 .tool-card__icon--img { background: none; }
 .tool-card__icon--img img { width: 44px; height: 44px; border-radius: var(--radius-sm); }
 .tool-card__icon svg { width: 22px; height: 22px; }
+
+/* Get in touch: contact cards on the left, a dark call-to-action card on the right */
+.reach { display: grid; gap: var(--space-3); }
+.reach__list { display: grid; gap: var(--space-3); align-content: start; }
+.reach-card {
+  display: flex; align-items: center; gap: var(--space-4); width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg); text-align: left; cursor: pointer;
+  background: var(--color-surface); color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-border); border: 0;
+  text-decoration: none;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+div.reach-card { cursor: default; }
+a.reach-card:hover, button.reach-card:hover { background: var(--color-surface-2); }
+.reach-card__icon { flex: none; width: 20px; height: 20px; }
+.reach-card__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.reach-card__label { font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.reach-card__value { font: var(--fw-medium) var(--text-body) / var(--lh-body) var(--font-sans); overflow-wrap: anywhere; }
+.reach-card__end { flex: none; width: 16px; height: 16px; color: var(--color-text-muted); }
+.reach__cta {
+  display: grid; gap: var(--space-2); align-content: start; justify-items: start;
+  padding: var(--space-5); border-radius: var(--radius-lg);
+  background: var(--color-ink); color: var(--color-bg);
+}
+.reach__cta-icon { width: 20px; height: 20px; margin-bottom: var(--space-4); }
+.reach__cta h3 { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); }
+.reach__cta p { color: color-mix(in srgb, var(--color-bg) 68%, transparent); max-width: 28rem; margin-bottom: var(--space-3); }
+@media (min-width: 810px) { .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } }

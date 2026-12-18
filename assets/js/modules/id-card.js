@@ -13,8 +13,10 @@ export function initIdCard() {
     const fit = () => {
       stage.style.zoom = 1;
       const room = window.innerHeight - 24;   // the strap starts at the very top of the page
-      const scale = Math.min(1, room / stage.scrollHeight);
+      const cap = Number(stage.dataset.idMax) || Infinity;   // optional height cap in px (About page)
+      const scale = Math.min(1, room / stage.scrollHeight, cap / stage.scrollHeight);
       stage.style.zoom = scale.toFixed(3);
+      stage.parentElement.style.setProperty('--id-zoom', scale.toFixed(3));
     };
     fit();
     window.addEventListener('resize', fit);
