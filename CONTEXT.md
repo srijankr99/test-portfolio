@@ -204,3 +204,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: Case-study spacing tightened (case-story.css): section gap 152px to 80px, block gap 40px to 32px, the first block after a section heading 8px closer, and small labels such as 'My role' sit 16px closer to their content.
 
 - 2026-12-18: UPDEED: section dividers now have equal space above and below (40px each, was uneven). The UPDEED page highlights in its own brand green: <body> sets --color-accent to --color-green (and its ink), so row hovers, focus rings, selection, insight numbers, trade-off rules, progress bar and the left nav dot are green here. The top nav's current dot stays the site red on purpose. UPSC.pro has not been given its blue yet.
+
+- 2026-12-18: UPSC.pro now highlights in its own blue the way UPDEED does in green: <body> sets --color-accent to --color-blue-accent (new token: #3a5bcd light, #8ba3ff dark so text stays readable). The top nav dot stays the site red.
