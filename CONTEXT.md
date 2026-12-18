@@ -202,3 +202,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: UPDEED: the header (title, lede, cover, meta, snapshot stats) now sits in the same reading column as the text (.case-col). The cramped seven-column Approach timeline is replaced by .phases: a month ruler (Aug to May) with one bar per phase, short one-line subtext, bars grow in on scroll. Phase subtext was shortened by me; edit it in pages/work/updeed.html.
 
 - 2026-12-18: Case-study spacing tightened (case-story.css): section gap 152px to 80px, block gap 40px to 32px, the first block after a section heading 8px closer, and small labels such as 'My role' sit 16px closer to their content.
+
+- 2026-12-18: UPDEED: section dividers now have equal space above and below (40px each, was uneven). The UPDEED page highlights in its own brand green: <body> sets --color-accent to --color-green (and its ink), so row hovers, focus rings, selection, insight numbers, trade-off rules, progress bar and the left nav dot are green here. The top nav's current dot stays the site red on purpose. UPSC.pro has not been given its blue yet.
