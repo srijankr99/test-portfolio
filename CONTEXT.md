@@ -166,3 +166,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: ID card: barcode section with ID number and Say hello restored (QR removed); photo ratio back to 1:1.02 (the taller 1:1.3 crop looked stretched). Logo in the card header is the S mark cropped from the owner's reference image (assets/images/profile/card-logo.png, white on transparent, shown on an ink tile). The reference image also carries a SENTE wordmark which was NOT used. OWNER to confirm the mark is theirs to use.
 
 - 2026-12-18: Card logo inverted per owner: now a dark S mark on the white card (no tile), the same shape as the reference with colours swapped.
+
+- 2026-12-18: Card logo replaced by an SK initials badge (red tile, white letters, pure CSS) because the S mark from the reference image was not the owner's. card-logo.png deleted from the project. Owner may still supply their own logo.
