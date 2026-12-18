@@ -14,6 +14,11 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
+      // Home page opening (see assets/js/modules/intro.js): first Home visit of a session, or any visit with ?intro
+      try {
+        var seen = sessionStorage.getItem('introSeen'), force = /[?&]intro/.test(location.search);
+        if (location.pathname.indexOf('/pages/') < 0 && (!seen || force) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'intro-hold');
+      } catch (e) {}
     })();
   </script>
 
