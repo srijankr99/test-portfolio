@@ -93,8 +93,8 @@
 /* header */
 .id-card__head { display: flex; justify-content: space-between; align-items: center; padding-top: 1.9rem; }
 .id-card__brand { font-weight: var(--fw-medium); font-size: 1.4rem; line-height: 1; }
-/* the owner's logo: a white mark (transparent where it is dark) sitting on an ink tile */
-.id-card__mark { box-sizing: content-box; width: 2rem; height: 2rem; padding: 0.3rem; flex: none; border-radius: 0.55rem; background: var(--color-card-ink); }
+/* the owner's logo: a dark mark on the white card (no tile) */
+.id-card__mark { width: 2.6rem; height: 2.6rem; flex: none; }
 .id-card__pill {
   display: inline-block;
   font-size: 0.65rem; font-weight: var(--fw-semibold);

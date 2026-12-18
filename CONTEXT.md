@@ -164,3 +164,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: ID card again: pen-tool mark and QR section removed (owner will supply a logo), so the data row (Role, Location, Projects 15+) is the last section. Punch holes are back as true cut-outs: each section paints its own card colour and masks half circles out of its top and bottom corners, so the page shows through. Photo made taller (1:1.3) to keep the card level with the About text.
 
 - 2026-12-18: ID card: barcode section with ID number and Say hello restored (QR removed); photo ratio back to 1:1.02 (the taller 1:1.3 crop looked stretched). Logo in the card header is the S mark cropped from the owner's reference image (assets/images/profile/card-logo.png, white on transparent, shown on an ink tile). The reference image also carries a SENTE wordmark which was NOT used. OWNER to confirm the mark is theirs to use.
+
+- 2026-12-18: Card logo inverted per owner: now a dark S mark on the white card (no tile), the same shape as the reference with colours swapped.
