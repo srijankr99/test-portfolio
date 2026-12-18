@@ -18,9 +18,12 @@
 .footer__col a, .footer__copy { color: var(--color-text-nav); text-decoration: none; font: var(--fw-medium) var(--text-chip) / var(--lh-chip) var(--font-sans); transition: color var(--dur-fast); }
 .footer__col a:hover, .footer__copy:hover { color: var(--color-ink); }
 .footer__copy { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.footer__sub { margin-top: var(--space-3); font: var(--fw-medium) var(--text-chip) / var(--lh-chip) var(--font-sans); color: var(--color-text-muted); }
 .footer__icons { display: flex !important; gap: 10px !important; padding-top: var(--space-1); }
 .footer__icons a { display: block; }
-.footer__icons svg { width: 24px; height: 24px; }
+.footer__icons svg { width: 20px; height: 20px; }
+.footer__icons a { color: var(--color-text-muted); }
+.footer__icons a:hover { color: var(--color-ink); }
 
 /* "Copied!" toast (modules/copy.js) */
 .toast {
