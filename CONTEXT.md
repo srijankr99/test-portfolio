@@ -200,3 +200,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: Case studies: cards (tiles, insights, columns, swatches, timeline) now sit in the same reading column as the text instead of the wider stage; screenshots (figure.stage) stay wide. Four-up impact tiles became two by two. Browsers may hold the old CSS: hard refresh if cards still look wide.
 
 - 2026-12-18: UPDEED: the header (title, lede, cover, meta, snapshot stats) now sits in the same reading column as the text (.case-col). The cramped seven-column Approach timeline is replaced by .phases: a month ruler (Aug to May) with one bar per phase, short one-line subtext, bars grow in on scroll. Phase subtext was shortened by me; edit it in pages/work/updeed.html.
+
+- 2026-12-18: Case-study spacing tightened (case-story.css): section gap 152px to 80px, block gap 40px to 32px, the first block after a section heading 8px closer, and small labels such as 'My role' sit 16px closer to their content.

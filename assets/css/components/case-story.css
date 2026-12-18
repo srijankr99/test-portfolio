@@ -1,19 +1,23 @@
 /* Process-led case study layout. Reading column in the middle, stages break out wider.
    Named grid lines: full (stage width) and text (reading column). */
-.story { display: grid; grid-template-columns: [full-start] minmax(0, 1fr) [text-start] minmax(0, var(--measure)) [text-end] minmax(0, 1fr) [full-end]; row-gap: var(--space-7); }
+.story { display: grid; grid-template-columns: [full-start] minmax(0, 1fr) [text-start] minmax(0, var(--measure)) [text-end] minmax(0, 1fr) [full-end]; row-gap: var(--space-6); }
 .story > * { grid-column: text; }
 .story > .stage { grid-column: full; }
 
-.story-section { position: relative; padding-top: calc(var(--space-9) + var(--space-6)); scroll-margin-top: var(--space-7); }
+.story-section { position: relative; padding-top: var(--space-8); scroll-margin-top: var(--space-7); }
 /* a quiet dashed divider opens every section after the first */
-.story-section:not(:first-of-type)::before { content: ""; position: absolute; top: calc(var(--space-9) * 0.6); left: 0; right: 0; border-top: 1px dashed var(--color-border); }
-.story-section:first-of-type { padding-top: var(--space-8); }
+.story-section:not(:first-of-type)::before { content: ""; position: absolute; top: calc(var(--space-8) * 0.5); left: 0; right: 0; border-top: 1px dashed var(--color-border); }
+.story-section:first-of-type { padding-top: var(--space-6); }
+/* the first block after a section heading sits closer to it */
+.story-section + * { margin-top: calc(-1 * var(--space-2)); }
 .story__head { display: grid; gap: var(--space-3); }
 .story__sub { color: var(--color-text-muted); }
 .story p, .story li { color: var(--color-text-muted); }
 .story ul.list { display: grid; gap: var(--space-2); padding-left: 1.1rem; list-style: disc; }
 .story ul.list li::marker { color: var(--tint); }
-.story__label { margin-top: var(--space-5); }
+.story__label { margin-top: var(--space-2); }
+/* a small label sits close to what it introduces */
+.story__label + * { margin-top: calc(-1 * var(--space-4)); }
 
 .cols { display: grid; gap: var(--space-6); }
 @media (min-width: 810px) { .cols { grid-template-columns: repeat(2, 1fr); } .cols--3 { grid-template-columns: repeat(3, 1fr); } }
