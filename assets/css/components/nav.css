@@ -58,34 +58,16 @@
   .nav__links a[aria-current] { padding-inline: 8px; }
 }
 
-/* Left rail (1280px and up), like the reference portfolio: the name at the top left, the links stacked below it,
-   the current page marked by a violet dot, and the sound and theme buttons at the bottom left. The pill is gone. */
+/* Wide screens (1280px and up): the name stays at the top left, the four links stay in a glass pill at the top centre,
+   and the sound and theme buttons sit at the bottom left, out of the way. */
 @media (min-width: 1280px) {
   .nav__home { position: fixed; left: var(--rail-inset); top: 2.125rem; transform: none; font-weight: var(--fw-medium); color: var(--color-text-muted); transition: color var(--dur-fast) var(--ease-ui); }
   .nav__home:hover { color: var(--color-ink); }
 
-  .nav__pill {
-    position: fixed; left: var(--rail-inset); top: 11rem; display: block; padding: 0; border-radius: 0;
-    background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  .nav__pill { display: contents; }
+  .nav__links {
+    pointer-events: auto; padding: 4px; border-radius: var(--radius-xl);
+    background: var(--color-nav-glass); -webkit-backdrop-filter: var(--blur-glass); backdrop-filter: var(--blur-glass);
   }
-  .nav__links { flex-direction: column; gap: var(--space-1); }
-  .nav__links a {
-    position: relative; padding: 5px 0; border-radius: 0; background: none;
-    font-weight: var(--fw-medium); font-size: var(--text-body); color: var(--color-text-muted);
-  }
-  .nav__links a[aria-current] { padding-inline: 0; background: none; color: var(--color-ink); }
-  .nav__links a::before {
-    content: ""; position: absolute; left: calc(-1 * var(--space-4)); top: 50%; width: 6px; height: 6px; margin-top: -3px;
-    border-radius: var(--radius-full); background: var(--color-accent); opacity: 0; transform: scale(0.4);
-    transition: opacity var(--dur-fast) var(--ease-ui), transform var(--dur-ui) var(--ease-spring);
-  }
-  .nav__links a[aria-current]::before { opacity: 1; transform: scale(1); }
-
-  .nav__tools { position: fixed; left: calc(var(--rail-inset) - 10px); bottom: var(--space-6); margin: 0; }
-  .nav__tools button { padding: 0; }
-
-  /* case studies: the rail shows only a way back to Work, and the section index takes over below it */
-  :root:has(.case-index) .nav__links li:not(:first-child) { display: none; }
-  :root:has(.case-index) .nav__links a::before { display: none; }
-  :root:has(.case-index) .case-index { top: 15rem; }
+  .nav__tools { pointer-events: auto; position: fixed; left: calc(var(--rail-inset) - 10px); bottom: var(--space-6); margin: 0; }
 }
