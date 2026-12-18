@@ -2,31 +2,18 @@
 .contact-page .section--first { padding-bottom: var(--section-pad-y); }
 .contact-split { display: grid; gap: var(--space-8); align-items: start; }
 .contact-intro { display: grid; justify-items: start; gap: var(--space-4); }
-.contact-eyebrow { font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted); letter-spacing: 0.02em; }
 .contact-title { font: var(--fw-medium) clamp(3rem, 2rem + 4vw, 5rem) / 1 var(--font-sans); letter-spacing: -0.03em; color: var(--color-ink); }
 .contact-sub { max-width: 28rem; color: var(--color-text-muted); font-size: var(--text-body); line-height: var(--lh-body); }
-
-/* The email, set as large type. Click to copy. */
-.contact-mail {
-  appearance: none; border: 0; background: none; padding: 0; margin-top: var(--space-4); cursor: pointer; text-align: left;
-  display: grid; gap: var(--space-1); color: var(--color-ink); font: inherit; max-width: 100%;
-}
-.contact-mail__value {
-  font: var(--fw-medium) clamp(1.25rem, 0.9rem + 1.5vw, 1.875rem) / 1.2 var(--font-sans); letter-spacing: -0.02em;
-  overflow-wrap: anywhere; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 4px;
-  transition: background-size var(--dur-ui) var(--ease-ui), color var(--dur-fast);
-}
-.contact-mail:hover .contact-mail__value { color: var(--color-nav-current); }
-.contact-mail__hint { font: var(--fw-medium) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-text-muted); }
-.contact-mail:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: var(--radius-sm); }
 
 /* Links as plain rows separated by hairlines */
 .contact-links { list-style: none; margin: var(--space-4) 0 0; padding: 0; width: 100%; max-width: 28rem; }
 .contact-link {
+  appearance: none; background: none; border-left: 0; border-right: 0; border-bottom: 0; cursor: pointer; width: 100%; text-align: left;
   display: flex; align-items: center; justify-content: space-between; padding: 14px 0;
   border-top: 1px solid var(--color-border); color: var(--color-ink); text-decoration: none;
   font: var(--fw-medium) var(--text-body) / var(--lh-body) var(--font-sans);
 }
+.contact-link__hint { font: var(--fw-medium) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-text-muted); }
 .contact-links li:last-child .contact-link { border-bottom: 1px solid var(--color-border); }
 .contact-link .btn__icon { display: block; width: 16px; height: 16px; opacity: 1; transform: none; color: var(--color-text-muted); transition: transform var(--dur-ui) var(--ease-ui), color var(--dur-fast); }
 .contact-link:hover .btn__icon { transform: translate(2px, -2px); color: var(--color-ink); }
@@ -37,7 +24,7 @@
   .contact-note { position: sticky; top: 7rem; }
 }
 .contact-note { display: grid; gap: var(--space-5); }
-.contact-note__lede { color: var(--color-text-muted); max-width: 34rem; }
+.contact-note__lede { color: var(--color-text-muted); max-width: 34rem; font-size: var(--text-caption); line-height: 1.5; }
 
 .form { display: grid; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-xl); background: var(--color-surface); }
 .field { display: grid; gap: var(--space-2); }
