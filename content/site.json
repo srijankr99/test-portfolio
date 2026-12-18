@@ -29,7 +29,7 @@
     "hero":  {
                  "eyebrow":  "PRODUCT DESIGNER",
                  "greeting":  "Hey! I\u0027m Srijan,",
-                 "bio":  "I design products that feel simple to use and worth coming back to.",
+                 "bio":  "a product designer blending creativity with purpose, so every product feels simple to use and worth coming back to.",
                  "stats":  [
                                {
                                    "value":  "4+",
@@ -49,7 +49,7 @@
              },
     "about":  {
                   "heading":  "Hey! I\u0027m Srijan,",
-                  "text":  "I design products that feel simple to use and worth coming back to.",
+                  "text":  "a product designer blending creativity with purpose, so every product feels simple to use and worth coming back to.",
                   "skills":  [
                                  "UX Design",
                                  "UI Design",

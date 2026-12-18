@@ -150,3 +150,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-18: Nav is now a left rail from 1280px (name text instead of the avatar picture, stacked links, violet dot on the current page, toggles bottom left), like yuvrajsingh.work. Below 1280px it stays the centred pill with the name at the left. Case studies show only Work in the rail plus the On this page index.
 
 - 2026-12-18: One tagline everywhere: "I design products that feel simple to use and worth coming back to." (Home hero line, About heading, footer on every page, meta descriptions, content/site.json). Home heading now ends with a full stop.
+
+- 2026-12-18: Tagline changed again, chosen by the owner: "a product designer blending creativity with purpose, so every product feels simple to use and worth coming back to." Used in the Home hero (after "Hey! I'm Srijan,"), the About heading (after "Hi, I am Srijan,"), every footer, meta descriptions and content/site.json. About paragraphs re-blended so they do not repeat creativity or purpose.
