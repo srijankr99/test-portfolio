@@ -66,3 +66,8 @@ html.jump-scroll { scroll-behavior: auto; }
 .jump .id-hang.is-in { animation: none; }
 .jump .id-hang.is-in .id-hang__sway, .jump .id-hang.is-in .id-hang__drift { animation-delay: 0.3s; }
 .jump-hold main, .jump-hold .footer { visibility: hidden; }
+
+/* While the opening is up, the nav is not shown (it would sit over the card, and the page-change transition paints it on top of everything). It fades in when the card is pulled. */
+.nav { transition: opacity 0.5s ease; }
+.intro-on .nav { opacity: 0; pointer-events: none; view-transition-name: none; }
+.intro-on .nav__links a[aria-current]::after, .intro-on .nav__home { view-transition-name: none; }
