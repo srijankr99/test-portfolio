@@ -14,3 +14,6 @@ desktop.ini
 # Future build tooling (if we add Node later)
 node_modules/
 dist/
+
+# USDT case study GIFs are too heavy for the repo; replaced by MP4 once converted
+assets/images/projects/usdt-marketplace/*.gif

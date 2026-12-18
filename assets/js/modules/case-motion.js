@@ -36,21 +36,25 @@ export function initCaseMotion() {
   document.querySelectorAll('.case .stats__value, .case .tile__value').forEach((el) => { el.dataset.count = ''; });
 }
 
-// "+40%", ">75%", "-20%", "70%", "25%": count the number, keep the sign and the percent.
+// "+40%", ">75%", "13,678+", "30.57", "3.78K": count the number, keep the sign, the decimals and the suffix.
 function countUp(el) {
   if (el.dataset.counted) return;
-  const m = /^([+\-<>]?)(\d+)(%?)$/.exec(el.textContent.trim());
+  const m = /^([+\-<>]?)(\d[\d,]*(?:\.\d+)?)([+%K]?)$/.exec(el.textContent.trim());
   if (!m) return;
   el.dataset.counted = '1';
   const final = el.textContent.trim();
   el.setAttribute('aria-label', final);
-  const to = +m[2], start = performance.now(), dur = 1100;
+  const to = parseFloat(m[2].replace(/,/g, ''));
+  const dec = (m[2].split('.')[1] || '').length;
+  const fmt = new Intl.NumberFormat('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const start = performance.now(), dur = 1100;
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   const tick = (now) => {
     const t = Math.min(1, (now - start) / dur);
-    el.textContent = m[1] + Math.round(to * ease(t)) + m[3];
+    el.textContent = m[1] + fmt.format(to * ease(t)) + m[3];
     if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = final;
   };
-  el.textContent = m[1] + '0' + m[3];
+  el.textContent = m[1] + fmt.format(0) + m[3];
   requestAnimationFrame(tick);
 }

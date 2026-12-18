@@ -82,3 +82,4 @@
 .see-all { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-border); transition: border-color var(--dur-fast) var(--ease-ui); }
 .see-all:hover { border-color: var(--color-ink); }
 .see-all svg { width: 14px; height: 14px; }
+.craft-dialog__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

@@ -1,0 +1,88 @@
+/* USDT Marketplace case study extras (pages/work/usdt-marketplace.html).
+   Built on the shared case-story layout; only what that page needs beyond it. */
+
+/* Motion media: <picture> swaps the GIF for a still under prefers-reduced-motion (see the page markup).
+   To swap a GIF for MP4 later, replace the <picture> with <video autoplay muted loop playsinline poster="...">. */
+.gif { display: block; margin: 0; }
+.gif img { display: block; width: 100%; height: auto; }
+.case-cover .gif img { border-radius: inherit; }
+
+/* Pull quote: a short line, set large */
+.pullquote { margin: 0; padding-left: var(--space-5); border-left: 2px solid var(--color-accent); display: grid; gap: var(--space-2); }
+.pullquote p, .story .pullquote p { color: var(--color-ink); font: var(--fw-medium) var(--text-display) / var(--lh-display) var(--font-sans); letter-spacing: var(--tracking-h2, -0.02em); }
+.pullquote cite { font-style: normal; font-size: var(--text-ui); color: var(--color-text-muted); }
+
+/* The campaign line as a typographic block */
+.typeq { margin: 0; padding: var(--space-6) var(--space-5); border-radius: var(--radius-xl); background: var(--swatch-usdt-pine); color: var(--swatch-usdt-white); display: grid; gap: var(--space-4); }
+.typeq p, .story .typeq p { font: var(--fw-medium) var(--text-display) / var(--lh-display) var(--font-sans); color: var(--swatch-usdt-white); }
+.typeq mark { background: none; color: var(--swatch-usdt-mint); }
+.typeq cite { font-style: normal; font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--swatch-usdt-mint); }
+
+/* Screens that are only 640px wide stay at their natural size instead of being blown up */
+.stage--sm img { max-width: 40rem; }
+.stage--pair { grid-template-columns: 1fr; }
+.stage--pair img { max-width: 100%; }
+@media (min-width: 810px) { .stage--pair { grid-template-columns: 1fr 1fr; } .stage--pair figcaption { grid-column: 1 / -1; } }
+
+/* Five issue tiles: the last one spans the row so the grid has no hole */
+@media (min-width: 810px) { .tiles--5 .tile:last-child { grid-column: 1 / -1; } }
+
+/* Swatches: add the role under the hex */
+.swatches--4 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 810px) { .swatches--4 { grid-template-columns: repeat(4, 1fr); } }
+.swatch__role { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
+
+/* Principles: two across */
+@media (min-width: 810px) { .insights--2 { grid-template-columns: repeat(2, 1fr); } }
+
+/* Motion rules: each with its job */
+.rules { display: grid; gap: 0; counter-reset: rule; }
+.rules li { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-top: 1px dashed var(--color-border); counter-increment: rule; }
+.rules li:last-child { border-bottom: 1px dashed var(--color-border); }
+.rules li::before { content: counter(rule, decimal-leading-zero); font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-accent); }
+.rules strong { font-weight: var(--fw-semibold); color: var(--color-ink); }
+.rules__job { font-size: var(--text-ui); color: var(--color-text-muted); }
+
+/* Four banner loops, two across */
+.gif-grid { display: grid; gap: var(--space-4); grid-column: full; width: 100%; max-width: var(--stage-max); justify-self: center; margin: 0; padding: 0; }
+@media (min-width: 810px) { .gif-grid { grid-template-columns: repeat(2, 1fr); } }
+.gif-grid figure { margin: 0; display: grid; gap: var(--space-2); }
+.gif-grid .gif img { border-radius: var(--radius-lg); }
+.gif-grid figcaption { font-size: var(--text-caption); color: var(--color-text-muted); }
+
+/* "Try it": the two-stage CTA hover, built here in CSS. Fill first, then the arrow slides 4px. */
+.try { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-5); border-radius: var(--radius-xl); background: var(--color-surface); }
+.try__label { font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-accent); }
+.story .try p { color: var(--color-text-muted); font-size: var(--text-ui); }
+.story .try p.try__label { color: var(--color-accent); font-size: var(--text-caption); }
+.cta2 {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  height: 48px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-full); cursor: pointer;
+  background: var(--swatch-usdt-pine); color: var(--swatch-usdt-white); box-shadow: inset 0 0 0 1px var(--swatch-usdt-green);
+  font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans);
+  transition: color 0.32s var(--ease-ui);
+}
+.cta2::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--swatch-usdt-mint); transform: scaleX(0); transform-origin: left; transition: transform 0.32s var(--ease-ui); }
+.cta2__arrow { display: inline-block; transition: transform 0.24s var(--ease-spring) 0.32s; }
+.cta2:hover, .cta2:focus-visible { color: var(--swatch-usdt-pine); }
+.cta2:hover::before, .cta2:focus-visible::before { transform: scaleX(1); }
+.cta2:hover .cta2__arrow, .cta2:focus-visible .cta2__arrow { transform: translateX(4px); }
+.cta2:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .cta2, .cta2::before, .cta2__arrow { transition: none; } }
+
+/* Before and after, as a two column list */
+.diff { width: 100%; border-collapse: collapse; font-size: var(--text-ui); line-height: var(--lh-ui); }
+.diff th, .diff td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-3) var(--space-3) 0; border-top: 1px dashed var(--color-border); }
+.diff thead th { border-top: 0; font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.diff tbody th { font-weight: var(--fw-regular, 400); color: var(--color-text-muted); width: 42%; }
+.diff td { color: var(--color-ink); font-weight: var(--fw-medium); }
+.diff tbody tr:last-child th, .diff tbody tr:last-child td { border-bottom: 1px dashed var(--color-border); }
+
+/* Credits */
+.credits { display: grid; gap: var(--space-3); }
+.credits div { display: grid; gap: 2px; padding-top: var(--space-3); border-top: 1px dashed var(--color-border); }
+.credits dt { font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.credits dd { color: var(--color-ink); font-size: var(--text-ui); }
+.credits a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-accent); }
+@media (min-width: 810px) { .credits div { grid-template-columns: 11rem 1fr; gap: var(--space-4); } }
