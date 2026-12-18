@@ -94,7 +94,7 @@
 .id-card__head { display: flex; justify-content: space-between; align-items: center; padding-top: 1.9rem; }
 .id-card__brand { font-weight: var(--fw-medium); font-size: 1.4rem; line-height: 1; }
 /* the owner's logo: a dark mark on the white card (no tile) */
-.id-card__mark { width: 2.6rem; height: 2.6rem; flex: none; }
+.id-card__mark { width: 2rem; height: 2rem; flex: none; }
 .id-card__pill {
   display: inline-block;
   font-size: 0.65rem; font-weight: var(--fw-semibold);
