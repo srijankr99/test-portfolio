@@ -50,11 +50,3 @@ html.intro-on { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .intro__sway, .intro__hint svg { animation: none; }
 }
-
-/* When the card is let go, the hero text comes up from well below the fold, one line after another. */
-.intro-rise .hero-anim {
-  animation: intro-rise 1.15s cubic-bezier(0.2, 0.85, 0.25, 1) both;
-  animation-delay: calc(var(--i, 0) * 110ms + 200ms);
-}
-@keyframes intro-rise { from { opacity: 0; transform: translateY(170px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .intro-rise .hero-anim { animation: none; } }

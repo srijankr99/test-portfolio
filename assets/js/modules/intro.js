@@ -182,8 +182,7 @@ export function initIntro() {
     hint.classList.add('is-gone');
     skip.classList.add('is-gone');
     card.style.transition = 'none';
-    root.classList.add('intro-rise');                  // the hero text comes up from below
-    root.classList.remove('intro-on');                 // scrolling is allowed again
+    root.classList.remove('intro-on');                 // the hero rises, scrolling is allowed again
 
     if (!land) {                                         // Skip: no flight, the real card does its normal drop-in
       bg.style.transition = 'opacity 0.5s';
@@ -196,17 +195,7 @@ export function initIntro() {
     // where the real card sits right now (the real one is hidden but laid out)
     const t = realCard.getBoundingClientRect();
     const sf = t.width / W;
-    // Two animations share the work: `transform` does the vertical fall, the bounces and the size, while the separate
-    // `translate` property carries the card sideways to the right, a little faster, so it is already over the hero
-    // when it starts bouncing.
-    const pose = (dy) => `translate(${left0}px, ${t.top + dy}px) scale(${sf})`;
-    const dx = t.left - left0;
-    card.animate([
-      { translate: '0px 0px', offset: 0 },
-      { translate: `${dx * 1.07}px 0px`, offset: 0.5 },
-      { translate: `${dx * 0.98}px 0px`, offset: 0.75 },
-      { translate: `${dx}px 0px`, offset: 1 },
-    ], { duration: 1300, easing: 'cubic-bezier(0.25, 0.7, 0.3, 1)', fill: 'forwards' });
+    const pose = (dy) => `translate(${t.left}px, ${t.top + dy}px) scale(${sf})`;
     const from = card.style.transform;
     // gravity: a slow start, a hard hit a little below the final spot, then ever smaller rebounds
     const flight = card.animate([
@@ -230,7 +219,7 @@ flight.onfinish = () => finish(true);
   function finish(landed) {
     cancelAnimationFrame(raf);
     document.dispatchEvent(new CustomEvent('intro:done', { detail: { landed } }));
-    root.classList.remove('intro-hold', 'intro-rise');
+    root.classList.remove('intro-hold');
     overlay.remove();
   }
 }
