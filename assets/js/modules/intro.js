@@ -230,7 +230,8 @@ flight.onfinish = () => finish(true);
   function finish(landed) {
     cancelAnimationFrame(raf);
     document.dispatchEvent(new CustomEvent('intro:done', { detail: { landed } }));
-    root.classList.remove('intro-hold', 'intro-rise');
+    // (`intro-rise` stays on <html>: removing it would swap the hero text back to its normal animation and replay it)
+    root.classList.remove('intro-hold');
     overlay.remove();
   }
 }
