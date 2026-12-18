@@ -55,18 +55,73 @@
     <section class="section section--first" aria-labelledby="intro-title">
       <div class="container section__inner">
         <div class="about-intro">
-          <div class="photo-slider" data-slider data-reveal tabindex="0" aria-roledescription="carousel" aria-label="Photos of Srijan, use the arrow keys to browse">
-            <ul class="photo-slider__track">
-              <li class="photo-slider__slide"><img src="../assets/images/profile/srijan-portrait-cutout.png" alt="Black and white portrait of Srijan, smiling, wearing glasses and a hoodie" style="--pos: center top" width="997" height="1600" loading="eager" decoding="async"></li>
-              <li class="photo-slider__slide"><img src="../assets/images/about/moment-trail.jpg" alt="Srijan in sunglasses looking away on a sunlit mountain road" style="--pos: 45% 38%" width="900" height="1202" loading="lazy" decoding="async"></li>
-              <li class="photo-slider__slide"><img src="../assets/images/about/moment-mountain.jpg" alt="Snow-capped mountain above a green valley with grazing sheep" style="--pos: 50% 45%" width="900" height="1600" loading="lazy" decoding="async"></li>
-              <li class="photo-slider__slide"><img src="../assets/images/about/moment-fireworks.jpg" alt="Srijan smiling in front of red fireworks at night" style="--pos: 55% 62%" width="900" height="1600" loading="lazy" decoding="async"></li>
-              <li class="photo-slider__slide"><img src="../assets/images/about/moment-film.jpg" alt="Srijan laughing in a black shirt, shot on film" style="--pos: 50% 24%" width="900" height="1226" loading="lazy" decoding="async"></li>
-            </ul>
-            <div class="photo-slider__bars"></div>
-            <button class="photo-slider__btn photo-slider__btn--prev" type="button" data-slider-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-            <button class="photo-slider__btn photo-slider__btn--next" type="button" data-slider-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="id-stage">
+          <div class="id-hang" data-id-card>
+            <div class="id-hang__sway"><div class="id-hang__drift"><div class="id-hang__nudge">
+
+              <!-- lanyard strap + eyelet ring; the strap hangs from the top of the page -->
+              <div class="id-strap" aria-hidden="true">
+                <svg viewBox="0 0 88 176" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 -20 L44 132" stroke-width="5"/>
+                  <path d="M72 -20 L44 132" stroke-width="5"/>
+                  <rect x="37" y="118" width="14" height="22" rx="4" fill="currentColor" stroke="none"/>
+                  <circle cx="44" cy="156" r="12" stroke-width="5"/>
+                </svg>
+              </div>
+
+              <div class="id-card-wrap">
+                <article class="id-card" aria-label="Identity card for Srijan">
+                  <div class="id-card__sec id-card__head">
+                    <div>
+                      <div class="id-card__brand">Srijan</div>
+                      <span class="id-card__pill">Portfolio 2026</span>
+                    </div>
+                    <svg class="id-card__mark" viewBox="0 0 48 48" aria-hidden="true">
+                      <rect class="id-mark-a" x="2" y="2" width="28" height="12" rx="6"/>
+                      <path class="id-mark-b" d="M2 18h16v28H2z"/>
+                      <circle class="id-mark-c" cx="35" cy="33" r="11"/>
+                    </svg>
+                  </div>
+
+                  <div class="id-card__sec id-card__tagline">
+                    <p class="id-label">Design<br>Research<br>Prototype<br>Ship</p>
+                    <p class="id-label" style="text-align:right">Product design<br>4+ years<br>AI · SaaS<br>EdTech · Web3</p>
+                  </div>
+
+                  <div class="id-card__sec id-card__photo-sec">
+                    <div class="id-photo">
+                      <img src="../assets/images/profile/srijan-portrait-cutout.png" data-fallbacks="../assets/images/profile/placeholder.svg" alt="Black and white portrait of Srijan" width="997" height="1600">
+                      <span class="id-label id-photo__tag">Photo / 01</span>
+                    </div>
+                  </div>
+
+                  <div class="id-card__sec">
+                    <h3 class="id-card__name">Srijan</h3>
+                    <p class="id-card__role">Product Designer</p>
+                  </div>
+
+                  <div class="id-card__sec id-card__data">
+                    <div><div class="id-label">Role</div><div class="id-value">Product Design</div></div>
+                    <!-- TODO (owner): confirm location. Taken from the current-role entry (Bengaluru, IN). -->
+                    <div><div class="id-label">Location</div><div class="id-value">Bengaluru, IN</div></div>
+                    <div><div class="id-label">ID No.</div><div class="id-value">SK-2026-001</div></div>
+                  </div>
+
+                  <div class="id-card__sec id-card__foot">
+                    <div>
+                      <div class="id-barcode" aria-hidden="true"></div>
+                      <div class="id-card__number">SK2026 00001 001</div>
+                    </div>
+                    <div class="id-label id-card__scan">Say<br>hello
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M9 19h10V9"/></svg>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+            </div></div></div>
           </div>
+        </div>
           <div class="about-intro__body" data-reveal>
             <h1 class="t-h2" id="intro-title">Hi, I am Srijan. <span class="muted">Product Designer who tells a story through every product</span></h1>
             <!-- TODO (owner): the three paragraphs below are written from the resume. Add your own voice, for example why you design, how you work, what you do outside work. -->
@@ -93,7 +148,7 @@
         <div class="section-head"><h2 id="exp-title">Experience <span class="muted">click a row for details</span></h2></div>
         <div class="exp" data-accordion data-reveal>
           <div class="exp__item">
-            <button class="exp__row" type="button" aria-expanded="false" aria-controls="exp-free" id="exp-btn-free"><span class="exp__when">Current</span><span class="exp__who">Independent / Design Studio<svg class="exp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            <button class="exp__row" type="button" aria-expanded="false" aria-controls="exp-free" id="exp-btn-free"><span class="exp__who">Independent / Design Studio</span><span class="exp__when">Current<svg class="exp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
             <div class="exp__panel" id="exp-free" role="region" aria-labelledby="exp-btn-free" data-open="false"><div><div class="exp__detail">
               <p class="exp__role">Freelance Product Designer</p>
               <p class="exp__meta">Oct 2025 to Present · Bengaluru, IN</p>
@@ -104,7 +159,7 @@
             </div></div></div>
           </div>
           <div class="exp__item">
-            <button class="exp__row" type="button" aria-expanded="false" aria-controls="exp-aiedge" id="exp-btn-aiedge"><span class="exp__when">2024 to 2025</span><span class="exp__who">AIEdge Technologies<svg class="exp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            <button class="exp__row" type="button" aria-expanded="false" aria-controls="exp-aiedge" id="exp-btn-aiedge"><span class="exp__who">AIEdge Technologies</span><span class="exp__when">2024 to 2025<svg class="exp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
             <div class="exp__panel" id="exp-aiedge" role="region" aria-labelledby="exp-btn-aiedge" data-open="false"><div><div class="exp__detail">
               <p class="exp__role">Product Designer</p>
               <p class="exp__meta">Oct 2024 to Oct 2025 · Hyderabad, IN</p>
@@ -113,7 +168,7 @@
             </div></div></div>
           </div>
           <div class="exp__item">
-            <button class="exp__row" type="button" aria-expanded="false" aria-controls="exp-nearbuzz" id="exp-btn-nearbuzz"><span class="exp__when">2022 to 2024</span><span class="exp__who">NearBuzz<svg class="exp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            <button class="exp__row" type="button" aria-expanded="false" aria-controls="exp-nearbuzz" id="exp-btn-nearbuzz"><span class="exp__who">NearBuzz</span><span class="exp__when">2022 to 2024<svg class="exp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
             <div class="exp__panel" id="exp-nearbuzz" role="region" aria-labelledby="exp-btn-nearbuzz" data-open="false"><div><div class="exp__detail">
               <p class="exp__role">UI/UX Designer, then Product Designer</p>
               <p class="exp__meta">Aug 2022 to Oct 2024 · Hyderabad, IN</p>
@@ -122,7 +177,7 @@
             </div></div></div>
           </div>
           <div class="exp__item">
-            <button class="exp__row" type="button" aria-expanded="false" aria-controls="exp-aquarelle" id="exp-btn-aquarelle"><span class="exp__when">2020 to 2021</span><span class="exp__who">Aquarelle India Pvt Ltd<svg class="exp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            <button class="exp__row" type="button" aria-expanded="false" aria-controls="exp-aquarelle" id="exp-btn-aquarelle"><span class="exp__who">Aquarelle India Pvt Ltd</span><span class="exp__when">2020 to 2021<svg class="exp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
             <div class="exp__panel" id="exp-aquarelle" role="region" aria-labelledby="exp-btn-aquarelle" data-open="false"><div><div class="exp__detail">
               <p class="exp__role">Designer</p>
               <p class="exp__meta">Nov 2020 to Apr 2021 · Bengaluru, IN</p>
@@ -178,6 +233,7 @@
             <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/tools/figjam.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">FigJam</span><span class="tool-card__sub">Flows · Workshops</span></span></span></div>
             <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/tools/jira.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Jira</span><span class="tool-card__sub">Product · Agile</span></span></span></div>
             <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/tools/photoshop.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Photoshop</span><span class="tool-card__sub">Visual Design</span></span></span></div>
+            <div class="tool-card tool-card--static"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/tools/claude.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Claude</span><span class="tool-card__sub">AI · Ideation and Workflows</span></span></span></div>
         </div>
       </div>
     </section>
@@ -187,10 +243,10 @@
       <div class="container section__inner">
         <div class="section-head"><h2 id="socials-title">Socials <span class="muted">where else to find me</span></h2></div>
         <div class="tool-grid" data-reveal>
-            <a class="tool-card" href="https://www.behance.net/Srijan99" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10h5a2.5 2.5 0 0 0 0-5 2.2 2.2 0 0 0 0-5zM3 12h5M14 8.5h6M14 14.5a2.8 2.8 0 0 1 5.5 0H14a2.8 2.8 0 0 0 5.5 1.5"/></svg></span><span class="tool-card__text"><span class="tool-card__name">Behance</span><span class="tool-card__sub">srijan_behance</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="tool-card" href="https://medium.com/@srijankr99" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="7.5" cy="12" rx="4.5" ry="5"/><ellipse cx="16" cy="12" rx="2" ry="4.8"/><path d="M21 7.5v9"/></svg></span><span class="tool-card__text"><span class="tool-card__name">Medium</span><span class="tool-card__sub">srijan_99</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="tool-card" href="https://dribbble.com/Srijan_09" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 7.5c4 1 9 .5 13-1.5M3.5 12.5c5-.5 10 1 13 6M9 3.3c3 3.5 4.5 8 4.5 17"/></svg></span><span class="tool-card__text"><span class="tool-card__name">Dribbble</span><span class="tool-card__sub">srijan_09</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="tool-card" href="https://www.linkedin.com/in/srijan-25b486215/" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V16M8 7.8v.1M12 16v-5.5M12 13c0-1.5 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></span><span class="tool-card__text"><span class="tool-card__name">LinkedIn</span><span class="tool-card__sub">srijan_1734</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="tool-card" href="https://www.behance.net/Srijan99" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/socials/behance.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Behance</span><span class="tool-card__sub">srijan_behance</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="tool-card" href="https://medium.com/@srijankr99" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/socials/medium.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Medium</span><span class="tool-card__sub">srijan_99</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="tool-card" href="https://dribbble.com/Srijan_09" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/socials/dribbble.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">Dribbble</span><span class="tool-card__sub">srijan_09</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="tool-card" href="https://www.linkedin.com/in/srijan-25b486215/" target="_blank" rel="noopener"><span class="tool-card__lead"><span class="tool-card__icon tool-card__icon--img"><img src="../assets/images/socials/linkedin.svg" alt="" width="44" height="44" loading="lazy"></span><span class="tool-card__text"><span class="tool-card__name">LinkedIn</span><span class="tool-card__sub">srijan_1734</span></span></span><svg class="tool-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>
     </section>
@@ -238,10 +294,10 @@
           <li><a href="contact.html">Let's chat</a></li>
         </ul>
         <ul class="footer__icons" aria-label="Social links">
-          <li><a href="https://www.linkedin.com/in/srijan-25b486215/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V16M8 7.8v.1M12 16v-5.5M12 13c0-1.5 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></a></li>
-          <li><a href="https://dribbble.com/Srijan_09" target="_blank" rel="noopener" aria-label="Dribbble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 7.5c4 1 9 .5 13-1.5M3.5 12.5c5-.5 10 1 13 6M9 3.3c3 3.5 4.5 8 4.5 17"/></svg></a></li>
-          <li><a href="https://www.behance.net/Srijan99" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v10h5a2.5 2.5 0 0 0 0-5 2.2 2.2 0 0 0 0-5zM3 12h5M14 8.5h6M14 14.5a2.8 2.8 0 0 1 5.5 0H14a2.8 2.8 0 0 0 5.5 1.5"/></svg></a></li>
-          <li><a href="https://medium.com/@srijankr99" target="_blank" rel="noopener" aria-label="Medium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="7.5" cy="12" rx="4.5" ry="5"/><ellipse cx="16" cy="12" rx="2" ry="4.8"/><path d="M21 7.5v9"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/srijan-25b486215/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.2" cy="5.2" r="2.1"/><rect x="3.3" y="8.6" width="3.8" height="11.6"/><path d="M9.7 8.6h3.6v1.6c.6-1 1.8-1.9 3.7-1.9 3.5 0 4.2 2.2 4.2 5.3v6.6h-3.8v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v6H9.7z"/></svg></a></li>
+          <li><a href="https://dribbble.com/Srijan_09" target="_blank" rel="noopener" aria-label="Dribbble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 4.2c4 2.6 7 6.2 7.5 13.5M3.3 11.3c4.6 0 9.5-1 14-3.6M5.2 18c2.500-4 7-5.6 12.5-4"/></svg></a></li>
+          <li><a href="https://www.behance.net/Srijan99" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">B&#275;</text></svg></a></li>
+          <li><a href="https://medium.com/@srijankr99" target="_blank" rel="noopener" aria-label="Medium"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.7" cy="12" rx="4.7" ry="5.3"/><ellipse cx="15.8" cy="12" rx="2.3" ry="5.3"/><ellipse cx="20.2" cy="12" rx="1" ry="4.6"/></svg></a></li>
         </ul>
       </div>
     </div>

@@ -1,10 +1,10 @@
-/* About page: intro with a story-style photo slider, experience accordion, skill chips, tools and socials. */
+/* About page: intro (ID card + story), experience accordion, skill chips, tools and socials. */
 
 /* The About page has no hero: the intro is the first block and clears the floating nav itself. */
 .section--first { padding-top: var(--hero-pad-top); }
 .section--first::before { display: none; }
 
-/* Intro: slider on the left, story on the right (stacked on mobile) */
+/* Intro: ID card on the left, story on the right (stacked on mobile) */
 .about-intro { display: grid; gap: var(--space-6); align-items: start; }
 .about-intro__body { display: grid; gap: var(--space-4); max-width: 36rem; }
 .about-intro__body p { color: var(--color-text-muted); }
@@ -14,63 +14,8 @@
   .about-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); }
 }
 
-/* Photo slider (modules/slider.js): crossfade with a slow settle-zoom, story-style progress bars on top,
-   glass arrows. The photo has no overlay on it until you hover. */
-.photo-slider {
-  position: relative; border-radius: var(--radius-xl); overflow: hidden; isolation: isolate;
-  aspect-ratio: 1 / 1.08;
-  background:
-    radial-gradient(60% 50% at 20% 10%, var(--grad-orchid), transparent 70%),
-    radial-gradient(60% 50% at 90% 40%, var(--grad-sky), transparent 70%),
-    var(--color-surface);
-  touch-action: pan-y;
-}
-.photo-slider__track { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.photo-slider__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s var(--ease-ui); }
-.photo-slider__slide.is-active { opacity: 1; }
-.photo-slider__slide img {
-  width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center top);
-  transform: scale(1.07); transition: transform 6s var(--ease-out-soft);
-}
-.photo-slider__slide.is-active img { transform: scale(1); }
-
-.photo-slider__bars {
-  position: absolute; z-index: 2; left: var(--space-3); right: var(--space-3); top: var(--space-3);
-  display: flex; gap: 6px;
-}
-.photo-slider__seg {
-  position: relative; flex: 1; height: 16px; padding: 0; border: 0; background: none; cursor: pointer;
-}
-.photo-slider__seg::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 4px; border-radius: var(--radius-full);
-  background: var(--color-nav-glass); -webkit-backdrop-filter: blur(var(--blur-glass)); backdrop-filter: blur(var(--blur-glass));
-}
-.photo-slider__fill {
-  position: absolute; left: 0; top: 6px; height: 4px; width: 0; border-radius: var(--radius-full);
-  background: var(--color-white);
-}
-.photo-slider__seg.is-done .photo-slider__fill { width: 100%; }
-.photo-slider__seg.is-active .photo-slider__fill { animation: seg-fill var(--slide-ms, 5000ms) linear forwards; }
-.photo-slider.is-paused .photo-slider__seg.is-active .photo-slider__fill { animation-play-state: paused; }
-@keyframes seg-fill { to { width: 100%; } }
-
-.photo-slider__btn {
-  position: absolute; z-index: 2; top: 50%; translate: 0 -50%;
-  width: 40px; height: 40px; border-radius: var(--radius-full);
-  display: grid; place-items: center; color: var(--color-ink);
-  background: var(--color-nav-glass); -webkit-backdrop-filter: blur(var(--blur-glass)); backdrop-filter: blur(var(--blur-glass));
-  opacity: 0; transition: opacity var(--dur-ui) var(--ease-ui), scale var(--dur-ui) var(--ease-spring);
-}
-.photo-slider__btn svg { width: 18px; height: 18px; }
-.photo-slider__btn--prev { left: var(--space-3); }
-.photo-slider__btn--next { right: var(--space-3); }
-.photo-slider:hover .photo-slider__btn, .photo-slider:focus-within .photo-slider__btn { opacity: 1; }
-.photo-slider__btn:hover { scale: 1.08; }
-@media (hover: none) { .photo-slider__btn { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .photo-slider__slide, .photo-slider__slide img { transition: none; transform: none; }
-  .photo-slider__seg.is-active .photo-slider__fill { animation: none; width: 100%; }
-}
+/* The hanging ID card (same one as the home hero) sits in the left column. It rises by the top padding so the strap starts at the very top of the page. */
+.about-intro > .id-stage { margin-top: calc(-1 * var(--hero-pad-top)); }
 
 /* Experience accordion: a quiet list (date left, company right). Click a row to read the details. */
 .exp { border-top: 1px solid var(--color-border); }
@@ -81,15 +26,15 @@
   padding: var(--space-4) 0; text-align: left; cursor: pointer; background: none; border: 0; color: inherit; border-radius: 0;
   font: var(--fw-medium) var(--text-body) / var(--lh-body) var(--font-sans);
 }
-.exp__when { color: var(--color-text-muted); }
-.exp__who { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-ink); text-align: right; }
+.exp__when { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); text-align: right; }
+.exp__who { color: var(--color-ink); text-align: left; }
 .exp__chev { flex: none; width: 16px; height: 16px; color: var(--color-text-muted); transition: transform var(--dur-ui) var(--ease-spring); }
 .exp__row[aria-expanded="true"] .exp__chev { transform: rotate(180deg); }
 .exp__row:hover .exp__who { color: var(--color-accent); }
 .exp__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-ui) var(--ease-out-soft); }
 .exp__panel[data-open="true"] { grid-template-rows: 1fr; }
 .exp__panel > div { overflow: hidden; }
-.exp__detail { display: grid; gap: var(--space-2); padding: 0 0 var(--space-5); max-width: 44rem; margin-left: auto; }
+.exp__detail { display: grid; gap: var(--space-2); padding: 0 0 var(--space-5); max-width: 44rem; }
 .exp__role { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); }
 .exp__meta { font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
 .exp__detail p:not(.exp__role):not(.exp__meta) { color: var(--color-text-muted); font-size: var(--text-meta); line-height: var(--lh-meta); text-wrap: pretty; }
