@@ -96,4 +96,4 @@ a.reach-card:hover, button.reach-card:hover { background: var(--color-surface-2)
 .reach__cta-icon { width: 20px; height: 20px; margin-bottom: var(--space-4); }
 .reach__cta h3 { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); }
 .reach__cta p { color: color-mix(in srgb, var(--color-bg) 68%, transparent); max-width: 28rem; margin-bottom: var(--space-3); }
-@media (min-width: 810px) { .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } }
+@media (min-width: 810px) { .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } .reach__list { grid-auto-rows: 1fr; align-content: stretch; } }
