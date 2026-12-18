@@ -9,6 +9,7 @@ import { initSound } from './modules/sound.js';
 import { initCaseIndex } from './modules/case-index.js';
 import { initCopy } from './modules/copy.js';
 import { initSlider } from './modules/slider.js';
+import { initAccordion } from './modules/accordion.js';
 
 initTheme();
 initImageFallback();
@@ -20,3 +21,4 @@ initSound();
 initCaseIndex();
 initCopy();
 initSlider();
+initAccordion();
